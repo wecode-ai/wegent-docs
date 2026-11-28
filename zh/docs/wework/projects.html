@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.9.2">
 <title data-rh="true">项目与工作区 | Wegent</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:image" content="https://wecode-ai.github.io/wegent-docs/zh/img/wegent-social-card.png"><meta data-rh="true" name="twitter:image" content="https://wecode-ai.github.io/wegent-docs/zh/img/wegent-social-card.png"><meta data-rh="true" property="og:url" content="https://wecode-ai.github.io/wegent-docs/zh/docs/wework/projects"><meta data-rh="true" property="og:locale" content="zh_CN"><meta data-rh="true" property="og:locale:alternate" content="en_US"><meta data-rh="true" name="docusaurus_locale" content="zh"><meta data-rh="true" name="docsearch:language" content="zh"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="项目与工作区 | Wegent"><meta data-rh="true" name="description" content="按编号打开 Issue"><meta data-rh="true" property="og:description" content="按编号打开 Issue"><link data-rh="true" rel="icon" href="/wegent-docs/zh/img/wegent.png"><link data-rh="true" rel="canonical" href="https://wecode-ai.github.io/wegent-docs/zh/docs/wework/projects"><link data-rh="true" rel="alternate" href="https://wecode-ai.github.io/wegent-docs/docs/wework/projects" hreflang="en-US"><link data-rh="true" rel="alternate" href="https://wecode-ai.github.io/wegent-docs/zh/docs/wework/projects" hreflang="zh-CN"><link data-rh="true" rel="alternate" href="https://wecode-ai.github.io/wegent-docs/docs/wework/projects" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"项目与工作区","item":"https://wecode-ai.github.io/wegent-docs/zh/docs/wework/projects"}]}</script><link rel="stylesheet" href="/wegent-docs/zh/assets/css/styles.3b869d6d.css">
-<script src="/wegent-docs/zh/assets/js/runtime~main.bb12904a.js" defer="defer"></script>
+<script src="/wegent-docs/zh/assets/js/runtime~main.3fa99e2e.js" defer="defer"></script>
 <script src="/wegent-docs/zh/assets/js/main.e3d44d1f.js" defer="defer"></script>
 </head>
 <body class="navigation-with-keyboard">
@@ -129,6 +129,8 @@
 <p>在 <strong>项目设置 → AI 配置 → 智能体</strong> 中创建或添加智能体后，项目管理员可以在新建或已有 Issue 的 <strong>负责人 → 分组智能体</strong> 中选择它。分配会按项目配置执行。也可以通过该页的 <strong>添加智能体 → 已有智能体</strong> 提前加入项目，供成员分配或通过 @ 提及调用。目录使用创建时填写的显示名称；未设置显示名称时使用资源名称。</p>
 <p>个人分组会将智能体配置保存到项目，保留资源名称、显示名称、模型策略和工具配置。云端分组共享授予使用权限，项目绑定决定该智能体在哪个项目可用；共享不会授予源智能体的编辑权限。执行前仍需配置项目可用的设备和模型。</p>
 <a id="agent-capabilities"></a>
+<p>在云端项目的 <strong>项目设置 → AI 配置 → 协作小组 → 采用我的助理团队</strong> 中，维护者可选择本人团队，为负责人和每个组员选择运行对应 Team 的项目智能体。能由资源归属、命名空间、名称和项目绑定唯一确定的成员会预选。保存时，设备导出成员可移植的执行定义（含 Bot 提示词），由云端核验项目智能体配置。若缺少对应智能体，先在项目的智能体设置中添加并授权；来源新增角色时，通过同一入口补齐绑定。确认采用后，可将 Issue 指派给生成的小组；再次采用同一个团队会复用原小组。项目通过自己的虚拟成员执行，个人账号的连接授权、设备路由和对话保留在个人助理。</p>
+<p>本地项目支持离线采用本设备保存的团队。工作区智能体需要先授权给项目；设备私有团队的岗位可以绑定到现有项目智能体，领取任务时读取该岗位的执行定义，沿用项目身份和运行授权。当团队只保存了远端岗位的名称和设备路由时，可将对应岗位导入本设备，在来源团队选用该本地岗位后再采用。</p>
 <p>在 <strong>项目设置 → AI 配置 → 智能体 → 删除</strong> 中确认后，可删除项目智能体；已有任务、执行历史与源共享资源会保留。若协作小组仍将它作为负责人、成员或阶段执行人，请先替换或移除这些引用。系统管理的当前设备智能体不能删除。<strong>项目设置 → AI 配置 → 协作小组 → 删除／移除</strong> 同样需要确认，取消不改变数据。</p>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="配置智能体能力与停用状态">配置智能体能力与停用状态<a href="#配置智能体能力与停用状态" class="hash-link" aria-label="配置智能体能力与停用状态的直接链接" title="配置智能体能力与停用状态的直接链接" translate="no">​</a></h3>
 <p>从 <strong>项目设置 → AI 配置 → 智能体 → 对应条目的编辑</strong> 打开配置。模板导入和手动创建的智能体使用相同的编辑入口；本地或云端保存位置不限制编辑。项目 Maintainer 可以编辑项目内定义的智能体，包括其他成员创建的条目；显式私有定义仍只对创建者开放。共享或个人智能体的源定义继续要求原定义的编辑权限。未修改的隐藏 MCP 配置会保留，编辑项目定义不会授予读取他人私人凭据的权限。修改后点击 <strong>保存</strong>，项目列表会刷新；写入失败时保留表单内容并显示错误；写入已完成但列表刷新失败时，编辑器关闭，在列表中点击重试即可重新加载，不会重复提交修改。未修改执行环境或模型时，保存其他字段会保留原有路由配置，历史智能体无须先补配模型。</p>
@@ -294,7 +296,7 @@
 <p>自动修复复用看板和任务侧边栏的 PR/MR 状态监控结果。触发后系统继续关联的原任务会话，不会创建替代任务；PR/MR 已关闭时不会触发。自动修复需要执行任务的设备在线，并且该设备上的 <code>gh</code> 或 <code>glab</code> 能读取对应仓库。</p>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="自动化规则与-ai-托管">自动化规则与 AI 托管<a href="#自动化规则与-ai-托管" class="hash-link" aria-label="自动化规则与 AI 托管的直接链接" title="自动化规则与 AI 托管的直接链接" translate="no">​</a></h3>
 <p>自动化规则可以按时间表运行，也可以由新任务等项目事件或 Webhook 触发。规则支持启停、立即运行、查看运行历史和取消尚未完成的运行；时间表由服务端调度，因此不要求 Wework 客户端持续在线。</p>
-<p>协作小组处理 Issue 时，始终先由负责人智能体读取 Issue 和可分配成员，再制定工作流计划。负责人为每个子任务生成具体执行提示词；成员收到的是该次分配的提示词，而不是小组设置中的静态职责说明。成员提交结果后，负责人再综合判断是否继续执行、请求确认或完成 Issue。此流程不依赖预设阶段或协作模式选项。</p>
+<p>协作小组处理 Issue 时，负责人根据本次指派的成员和阶段制定工作计划。真人负责人从 Issue 详情进入 <strong>办理本轮派工</strong>，添加工作、选择承办人、填写工作要求后点击 <strong>派发工作</strong>。收齐结果后可选 <strong>提交决定</strong>，填写目标状态和理由。智能体负责人使用同一套派工和结果回写流程。负责人为每个子任务生成具体执行提示词；成员收到的是该次分配的提示词，而不是小组设置中的静态职责说明。成员提交结果后，负责人再综合判断是否继续执行、请求确认或完成 Issue。此流程不依赖预设阶段或协作模式选项。</p>
 <p>Issue 动态以“项目负责人 将「任务标题」分配给成员”的形式展示任务分配，不重复添加“负责人”标签；有关联执行时，可通过 <strong>查看执行</strong> 打开详情。</p>
 <p>每条规则只选择一种分配方式：</p>
 <ul>
