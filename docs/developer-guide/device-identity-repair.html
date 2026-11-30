@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.9.2">
 <title data-rh="true">Wework identity and legacy records | Wegent</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:image" content="https://wecode-ai.github.io/wegent-docs/img/wegent-social-card.png"><meta data-rh="true" name="twitter:image" content="https://wecode-ai.github.io/wegent-docs/img/wegent-social-card.png"><meta data-rh="true" property="og:url" content="https://wecode-ai.github.io/wegent-docs/docs/developer-guide/device-identity-repair"><meta data-rh="true" property="og:locale" content="en_US"><meta data-rh="true" property="og:locale:alternate" content="zh_CN"><meta data-rh="true" name="docusaurus_locale" content="en"><meta data-rh="true" name="docsearch:language" content="en"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="Wework identity and legacy records | Wegent"><meta data-rh="true" name="description" content="Rollout and data boundaries"><meta data-rh="true" property="og:description" content="Rollout and data boundaries"><link data-rh="true" rel="icon" href="/wegent-docs/img/wegent.png"><link data-rh="true" rel="canonical" href="https://wecode-ai.github.io/wegent-docs/docs/developer-guide/device-identity-repair"><link data-rh="true" rel="alternate" href="https://wecode-ai.github.io/wegent-docs/docs/developer-guide/device-identity-repair" hreflang="en-US"><link data-rh="true" rel="alternate" href="https://wecode-ai.github.io/wegent-docs/zh/docs/developer-guide/device-identity-repair" hreflang="zh-CN"><link data-rh="true" rel="alternate" href="https://wecode-ai.github.io/wegent-docs/docs/developer-guide/device-identity-repair" hreflang="x-default"><link rel="stylesheet" href="/wegent-docs/assets/css/styles.3b869d6d.css">
-<script src="/wegent-docs/assets/js/runtime~main.6ccfb4c1.js" defer="defer"></script>
+<script src="/wegent-docs/assets/js/runtime~main.4aeb2cd9.js" defer="defer"></script>
 <script src="/wegent-docs/assets/js/main.a4b2774b.js" defer="defer"></script>
 </head>
 <body class="navigation-with-keyboard">
@@ -35,8 +35,14 @@ and exactly one execution.</p>
 <ul>
 <li class="">Configuration creation is file-locked and atomically persisted. Corrupt or unwritable configuration fails explicitly; it never invents a shared fallback identity.</li>
 </ul>
-<p>Registration matches the owner, default namespace, device ID, Runtime and IPC identities. Identical historical duplicates reuse a stable record; distinct installations retain separate records, online states and execution routes. Ambiguous identities are rejected, never guessed from display names.
-An existing owner-row transaction lock serializes registration. A Redis lock covers the registration-to-online transition and deletion, without a schema change.</p>
+<p>Registration looks up the submitted Kind name and, when another installation owns it,
+probes up to 32 stable derived Kind names while preserving the submitted <code>spec.deviceId</code>.
+A matching Runtime record with a changed desktop IPC identity is updated in place.
+A legacy record without a Runtime ID is adopted on its first reconnect. Registration
+does not search records under unrelated Kind names by Runtime ID alone. If no derived
+name is available, or the insert hits a unique-key conflict, registration returns an
+error; a logical-name change or an insertion conflict is not automatically recovered.</p>
+<p>An existing owner-row transaction lock serializes registration. A Redis lock covers the registration-to-online transition and deletion, without a schema change.</p>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="device-removal-and-history">Device removal and history<a href="#device-removal-and-history" class="hash-link" aria-label="Direct link to Device removal and history" title="Direct link to Device removal and history" translate="no">​</a></h2>
 <p>The card menu asks for confirmation and submits the record primary key. Wework, remote and local devices must be offline with no unfinished tasks to be removed. Only cloud devices may be removed while online or busy. Both deletion endpoints recheck ownership and these rules. Protected online or busy records return a conflict; foreign records return not found.
 Removal only deactivates the selected registration. Task history and local files remain intact. Reconnecting the same installation can restore its record.</p>
