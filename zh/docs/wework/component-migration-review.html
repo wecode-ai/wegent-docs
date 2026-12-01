@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.9.2">
 <title data-rh="true">Wework 组件迁移评审记录 | Wegent</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:image" content="https://wecode-ai.github.io/wegent-docs/zh/img/wegent-social-card.png"><meta data-rh="true" name="twitter:image" content="https://wecode-ai.github.io/wegent-docs/zh/img/wegent-social-card.png"><meta data-rh="true" property="og:url" content="https://wecode-ai.github.io/wegent-docs/zh/docs/wework/component-migration-review"><meta data-rh="true" property="og:locale" content="zh_CN"><meta data-rh="true" property="og:locale:alternate" content="en_US"><meta data-rh="true" name="docusaurus_locale" content="zh"><meta data-rh="true" name="docsearch:language" content="zh"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="Wework 组件迁移评审记录 | Wegent"><meta data-rh="true" name="description" content="此记录区分源码审查、Story 运行检查与原生真实页面验收。源码入口迁移、类型检查或成功构建均不等于产品逐界面验收。证据快照截至 2026-11-19；行号与初始结论属于审查时刻，后续源码修复单独标明。"><meta data-rh="true" property="og:description" content="此记录区分源码审查、Story 运行检查与原生真实页面验收。源码入口迁移、类型检查或成功构建均不等于产品逐界面验收。证据快照截至 2026-11-19；行号与初始结论属于审查时刻，后续源码修复单独标明。"><link data-rh="true" rel="icon" href="/wegent-docs/zh/img/wegent.png"><link data-rh="true" rel="canonical" href="https://wecode-ai.github.io/wegent-docs/zh/docs/wework/component-migration-review"><link data-rh="true" rel="alternate" href="https://wecode-ai.github.io/wegent-docs/docs/wework/component-migration-review" hreflang="en-US"><link data-rh="true" rel="alternate" href="https://wecode-ai.github.io/wegent-docs/zh/docs/wework/component-migration-review" hreflang="zh-CN"><link data-rh="true" rel="alternate" href="https://wecode-ai.github.io/wegent-docs/docs/wework/component-migration-review" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Wework 组件迁移评审记录","item":"https://wecode-ai.github.io/wegent-docs/zh/docs/wework/component-migration-review"}]}</script><link rel="stylesheet" href="/wegent-docs/zh/assets/css/styles.3b869d6d.css">
-<script src="/wegent-docs/zh/assets/js/runtime~main.d95d93cd.js" defer="defer"></script>
+<script src="/wegent-docs/zh/assets/js/runtime~main.9f79bd09.js" defer="defer"></script>
 <script src="/wegent-docs/zh/assets/js/main.689bbdac.js" defer="defer"></script>
 </head>
 <body class="navigation-with-keyboard">
@@ -60,7 +60,7 @@
 <p>入口/调用方：<a class="" href="/wegent-docs/wework/src/App.tsx">wework/src/App.tsx</a></p>
 <p>依赖/委托：hooks: <code>useWorkbench</code>, <code>useTranslation</code>；委托：<code>SquarePen</code>, <code>DesktopWorkbenchMain</code></p>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="5-processexplorerpage">5. ProcessExplorerPage<a href="#5-processexplorerpage" class="hash-link" aria-label="5. ProcessExplorerPage的直接链接" title="5. ProcessExplorerPage的直接链接" translate="no">​</a></h3>
-<p><a class="" href="/wegent-docs/wework/src/pages/ProcessExplorerPage.tsx">wework/src/pages/ProcessExplorerPage.tsx</a></p>
+<p><a class="" href="/wegent-docs/wework/dsh/ui-process-explorer/src/ProcessExplorerPage.tsx">wework/dsh/ui-process-explorer/src/ProcessExplorerPage.tsx</a></p>
 <p>初始源码结论：页面仅绑定 ProcessExplorerView 与 host ports；按钮、排序及字段实际属于委托视图。</p>
 <p>修复记录：此页无单独确认的源码缺陷；委托边界不算作已验收。</p>
 <p>入口/调用方：<a class="" href="/wegent-docs/wework/src/App.tsx">wework/src/App.tsx</a></p>
@@ -72,11 +72,11 @@
 <p>入口/调用方：<a class="" href="/wegent-docs/wework/src/App.tsx">wework/src/App.tsx</a></p>
 <p>依赖/委托：hooks: <code>useAuth</code>, <code>useTranslation</code>；委托：<code>CheckCircle2</code>, <code>XCircle</code>, <code>AlertCircle</code></p>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="7-workbenchpage">7. WorkbenchPage<a href="#7-workbenchpage" class="hash-link" aria-label="7. WorkbenchPage的直接链接" title="7. WorkbenchPage的直接链接" translate="no">​</a></h3>
-<p><a class="" href="/wegent-docs/wework/src/pages/WorkbenchPage.tsx">wework/src/pages/WorkbenchPage.tsx</a></p>
+<p><a class="" href="/wegent-docs/wework/dsh/ui-core-apps/src/app-surface.tsx">wework/dsh/ui-core-apps/src/app-surface.tsx</a></p>
 <p>初始源码结论：仅选择桌面/移动布局并绑定运行时；不可把 Page 适配层无控件误判为整个工作台通过。</p>
 <p>修复记录：此页无单独确认的源码缺陷；委托边界不算作已验收。</p>
 <p>入口/调用方：<a class="" href="/wegent-docs/wework/dsh/ui-core-apps/src/app-surface.tsx">wework/dsh/ui-core-apps/src/app-surface.tsx</a></p>
-<p>依赖/委托：hooks: <code>useWorkbench</code>；委托：<code>SystemDragBridge</code>, <code>DesktopWorkbenchLayout</code>, <code>TaskWorkbenchPage</code>, <code>WorkbenchPageLayout</code>, <code>MobileWorkbenchLayout</code></p>
+<p>依赖/委托：hooks: <code>useWorkbench</code>；委托：<code>SystemDragBridge</code>, <code>DesktopWorkbenchLayout</code>, <code>MobileWorkbenchLayout</code></p>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="8-workbencherrorpage">8. WorkbenchErrorPage<a href="#8-workbencherrorpage" class="hash-link" aria-label="8. WorkbenchErrorPage的直接链接" title="8. WorkbenchErrorPage的直接链接" translate="no">​</a></h3>
 <p><a class="" href="/wegent-docs/wework/src/components/common/WorkbenchErrorPage.tsx">wework/src/components/common/WorkbenchErrorPage.tsx</a></p>
 <p>初始源码结论：共享 Button 的重载操作显式 type=button、testid；alert 展示无字段、无删除。</p>
@@ -84,37 +84,37 @@
 <p>入口/调用方：<a class="" href="/wegent-docs/wework/src/main.tsx">wework/src/main.tsx</a>；<a class="" href="/wegent-docs/wework/src/components/common/WorkbenchErrorBoundary.tsx">wework/src/components/common/WorkbenchErrorBoundary.tsx</a></p>
 <p>依赖/委托：hooks: <code>useTranslation</code></p>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="9-aboutsettingspage">9. AboutSettingsPage<a href="#9-aboutsettingspage" class="hash-link" aria-label="9. AboutSettingsPage的直接链接" title="9. AboutSettingsPage的直接链接" translate="no">​</a></h3>
-<p><a class="" href="/wegent-docs/wework/src/components/settings/AboutSettingsPage.tsx">wework/src/components/settings/AboutSettingsPage.tsx</a></p>
+<p><a class="" href="/wegent-docs/wework/dsh/ui-core-settings/src/AboutSettingsPage.tsx">wework/dsh/ui-core-settings/src/AboutSettingsPage.tsx</a></p>
 <p>初始源码结论：设置组和开关已共用；AboutActionButton 重复 primary 视觉配方，AboutLink 也重新指定小字号与间距。</p>
 <p>修复记录：重复按钮配方（原证据行 54）：已复用公共控件配方/变体；业务 handler、权限与 pending 取消归属保留，待真实 UI 复核。</p>
 <p>入口/调用方：<code>/settings/about</code>；<a class="" href="/wegent-docs/wework/src/components/settings/MobileSettingsPage.tsx">wework/src/components/settings/MobileSettingsPage.tsx</a>；<a class="" href="/wegent-docs/wework/dsh/ui-core-settings/src/settings-page.tsx">wework/dsh/ui-core-settings/src/settings-page.tsx</a></p>
 <p>依赖/委托：hooks: <code>useTranslation</code>；委托：<code>SettingsPage</code>, <code>ReleaseRollbackSettings</code>, <code>ProgressBar</code>, <code>AboutLink</code></p>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="10-appshotssettingspage">10. AppshotsSettingsPage<a href="#10-appshotssettingspage" class="hash-link" aria-label="10. AppshotsSettingsPage的直接链接" title="10. AppshotsSettingsPage的直接链接" translate="no">​</a></h3>
-<p><a class="" href="/wegent-docs/wework/src/components/settings/AppshotsSettingsPage.tsx">wework/src/components/settings/AppshotsSettingsPage.tsx</a></p>
+<p><a class="" href="/wegent-docs/wework/dsh/ui-core-settings/src/AppshotsSettingsPage.tsx">wework/dsh/ui-core-settings/src/AppshotsSettingsPage.tsx</a></p>
 <p>初始源码结论：设置行和开关共用；打开系统设置的 outline 按钮重复定义圆角、边框和 text-xs。</p>
 <p>修复记录：重复按钮配方（原证据行 86）：已复用公共控件配方/变体；业务 handler、权限与 pending 取消归属保留，待真实 UI 复核。</p>
 <p>入口/调用方：<code>/settings/appshots</code>；<a class="" href="/wegent-docs/wework/dsh/ui-core-settings/src/settings-page.tsx">wework/dsh/ui-core-settings/src/settings-page.tsx</a></p>
 <p>依赖/委托：hooks: <code>useTranslation</code>；委托：<code>SettingsPage</code>, <code>SettingsPageHeader</code>, <code>ScanLine</code>, <code>KeyboardShortcut</code></p>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="11-archivedconversationssettingspage">11. ArchivedConversationsSettingsPage<a href="#11-archivedconversationssettingspage" class="hash-link" aria-label="11. ArchivedConversationsSettingsPage的直接链接" title="11. ArchivedConversationsSettingsPage的直接链接" translate="no">​</a></h3>
-<p><a class="" href="/wegent-docs/wework/src/components/settings/ArchivedConversationsSettingsPage.tsx">wework/src/components/settings/ArchivedConversationsSettingsPage.tsx</a></p>
+<p><a class="" href="/wegent-docs/wework/dsh/ui-core-settings/src/ArchivedConversationsSettingsPage.tsx">wework/dsh/ui-core-settings/src/ArchivedConversationsSettingsPage.tsx</a></p>
 <p>初始源码结论：归档过滤/分组委托已有组件；删除确认已是 destructive，仍以本地红色和圆角覆盖共享配方。</p>
 <p>修复记录：重复按钮配方（原证据行 305）：已复用公共控件配方/变体；业务 handler、权限与 pending 取消归属保留，待真实 UI 复核。</p>
 <p>入口/调用方：<code>/settings/archived-conversations</code>；<a class="" href="/wegent-docs/wework/src/components/settings/MobileSettingsPage.tsx">wework/src/components/settings/MobileSettingsPage.tsx</a>；<a class="" href="/wegent-docs/wework/dsh/ui-core-settings/src/settings-page.tsx">wework/dsh/ui-core-settings/src/settings-page.tsx</a></p>
 <p>依赖/委托：hooks: <code>useTranslation</code>；委托：<code>DialogSurface</code>, <code>SettingsPage</code>, <code>SettingsPageHeader</code>, <code>ArchivedConversationsFilters</code>, <code>ArchivedConversationGroups</code>, <code>DeleteArchivedConversationDialog</code></p>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="12-browserhistorypage">12. BrowserHistoryPage<a href="#12-browserhistorypage" class="hash-link" aria-label="12. BrowserHistoryPage的直接链接" title="12. BrowserHistoryPage的直接链接" translate="no">​</a></h3>
-<p><a class="" href="/wegent-docs/wework/src/components/settings/BrowserHistoryPage.tsx">wework/src/components/settings/BrowserHistoryPage.tsx</a></p>
+<p><a class="" href="/wegent-docs/wework/dsh/browser-runtime/src/BrowserHistoryPage.tsx">wework/dsh/browser-runtime/src/BrowserHistoryPage.tsx</a></p>
 <p>初始源码结论：搜索字段、勾选和操作菜单共用；重试/删除所选按钮仍用 unstyled+完整灰色按钮样式，删除颜色需与统一策略核对。</p>
 <p>修复记录：此页无单独确认的源码缺陷；委托边界不算作已验收。</p>
-<p>入口/调用方：<a class="" href="/wegent-docs/wework/src/components/settings/BrowserSettingsPage.tsx">wework/src/components/settings/BrowserSettingsPage.tsx</a></p>
+<p>入口/调用方：<a class="" href="/wegent-docs/wework/dsh/browser-runtime/src/BrowserSettingsPage.tsx">wework/dsh/browser-runtime/src/BrowserSettingsPage.tsx</a></p>
 <p>依赖/委托：hooks: <code>useTranslation</code>；委托：<code>Globe</code>, <code>HistoryEntryFavicon</code>, <code>ActionMenu</code>, <code>History</code>, <code>ChevronDown</code>, <code>HistoryEntryRow</code>, <code>ClearBrowserDataDialog</code>, <code>TransientNotice</code></p>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="13-browsersettingspage">13. BrowserSettingsPage<a href="#13-browsersettingspage" class="hash-link" aria-label="13. BrowserSettingsPage的直接链接" title="13. BrowserSettingsPage的直接链接" translate="no">​</a></h3>
-<p><a class="" href="/wegent-docs/wework/src/components/settings/BrowserSettingsPage.tsx">wework/src/components/settings/BrowserSettingsPage.tsx</a></p>
+<p><a class="" href="/wegent-docs/wework/dsh/browser-runtime/src/BrowserSettingsPage.tsx">wework/dsh/browser-runtime/src/BrowserSettingsPage.tsx</a></p>
 <p>初始源码结论：设置行、共享 Select 和 Switch 适用；清除数据已走 destructive-ghost，普通管理/重置按钮仍有重复灰色配方。</p>
 <p>修复记录：此页无单独确认的源码缺陷；委托边界不算作已验收。</p>
 <p>入口/调用方：<code>/settings/browser</code>；<a class="" href="/wegent-docs/wework/dsh/ui-core-settings/src/settings-page.tsx">wework/dsh/ui-core-settings/src/settings-page.tsx</a></p>
 <p>依赖/委托：hooks: <code>useTranslation</code>；委托：<code>BrowserHistoryPage</code>, <code>SettingsPage</code>, <code>SettingsPageHeader</code>, <code>History</code>, <code>FolderOpen</code>, <code>ClearBrowserDataDialog</code></p>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="14-computerusesettingspage">14. ComputerUseSettingsPage<a href="#14-computerusesettingspage" class="hash-link" aria-label="14. ComputerUseSettingsPage的直接链接" title="14. ComputerUseSettingsPage的直接链接" translate="no">​</a></h3>
-<p><a class="" href="/wegent-docs/wework/src/components/settings/ComputerUseSettingsPage.tsx">wework/src/components/settings/ComputerUseSettingsPage.tsx</a></p>
+<p><a class="" href="/wegent-docs/wework/dsh/ui-core-settings/src/ComputerUseSettingsPage.tsx">wework/dsh/ui-core-settings/src/ComputerUseSettingsPage.tsx</a></p>
 <p>初始源码结论：设置行与开关共用，权限操作 outline 按钮再次声明边框、圆角和小字号。</p>
 <p>修复记录：重复按钮配方（原证据行 80）：已复用公共控件配方/变体；业务 handler、权限与 pending 取消归属保留，待真实 UI 复核。</p>
 <p>入口/调用方：<code>/settings/computer-use</code>；<a class="" href="/wegent-docs/wework/dsh/ui-core-settings/src/settings-page.tsx">wework/dsh/ui-core-settings/src/settings-page.tsx</a></p>
@@ -123,40 +123,40 @@
 <p><a class="" href="/wegent-docs/wework/src/components/settings/ConnectionsSettingsPage.tsx">wework/src/components/settings/ConnectionsSettingsPage.tsx</a></p>
 <p>初始源码结论：设备操作中普通、主、危险按钮已接共享行为但保留完整局部配方；侧栏 resize 仍用自定义按钮调用 hook，需要与新 Resizable 迁移范围核对。</p>
 <p>修复记录：重复按钮配方（原证据行 167）：已复用公共控件配方/变体；业务 handler、权限与 pending 取消归属保留，待真实 UI 复核。 重复按钮配方（原证据行 268）：已复用公共控件配方/变体；业务 handler、权限与 pending 取消归属保留，待真实 UI 复核。 重复按钮配方（原证据行 397）：已复用公共控件配方/变体；业务 handler、权限与 pending 取消归属保留，待真实 UI 复核。 重复按钮配方（原证据行 1159）：已复用公共控件配方/变体；业务 handler、权限与 pending 取消归属保留，待真实 UI 复核。 重复按钮配方（原证据行 1231）：已复用公共控件配方/变体；业务 handler、权限与 pending 取消归属保留，待真实 UI 复核。</p>
-<p>入口/调用方：桌面工作台在设置打开时挂载连接设置壳。核心设置插件注册 <code>/settings/connections</code>，并在壳内加载设备设置子页。<a class="" href="/wegent-docs/wework/dsh/ui-core-settings/client.js">/settings/connections 注册</a>、<a class="" href="/wegent-docs/wework/src/components/layout/DesktopWorkbenchLayoutView.tsx">桌面工作台</a>、<a class="" href="/wegent-docs/wework/dsh/ui-core-settings/src/settings-page.tsx">核心设置模块</a></p>
+<p>入口/调用方：桌面工作台在设置打开时挂载连接设置壳。核心设置插件注册 <code>/settings/connections</code>，并在壳内加载设备设置子页。<a class="" href="/wegent-docs/wework/dsh/ui-core-settings/client.js">/settings/connections 注册</a>、<a class="" href="/wegent-docs/wework/dsh/ui-core-apps/src/DesktopWorkbenchLayoutView.tsx">桌面工作台</a>、<a class="" href="/wegent-docs/wework/dsh/ui-core-settings/src/settings-page.tsx">核心设置模块</a></p>
 <p>依赖/委托：hooks: <code>useCloudConnection</code>, <code>useTranslation</code>；权限相关标识（非授权结论）：<code>isConnected</code>；委托：<code>Pencil</code>, <code>DeviceVersionBadge</code>, <code>StatusPill</code>, <code>DeviceSurfaceDeviceAction</code>, <code>ActionMenu</code>, <code>CloudDeviceRestartProgress</code>, <code>AlertCircle</code>, <code>Terminal</code>, <code>RemoteTerminal</code>, <code>ConfirmDeleteDeviceDialog</code>, <code>CloudDeviceConnectionInfoDialog</code>, <code>DeviceCard</code>, <code>Code2</code>, <code>SettingsPage</code>, <code>SettingsPageHeader</code>, <code>RemoteTaskAccessSetting</code>, <code>DshSettingsSectionSurface</code>, <code>CloudConnectionDialog</code>, <code>LogOut</code>, <code>CloudModelsSection</code>, <code>ConnectorConnectionsSection</code>, <code>DeviceSection</code>, <code>DeviceGitSyncSection</code>, <code>AddCloudDeviceDialog</code>, <code>WorkbenchCloudDeviceRestarts</code>, <code>DesktopTopBar</code>, <code>ArrowLeft</code>, <code>ExperimentalBadge</code>, <code>DshSettingsSurface</code>, <code>DshSlotSurface</code></p>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="16-contextsettingspage">16. ContextSettingsPage<a href="#16-contextsettingspage" class="hash-link" aria-label="16. ContextSettingsPage的直接链接" title="16. ContextSettingsPage的直接链接" translate="no">​</a></h3>
-<p><a class="" href="/wegent-docs/wework/src/components/settings/ContextSettingsPage.tsx">wework/src/components/settings/ContextSettingsPage.tsx</a></p>
+<p><a class="" href="/wegent-docs/wework/dsh/ui-core-settings/src/ContextSettingsPage.tsx">wework/dsh/ui-core-settings/src/ContextSettingsPage.tsx</a></p>
 <p>初始源码结论：两个相同保存按钮重复 primary 配方；文本域重复背景、边框、圆角、focus 样式，普通字段密度须实测。</p>
 <p>修复记录：重复按钮配方（原证据行 243）：已复用公共控件配方/变体；业务 handler、权限与 pending 取消归属保留，待真实 UI 复核。 重复按钮配方（原证据行 281）：已复用公共控件配方/变体；业务 handler、权限与 pending 取消归属保留，待真实 UI 复核。</p>
 <p>入口/调用方：<code>/settings/personal/context</code>；<a class="" href="/wegent-docs/wework/src/components/settings/MobileSettingsPage.tsx">wework/src/components/settings/MobileSettingsPage.tsx</a>；<a class="" href="/wegent-docs/wework/dsh/ui-core-settings/src/settings-page.tsx">wework/dsh/ui-core-settings/src/settings-page.tsx</a></p>
 <p>依赖/委托：hooks: <code>useTranslation</code>；委托：<code>SettingsPage</code>, <code>SettingsPageHeader</code>, <code>Terminal</code>, <code>CodexPersonalitySettings</code>, <code>Save</code></p>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="17-executionenvironmentssettingspage">17. ExecutionEnvironmentsSettingsPage<a href="#17-executionenvironmentssettingspage" class="hash-link" aria-label="17. ExecutionEnvironmentsSettingsPage的直接链接" title="17. ExecutionEnvironmentsSettingsPage的直接链接" translate="no">​</a></h3>
-<p><a class="" href="/wegent-docs/wework/src/components/settings/ExecutionEnvironmentsSettingsPage.tsx">wework/src/components/settings/ExecutionEnvironmentsSettingsPage.tsx</a></p>
+<p><a class="" href="/wegent-docs/wework/dsh/ui-core-settings/src/ExecutionEnvironmentsSettingsPage.tsx">wework/dsh/ui-core-settings/src/ExecutionEnvironmentsSettingsPage.tsx</a></p>
 <p>初始源码结论：Node/Python 操作直接使用共享 Button outline/ghost，未发现直接重复视觉配方；状态与权限仍需真实运行时。</p>
 <p>修复记录：此页无单独确认的源码缺陷；委托边界不算作已验收。</p>
 <p>入口/调用方：<code>/settings/execution-environments</code>；<a class="" href="/wegent-docs/wework/dsh/ui-core-settings/src/settings-page.tsx">wework/dsh/ui-core-settings/src/settings-page.tsx</a></p>
 <p>依赖/委托：hooks: <code>useTranslation</code>；委托：<code>SettingsPage</code>, <code>SettingsPageHeader</code>, <code>Box</code>, <code>FolderOpen</code>, <code>RotateCcw</code>, <code>RefreshCw</code>, <code>Download</code></p>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="18-generalsettingspage">18. GeneralSettingsPage<a href="#18-generalsettingspage" class="hash-link" aria-label="18. GeneralSettingsPage的直接链接" title="18. GeneralSettingsPage的直接链接" translate="no">​</a></h3>
-<p><a class="" href="/wegent-docs/wework/src/components/settings/GeneralSettingsPage.tsx">wework/src/components/settings/GeneralSettingsPage.tsx</a></p>
+<p><a class="" href="/wegent-docs/wework/dsh/ui-core-settings/src/GeneralSettingsPage.tsx">wework/dsh/ui-core-settings/src/GeneralSettingsPage.tsx</a></p>
 <p>初始源码结论：共享设置行、选择和开关已复用；外部导入、快捷键记录和行为选项仍有局部 unstyled 配方，不能仅以标签类型判断正确性。</p>
 <p>修复记录：此页无单独确认的源码缺陷；委托边界不算作已验收。</p>
 <p>入口/调用方：<code>/settings</code>；<a class="" href="/wegent-docs/wework/src/components/settings/MobileSettingsPage.tsx">wework/src/components/settings/MobileSettingsPage.tsx</a>；<a class="" href="/wegent-docs/wework/dsh/ui-core-settings/src/settings-page.tsx">wework/dsh/ui-core-settings/src/settings-page.tsx</a></p>
 <p>依赖/委托：hooks: <code>useCloudConnection</code>, <code>useWorkbench</code>, <code>useTranslation</code>, <code>useContext</code>；权限相关标识（非授权结论）：<code>isConnected</code>；委托：<code>SettingsPage</code>, <code>SettingsPageHeader</code>, <code>DefaultRunnerSetting</code>, <code>SettingsSegmentedControl</code>, <code>GeneralFixedWorkspaceTabs</code>, <code>DshSettingsSectionSurface</code>, <code>RuntimeConcurrencySettings</code>, <code>Bell</code>, <code>ReplyPredictionSettings</code>, <code>TelemetryCollectionNotice</code>, <code>KeyboardShortcut</code>, <code>Pencil</code>, <code>ExternalContentImportDialog</code>, <code>ConfirmDialog</code></p>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="19-githostingsettingspage">19. GitHostingSettingsPage<a href="#19-githostingsettingspage" class="hash-link" aria-label="19. GitHostingSettingsPage的直接链接" title="19. GitHostingSettingsPage的直接链接" translate="no">​</a></h3>
-<p><a class="" href="/wegent-docs/wework/src/components/settings/GitHostingSettingsPage.tsx">wework/src/components/settings/GitHostingSettingsPage.tsx</a></p>
+<p><a class="" href="/wegent-docs/wework/dsh/ui-git/src/GitHostingSettingsPage.tsx">wework/dsh/ui-git/src/GitHostingSettingsPage.tsx</a></p>
 <p>初始源码结论：Git CLI 刷新、安装、登录复制均有相同 unstyled 灰色按钮配方，可提取共同样式；开关复用 SettingsSwitch。</p>
 <p>修复记录：此页无单独确认的源码缺陷；委托边界不算作已验收。</p>
 <p>入口/调用方：<a class="" href="/wegent-docs/wework/dsh/ui-git/src/settings-page.tsx">wework/dsh/ui-git/src/settings-page.tsx</a></p>
 <p>依赖/委托：hooks: <code>useTranslation</code>；委托：<code>SettingsPage</code>, <code>SettingsPageHeader</code>, <code>RefreshCw</code>, <code>GitBranch</code></p>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="20-harnesssettingspage">20. HarnessSettingsPage<a href="#20-harnesssettingspage" class="hash-link" aria-label="20. HarnessSettingsPage的直接链接" title="20. HarnessSettingsPage的直接链接" translate="no">​</a></h3>
-<p><a class="" href="/wegent-docs/wework/src/components/settings/HarnessSettingsPage.tsx">wework/src/components/settings/HarnessSettingsPage.tsx</a></p>
+<p><a class="" href="/wegent-docs/wework/dsh/ui-core-settings/src/HarnessSettingsPage.tsx">wework/dsh/ui-core-settings/src/HarnessSettingsPage.tsx</a></p>
 <p>初始源码结论：工具展开、启用和权限选择语义分离；可执行文件选择 outline 再写完整配方，重置图标可复用 IconButton。</p>
 <p>修复记录：重复按钮配方（原证据行 309）：已复用公共控件配方/变体；业务 handler、权限与 pending 取消归属保留，待真实 UI 复核。</p>
 <p>入口/调用方：<code>/settings/harnesses</code>；<a class="" href="/wegent-docs/wework/src/components/settings/MobileSettingsPage.tsx">wework/src/components/settings/MobileSettingsPage.tsx</a>；<a class="" href="/wegent-docs/wework/dsh/ui-core-settings/src/settings-page.tsx">wework/dsh/ui-core-settings/src/settings-page.tsx</a></p>
 <p>依赖/委托：hooks: <code>useTranslation</code>；委托：<code>SettingsPage</code>, <code>SettingsPageHeader</code>, <code>ExperimentalBadge</code>, <code>SquareTerminal</code>, <code>ChevronDown</code>, <code>FolderOpen</code>, <code>RotateCcw</code></p>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="21-keyboardshortcutssettingspage">21. KeyboardShortcutsSettingsPage<a href="#21-keyboardshortcutssettingspage" class="hash-link" aria-label="21. KeyboardShortcutsSettingsPage的直接链接" title="21. KeyboardShortcutsSettingsPage的直接链接" translate="no">​</a></h3>
-<p><a class="" href="/wegent-docs/wework/src/components/settings/KeyboardShortcutsSettingsPage.tsx">wework/src/components/settings/KeyboardShortcutsSettingsPage.tsx</a></p>
+<p><a class="" href="/wegent-docs/wework/dsh/ui-core-settings/src/KeyboardShortcutsSettingsPage.tsx">wework/dsh/ui-core-settings/src/KeyboardShortcutsSettingsPage.tsx</a></p>
 <p>初始源码结论：搜索用 compact TextField；快捷键录制和重置为共享行为，清除用 DeleteIconButton；录制按钮 min-h-8 的移动触控目标需实际确认。</p>
 <p>修复记录：此页无单独确认的源码缺陷；委托边界不算作已验收。</p>
 <p>入口/调用方：<code>/settings/personal/keyboard-shortcuts</code>；<a class="" href="/wegent-docs/wework/dsh/ui-core-settings/src/settings-page.tsx">wework/dsh/ui-core-settings/src/settings-page.tsx</a></p>
@@ -165,58 +165,58 @@
 <p><a class="" href="/wegent-docs/wework/src/components/settings/MobileSettingsPage.tsx">wework/src/components/settings/MobileSettingsPage.tsx</a></p>
 <p>初始源码结论：移动菜单和返回按钮显式 44px 或 56px，源码尺寸符合移动最低值；大量重复返回/菜单 DOM 可复用统一移动导航组件。</p>
 <p>修复记录：此页无单独确认的源码缺陷；委托边界不算作已验收。</p>
-<p>入口/调用方：移动工作台在 <code>/settings</code> 及其子路径挂载此页。应用页也在移动布局中通过设置入口直接挂载此页。<a class="" href="/wegent-docs/wework/src/components/layout/MobileWorkbenchLayout.tsx">移动工作台</a>、<a class="" href="/wegent-docs/wework/src/lib/navigation.ts">设置路径判定</a>、<a class="" href="/wegent-docs/wework/dsh/ui-applications/src/SitesPage.tsx">应用页</a></p>
+<p>入口/调用方：移动工作台在 <code>/settings</code> 及其子路径挂载此页。应用页也在移动布局中通过设置入口直接挂载此页。<a class="" href="/wegent-docs/wework/dsh/ui-core-apps/src/MobileWorkbenchLayout.tsx">移动工作台</a>、<a class="" href="/wegent-docs/wework/src/lib/navigation.ts">设置路径判定</a>、<a class="" href="/wegent-docs/wework/dsh/ui-applications/src/SitesPage.tsx">应用页</a></p>
 <p>依赖/委托：hooks: <code>useTranslation</code>；委托：<code>ArrowLeft</code>, <code>DshSettingsSurface</code>, <code>ConnectionsDeviceSettingsPage</code>, <code>QuickPhrasesSettingsPage</code>, <code>RuntimeSettingsPage</code>, <code>GeneralSettingsPage</code>, <code>AppearanceSettingsPage</code>, <code>ContextSettingsPage</code>, <code>AboutSettingsPage</code>, <code>ArchivedConversationsSettingsPage</code>, <code>ExperimentalBadge</code>, <code>HarnessSettingsPage</code>, <code>PluginSettingsPage</code>, <code>SlidersHorizontal</code>, <code>ChevronRight</code>, <code>Palette</code>, <code>Terminal</code>, <code>UserRound</code>, <code>Server</code>, <code>MessageSquareText</code>, <code>ModelSettingsPage</code>, <code>Plug</code>, <code>Globe2</code>, <code>Archive</code>, <code>Package</code></p>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="23-modelsettingspage">23. ModelSettingsPage<a href="#23-modelsettingspage" class="hash-link" aria-label="23. ModelSettingsPage的直接链接" title="23. ModelSettingsPage的直接链接" translate="no">​</a></h3>
-<p><a class="" href="/wegent-docs/wework/src/components/settings/ModelSettingsPage.tsx">wework/src/components/settings/ModelSettingsPage.tsx</a></p>
+<p><a class="" href="/wegent-docs/wework/dsh/ui-core-settings/src/ModelSettingsPage.tsx">wework/dsh/ui-core-settings/src/ModelSettingsPage.tsx</a></p>
 <p>初始源码结论：模型选择/切换用统一控件；详情、刷新、同步 outline 按钮重复边框圆角配方；隐藏文件导入不应误报原生表单遗漏。</p>
 <p>修复记录：重复按钮配方（原证据行 206）：已复用公共控件配方/变体；业务 handler、权限与 pending 取消归属保留，待真实 UI 复核。 重复按钮配方（原证据行 751）：已复用公共控件配方/变体；业务 handler、权限与 pending 取消归属保留，待真实 UI 复核。 重复按钮配方（原证据行 900）：已复用公共控件配方/变体；业务 handler、权限与 pending 取消归属保留，待真实 UI 复核。</p>
 <p>入口/调用方：<code>/settings/personal/models</code>；<a class="" href="/wegent-docs/wework/src/components/settings/MobileSettingsPage.tsx">wework/src/components/settings/MobileSettingsPage.tsx</a>；<a class="" href="/wegent-docs/wework/dsh/ui-core-settings/src/settings-page.tsx">wework/dsh/ui-core-settings/src/settings-page.tsx</a></p>
 <p>依赖/委托：hooks: <code>useCloudConnection</code>, <code>useTranslation</code>；权限相关标识（非授权结论）：<code>isConnected</code>；委托：<code>CodexOfficialModelsSection</code>, <code>LocalCodexModelRow</code>, <code>ChevronDown</code>, <code>ConfirmDialog</code>, <code>SettingsPage</code>, <code>SettingsPageHeader</code>, <code>CodexAuthSettingsSection</code>, <code>LocalCodexSubscriptionToggle</code>, <code>DisconnectedCloudCodexSyncSection</code>, <code>ProviderSettingsSection</code>, <code>CloudModelsSection</code>, <code>DisconnectedCloudModelsSection</code>, <code>RefreshCw</code>, <code>ShieldCheck</code>, <code>Upload</code>, <code>AlertCircle</code></p>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="24-pluginsettingspage">24. PluginSettingsPage<a href="#24-pluginsettingspage" class="hash-link" aria-label="24. PluginSettingsPage的直接链接" title="24. PluginSettingsPage的直接链接" translate="no">​</a></h3>
-<p><a class="" href="/wegent-docs/wework/src/components/settings/PluginSettingsPage.tsx">wework/src/components/settings/PluginSettingsPage.tsx</a></p>
+<p><a class="" href="/wegent-docs/wework/dsh/ui-plugin-center/src/PluginSettingsPage.tsx">wework/dsh/ui-plugin-center/src/PluginSettingsPage.tsx</a></p>
 <p>初始源码结论：页面委托共享 SettingsPage/Group/Row/Switch，无独立普通按钮或删除；加载错误状态需要真实插件端口。</p>
 <p>修复记录：此页无单独确认的源码缺陷；委托边界不算作已验收。</p>
 <p>入口/调用方：<code>/settings/plugins</code>；<a class="" href="/wegent-docs/wework/src/components/settings/MobileSettingsPage.tsx">wework/src/components/settings/MobileSettingsPage.tsx</a>；<a class="" href="/wegent-docs/wework/dsh/ui-core-settings/src/settings-page.tsx">wework/dsh/ui-core-settings/src/settings-page.tsx</a></p>
 <p>依赖/委托：hooks: <code>useTranslation</code>；委托：<code>SettingsPage</code>, <code>SettingsPageHeader</code>, <code>Package</code>, <code>AlertCircle</code></p>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="25-proxysettingspage">25. ProxySettingsPage<a href="#25-proxysettingspage" class="hash-link" aria-label="25. ProxySettingsPage的直接链接" title="25. ProxySettingsPage的直接链接" translate="no">​</a></h3>
-<p><a class="" href="/wegent-docs/wework/src/components/settings/ProxySettingsPage.tsx">wework/src/components/settings/ProxySettingsPage.tsx</a></p>
+<p><a class="" href="/wegent-docs/wework/dsh/ui-core-settings/src/ProxySettingsPage.tsx">wework/dsh/ui-core-settings/src/ProxySettingsPage.tsx</a></p>
 <p>初始源码结论：代理方式采用 RadioGroup；多个保存/重启 primary 按钮使用 h-8/h-9、text-xs/text-sm 的不同局部配方。</p>
 <p>修复记录：重复按钮配方（原证据行 342）：已复用公共控件配方/变体；业务 handler、权限与 pending 取消归属保留，待真实 UI 复核。 重复按钮配方（原证据行 363）：已复用公共控件配方/变体；业务 handler、权限与 pending 取消归属保留，待真实 UI 复核。 重复按钮配方（原证据行 506）：已复用公共控件配方/变体；业务 handler、权限与 pending 取消归属保留，待真实 UI 复核。</p>
 <p>入口/调用方：<code>/settings/personal/proxy</code>；<a class="" href="/wegent-docs/wework/dsh/ui-core-settings/src/settings-page.tsx">wework/dsh/ui-core-settings/src/settings-page.tsx</a></p>
 <p>依赖/委托：hooks: <code>useCloudConnection</code>, <code>useTranslation</code>；权限相关标识（非授权结论）：<code>isConnected</code>；委托：<code>Laptop</code>, <code>RadioGroup</code>, <code>Radio</code>, <code>AlertCircle</code>, <code>SettingsPage</code>, <code>SettingsPageHeader</code>, <code>Network</code>, <code>RefreshCw</code>, <code>ShieldCheck</code></p>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="26-quickphrasessettingspage">26. QuickPhrasesSettingsPage<a href="#26-quickphrasessettingspage" class="hash-link" aria-label="26. QuickPhrasesSettingsPage的直接链接" title="26. QuickPhrasesSettingsPage的直接链接" translate="no">​</a></h3>
-<p><a class="" href="/wegent-docs/wework/src/components/settings/QuickPhrasesSettingsPage.tsx">wework/src/components/settings/QuickPhrasesSettingsPage.tsx</a></p>
+<p><a class="" href="/wegent-docs/wework/dsh/ui-core-settings/src/QuickPhrasesSettingsPage.tsx">wework/dsh/ui-core-settings/src/QuickPhrasesSettingsPage.tsx</a></p>
 <p>初始源码结论：纯 SettingsPage 包装 QuickPhrasesEditor；字段、排序、删除均需在真实编辑器进一步 review。</p>
 <p>修复记录：此页无单独确认的源码缺陷；委托边界不算作已验收。</p>
 <p>入口/调用方：<code>/settings/personal/quick-phrases</code>；<a class="" href="/wegent-docs/wework/src/components/settings/MobileSettingsPage.tsx">wework/src/components/settings/MobileSettingsPage.tsx</a>；<a class="" href="/wegent-docs/wework/dsh/ui-core-settings/src/settings-page.tsx">wework/dsh/ui-core-settings/src/settings-page.tsx</a></p>
 <p>依赖/委托：hooks: <code>useTranslation</code>；委托：<code>SettingsPage</code>, <code>SettingsPageHeader</code>, <code>QuickPhrasesEditor</code></p>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="27-runtimesettingspage">27. RuntimeSettingsPage<a href="#27-runtimesettingspage" class="hash-link" aria-label="27. RuntimeSettingsPage的直接链接" title="27. RuntimeSettingsPage的直接链接" translate="no">​</a></h3>
-<p><a class="" href="/wegent-docs/wework/src/components/settings/RuntimeSettingsPage.tsx">wework/src/components/settings/RuntimeSettingsPage.tsx</a></p>
+<p><a class="" href="/wegent-docs/wework/dsh/ui-core-settings/src/RuntimeSettingsPage.tsx">wework/dsh/ui-core-settings/src/RuntimeSettingsPage.tsx</a></p>
 <p>初始源码结论：运行配置创建/保存重复圆角和小字号 primary 配方，删除已用 DeleteIconButton；MenuSelect 与输入密度需真实比较。</p>
 <p>修复记录：重复按钮配方（原证据行 139）：已复用公共控件配方/变体；业务 handler、权限与 pending 取消归属保留，待真实 UI 复核。 重复按钮配方（原证据行 286）：已复用公共控件配方/变体；业务 handler、权限与 pending 取消归属保留，待真实 UI 复核。</p>
 <p>入口/调用方：<code>/settings/personal/runtimes</code>；<a class="" href="/wegent-docs/wework/src/components/settings/MobileSettingsPage.tsx">wework/src/components/settings/MobileSettingsPage.tsx</a>；<a class="" href="/wegent-docs/wework/dsh/ui-core-settings/src/settings-page.tsx">wework/dsh/ui-core-settings/src/settings-page.tsx</a></p>
 <p>依赖/委托：hooks: <code>useTranslation</code>；委托：<code>SettingsPage</code>, <code>SettingsPageHeader</code>, <code>CloudTodoModal</code>, <code>LoaderCircle</code></p>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="28-worktreessettingspage">28. WorktreesSettingsPage<a href="#28-worktreessettingspage" class="hash-link" aria-label="28. WorktreesSettingsPage的直接链接" title="28. WorktreesSettingsPage的直接链接" translate="no">​</a></h3>
-<p><a class="" href="/wegent-docs/wework/src/components/settings/WorktreesSettingsPage.tsx">wework/src/components/settings/WorktreesSettingsPage.tsx</a></p>
+<p><a class="" href="/wegent-docs/wework/dsh/ui-git/src/WorktreesSettingsPage.tsx">wework/dsh/ui-git/src/WorktreesSettingsPage.tsx</a></p>
 <p>初始源码结论：分支保留确认与恢复语义；禁用清理的 destructive 确认重新设置红色圆角，工作树行条件式按钮配方仍重复。</p>
 <p>修复记录：重复按钮配方（原证据行 607）：已复用公共控件配方/变体；业务 handler、权限与 pending 取消归属保留，待真实 UI 复核。</p>
 <p>入口/调用方：<a class="" href="/wegent-docs/wework/dsh/ui-git/src/settings-page.tsx">wework/dsh/ui-git/src/settings-page.tsx</a></p>
 <p>依赖/委托：hooks: <code>useTranslation</code>；委托：<code>SettingsPage</code>, <code>SettingsPageHeader</code>, <code>RefreshCw</code>, <code>WorktreeRow</code>, <code>CircleCheck</code>, <code>ConfirmDialog</code>, <code>DialogSurface</code></p>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="29-appearancesettingspage">29. AppearanceSettingsPage<a href="#29-appearancesettingspage" class="hash-link" aria-label="29. AppearanceSettingsPage的直接链接" title="29. AppearanceSettingsPage的直接链接" translate="no">​</a></h3>
-<p><a class="" href="/wegent-docs/wework/src/features/appearance/AppearanceSettingsPage.tsx">wework/src/features/appearance/AppearanceSettingsPage.tsx</a></p>
+<p><a class="" href="/wegent-docs/wework/dsh/ui-core-settings/src/AppearanceSettingsPage.tsx">wework/dsh/ui-core-settings/src/AppearanceSettingsPage.tsx</a></p>
 <p>初始源码结论：字体数字字段已 compact、滑块与开关复用；重置和选择背景重复按钮配方，背景移除已 destructive-ghost。</p>
 <p>修复记录：重复按钮配方（原证据行 225）：已复用公共控件配方/变体；业务 handler、权限与 pending 取消归属保留，待真实 UI 复核。 重复按钮配方（原证据行 418）：已复用公共控件配方/变体；业务 handler、权限与 pending 取消归属保留，待真实 UI 复核。</p>
 <p>入口/调用方：<code>/settings/appearance</code>；<a class="" href="/wegent-docs/wework/src/components/settings/MobileSettingsPage.tsx">wework/src/components/settings/MobileSettingsPage.tsx</a>；<a class="" href="/wegent-docs/wework/dsh/ui-core-settings/src/settings-page.tsx">wework/dsh/ui-core-settings/src/settings-page.tsx</a></p>
 <p>依赖/委托：hooks: <code>useTranslation</code>；委托：<code>SettingsPage</code>, <code>SettingsPageHeader</code>, <code>RotateCcw</code>, <code>RangeSlider</code>, <code>WorkbenchBackgroundPreview</code>, <code>Image</code>, <code>FontSizeControl</code></p>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="30-automationspage">30. AutomationsPage<a href="#30-automationspage" class="hash-link" aria-label="30. AutomationsPage的直接链接" title="30. AutomationsPage的直接链接" translate="no">​</a></h3>
-<p><a class="" href="/wegent-docs/wework/src/features/automations/AutomationsPage.tsx">wework/src/features/automations/AutomationsPage.tsx</a></p>
+<p><a class="" href="/wegent-docs/wework/dsh/ui-automations/src/AutomationsPage.tsx">wework/dsh/ui-automations/src/AutomationsPage.tsx</a></p>
 <p>初始源码结论：页面主要组合列表/详情工作区和统一 ConfirmDialog/MobileDrawer；移动菜单 44px，详情错误重试仍局部样式。</p>
 <p>修复记录：此页无单独确认的源码缺陷；委托边界不算作已验收。</p>
 <p>入口/调用方：<a class="" href="/wegent-docs/wework/src/features/todo/StandInConnectionSettings.tsx">wework/src/features/todo/StandInConnectionSettings.tsx</a></p>
 <p>依赖/委托：hooks: <code>useAuth</code>, <code>useWorkbench</code>, <code>useTranslation</code>；权限相关标识（非授权结论）：<code>userId</code>；委托：<code>MobileSettingsPage</code>, <code>ConnectionsSettingsPage</code>, <code>ConfirmDialog</code>, <code>DesktopSidebar</code>, <code>Menu</code>, <code>MobileDrawer</code>, <code>DesktopCollapsedSidebarToggle</code>, <code>AutomationListPane</code>, <code>AutomationDetailWorkspace</code>, <code>AutomationEmptyState</code>, <code>WorkbenchSearchDialog</code></p>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="31-hookssettingspage">31. HooksSettingsPage<a href="#31-hookssettingspage" class="hash-link" aria-label="31. HooksSettingsPage的直接链接" title="31. HooksSettingsPage的直接链接" translate="no">​</a></h3>
-<p><a class="" href="/wegent-docs/wework/src/features/hooks/HooksSettingsPage.tsx">wework/src/features/hooks/HooksSettingsPage.tsx</a></p>
+<p><a class="" href="/wegent-docs/wework/dsh/ui-core-settings/src/HooksSettingsPage.tsx">wework/dsh/ui-core-settings/src/HooksSettingsPage.tsx</a></p>
 <p>初始源码结论：导入/新增操作功能清楚，新增 primary 又重复完整按钮样式；HookEditorDialog 为字段与删除审查边界。</p>
 <p>修复记录：重复按钮配方（原证据行 38）：已复用公共控件配方/变体；业务 handler、权限与 pending 取消归属保留，待真实 UI 复核。</p>
 <p>入口/调用方：<code>/settings/hooks</code>；<a class="" href="/wegent-docs/wework/dsh/ui-core-settings/src/settings-page.tsx">wework/dsh/ui-core-settings/src/settings-page.tsx</a></p>
@@ -249,11 +249,11 @@
 <p><a class="" href="/wegent-docs/wework/dsh/ui-applications/src/SmartAppsMarketplacePage.tsx">wework/dsh/ui-applications/src/SmartAppsMarketplacePage.tsx</a></p>
 <p>初始源码结论：导入/安装/发布大多共享 Button 与 Select；卡片可见性 outline 又重写局部配方，访问成功提示内按钮带 success 修饰需检查只限状态语境。</p>
 <p>修复记录：重复按钮配方（原证据行 1456）：已复用公共控件配方/变体；业务 handler、权限与 pending 取消归属保留，待真实 UI 复核。 重复按钮配方（原证据行 2070）：已复用公共控件配方/变体；业务 handler、权限与 pending 取消归属保留，待真实 UI 复核。</p>
-<p>入口/调用方：<code>/sites</code> 的应用页在智能应用标签中通过 <code>SitesWorkspace</code> 挂载此组件。默认显示市场，<code>view=owned</code> 显示我的应用。<a class="" href="/wegent-docs/wework/dsh/ui-applications/src/SitesPage.tsx">应用页调用方</a>、<a class="" href="/wegent-docs/wework/src/components/sites/SitesWorkspace.tsx">智能应用标签面板</a></p>
+<p>入口/调用方：<code>/sites</code> 的应用页在智能应用标签中通过 <code>SitesWorkspace</code> 挂载此组件。默认显示市场，<code>view=owned</code> 显示我的应用。<a class="" href="/wegent-docs/wework/dsh/ui-applications/src/SitesPage.tsx">应用页调用方</a>、<a class="" href="/wegent-docs/wework/dsh/ui-applications/src/SitesWorkspace.tsx">智能应用标签面板</a></p>
 <p>依赖/委托：hooks: <code>useTranslation</code>；权限相关标识（非授权结论）：<code>accessRole</code>；委托：<code>Upload</code>, <code>CirclePlus</code>, <code>FolderOpen</code>, <code>Download</code>, <code>ApplicationContextToolbar</code>, <code>SmartAppsSectionNav</code>, <code>CheckCircle2</code>, <code>EmptyState</code>, <code>Box</code>, <code>PackageCheck</code>, <code>SmartAppCard</code>, <code>Play</code>, <code>ActionMenu</code>, <code>SmartAppDetails</code>, <code>HarnessAppInstallDialog</code>, <code>SmartAppPublishDialog</code>, <code>SmartAppShareDialog</code>, <code>SmartAppDevelopmentDialog</code>, <code>SmartAppPluginDialog</code>, <code>SmartAppRemoveLocalDialog</code>, <code>VisibilityIcon</code>, <code>Puzzle</code>, <code>DialogSurface</code>, <code>Boxes</code>, <code>ShieldCheck</code>, <code>PackageOpen</code>, <code>CalendarDays</code>, <code>ReactMarkdown</code>, <code>TargetPicker</code>, <code>SmartAppFilePicker</code></p>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="37-automationspage">37. AutomationsPage<a href="#37-automationspage" class="hash-link" aria-label="37. AutomationsPage的直接链接" title="37. AutomationsPage的直接链接" translate="no">​</a></h3>
 <p><a class="" href="/wegent-docs/wework/dsh/ui-automations/src/AutomationsPage.tsx">wework/dsh/ui-automations/src/AutomationsPage.tsx</a></p>
-<p>初始源码结论：只是 re-export 主 AutomationsPage；真实控件审查归对应 feature 页面，不重复宣称 UI 验收。</p>
+<p>初始源码结论：插件拥有独立路由和内嵌日历共用的安排列表与编辑器。</p>
 <p>修复记录：此页无单独确认的源码缺陷；委托边界不算作已验收。</p>
 <p>入口/调用方：DSH动态路由 <code>/automations</code>，由<a class="" href="/wegent-docs/wework/dsh/ui-automations/client.js">client.js</a>注册，经<a class="" href="/wegent-docs/wework/dsh/ui-automations/src/route.tsx">route</a>挂载；构建映射见<a class="" href="/wegent-docs/wework/vite.config.ts">vite.config.ts</a>。</p>
 <p>依赖/委托：无明确 hook/权限线索；仍需解析 host/provider 与数据前提。</p>

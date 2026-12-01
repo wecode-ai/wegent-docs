@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.9.2">
 <title data-rh="true">wework-dsh-ui-plugins | Wegent</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:image" content="https://wecode-ai.github.io/wegent-docs/zh/img/wegent-social-card.png"><meta data-rh="true" name="twitter:image" content="https://wecode-ai.github.io/wegent-docs/zh/img/wegent-social-card.png"><meta data-rh="true" property="og:url" content="https://wecode-ai.github.io/wegent-docs/zh/docs/wework/developer-guide/wework-dsh-ui-plugins"><meta data-rh="true" property="og:locale" content="zh_CN"><meta data-rh="true" property="og:locale:alternate" content="en_US"><meta data-rh="true" name="docusaurus_locale" content="zh"><meta data-rh="true" name="docsearch:language" content="zh"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="wework-dsh-ui-plugins | Wegent"><meta data-rh="true" name="description" content="Core DSH 和新建智能应用默认使用 0.2.0-rc.2；已有应用可继续按 manifest 选择 0.1.0-rc.8。新版客户端 slot 服务由 @deepseek-ai/dsh-client-ui-renderer 提供，不再依赖 dsh-client-runtime。新版 DSH 的原生模块加载器要求匹配的 Electron 运行时指纹，Wework 固定使用其支持的 Electron 44.7.0。"><meta data-rh="true" property="og:description" content="Core DSH 和新建智能应用默认使用 0.2.0-rc.2；已有应用可继续按 manifest 选择 0.1.0-rc.8。新版客户端 slot 服务由 @deepseek-ai/dsh-client-ui-renderer 提供，不再依赖 dsh-client-runtime。新版 DSH 的原生模块加载器要求匹配的 Electron 运行时指纹，Wework 固定使用其支持的 Electron 44.7.0。"><link data-rh="true" rel="icon" href="/wegent-docs/zh/img/wegent.png"><link data-rh="true" rel="canonical" href="https://wecode-ai.github.io/wegent-docs/zh/docs/wework/developer-guide/wework-dsh-ui-plugins"><link data-rh="true" rel="alternate" href="https://wecode-ai.github.io/wegent-docs/docs/wework/developer-guide/wework-dsh-ui-plugins" hreflang="en-US"><link data-rh="true" rel="alternate" href="https://wecode-ai.github.io/wegent-docs/zh/docs/wework/developer-guide/wework-dsh-ui-plugins" hreflang="zh-CN"><link data-rh="true" rel="alternate" href="https://wecode-ai.github.io/wegent-docs/docs/wework/developer-guide/wework-dsh-ui-plugins" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Developer guide","item":"https://wecode-ai.github.io/wegent-docs/zh/docs/category/developer-guide-1"},{"@type":"ListItem","position":2,"name":"wework-dsh-ui-plugins","item":"https://wecode-ai.github.io/wegent-docs/zh/docs/wework/developer-guide/wework-dsh-ui-plugins"}]}</script><link rel="stylesheet" href="/wegent-docs/zh/assets/css/styles.3b869d6d.css">
-<script src="/wegent-docs/zh/assets/js/runtime~main.d95d93cd.js" defer="defer"></script>
+<script src="/wegent-docs/zh/assets/js/runtime~main.9f79bd09.js" defer="defer"></script>
 <script src="/wegent-docs/zh/assets/js/main.689bbdac.js" defer="defer"></script>
 </head>
 <body class="navigation-with-keyboard">
@@ -111,11 +111,15 @@ Core DSH。每次安装或更新先通过原生窗口确认来源和执行风险
 <li class=""><code>@wegent/dsh-ui-automations</code></li>
 <li class=""><code>@wegent/dsh-ui-cloud-work</code></li>
 <li class=""><code>@wegent/dsh-ui-git</code></li>
+<li class=""><code>@wegent/dsh-ui-collaboration-exp</code></li>
+<li class=""><code>@wegent/dsh-ui-feedback</code></li>
+<li class=""><code>@wegent/dsh-ui-process-explorer</code></li>
+<li class=""><code>@wegent/dsh-ui-reply-predictions</code></li>
+<li class=""><code>@wegent/dsh-ui-home-focus</code></li>
+<li class=""><code>@wegent/dsh-ui-home-developer</code></li>
+<li class=""><code>@wegent/dsh-ui-outputs</code></li>
 </ul>
-<p>这些包与第三方插件使用相同的 slot 协议。内置插件可以在 contribution 描述中
-声明 Wework 私有的 <code>component</code> id，由 Wework React 树渲染已有页面实现，以继承
-Auth、Cloud、Workbench 等宿主 Context。第三方插件不应使用该字段，应把自己的
-React 组件传给 <code>ctx.wework.ui.register</code> 的第四个参数。</p>
+<p>各插件的 client 注册 slot 贡献，构建入口加载插件目录中的页面、状态和交互实现。工作台向页面提供共享布局、任务导航和生命周期。Electron 负责原生窗口与进程采样。</p>
 <p><code>@wegent/dsh-ui-git</code> 是上述通用位置接口的一种实现。它向工作区菜单、项目工作栏、
 项目创建菜单、任务状态、环境面板和看板卡片贡献自己的组件，并贡献“代码托管”和
 “工作树”设置页。分支、提交、推送、克隆、PR / MR 与执行参数均由插件组件解释；
