@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.9.2">
 <title data-rh="true">E2E 自动化 | Wegent</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:image" content="https://wecode-ai.github.io/wegent-docs/zh/img/wegent-social-card.png"><meta data-rh="true" name="twitter:image" content="https://wecode-ai.github.io/wegent-docs/zh/img/wegent-social-card.png"><meta data-rh="true" property="og:url" content="https://wecode-ai.github.io/wegent-docs/zh/docs/wework/developer-guide/wework-e2e-automation"><meta data-rh="true" property="og:locale" content="zh_CN"><meta data-rh="true" property="og:locale:alternate" content="en_US"><meta data-rh="true" name="docusaurus_locale" content="zh"><meta data-rh="true" name="docsearch:language" content="zh"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="E2E 自动化 | Wegent"><meta data-rh="true" name="description" content="CI 后台任务负载策略"><meta data-rh="true" property="og:description" content="CI 后台任务负载策略"><link data-rh="true" rel="icon" href="/wegent-docs/zh/img/wegent.png"><link data-rh="true" rel="canonical" href="https://wecode-ai.github.io/wegent-docs/zh/docs/wework/developer-guide/wework-e2e-automation"><link data-rh="true" rel="alternate" href="https://wecode-ai.github.io/wegent-docs/docs/wework/developer-guide/wework-e2e-automation" hreflang="en-US"><link data-rh="true" rel="alternate" href="https://wecode-ai.github.io/wegent-docs/zh/docs/wework/developer-guide/wework-e2e-automation" hreflang="zh-CN"><link data-rh="true" rel="alternate" href="https://wecode-ai.github.io/wegent-docs/docs/wework/developer-guide/wework-e2e-automation" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Developer guide","item":"https://wecode-ai.github.io/wegent-docs/zh/docs/category/developer-guide-1"},{"@type":"ListItem","position":2,"name":"E2E 自动化","item":"https://wecode-ai.github.io/wegent-docs/zh/docs/wework/developer-guide/wework-e2e-automation"}]}</script><link rel="stylesheet" href="/wegent-docs/zh/assets/css/styles.3b869d6d.css">
-<script src="/wegent-docs/zh/assets/js/runtime~main.f6e69c5c.js" defer="defer"></script>
+<script src="/wegent-docs/zh/assets/js/runtime~main.2f3be7bb.js" defer="defer"></script>
 <script src="/wegent-docs/zh/assets/js/main.7d847a8f.js" defer="defer"></script>
 </head>
 <body class="navigation-with-keyboard">
@@ -160,15 +160,31 @@ checkpoint 并发上限保持 4。保留的 Core 性能基准分片以及 Cloud 
 </ul>
 <h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="模型-fixture">模型 fixture<a href="#模型-fixture" class="hash-link" aria-label="模型 fixture的直接链接" title="模型 fixture的直接链接" translate="no">​</a></h4>
 <ul>
-<li class="">普通场景使用 runner 提供的回环模型端点。通过场景的 <code>handleHttp</code> 钩子
-提供场景需要的模型响应，应用、运行时和工具调用仍走真实链路。</li>
-<li class="">从 <code>e2e/desktop/modules/model-sse.mjs</code> 导入 <code>sse(events)</code> 编码一批事件，
+<li class="">
+<p>普通场景使用 runner 提供的回环模型端点。通过场景的 <code>handleHttp</code> 钩子
+提供场景需要的模型响应，应用、运行时和工具调用仍走真实链路。</p>
+</li>
+<li class="">
+<p>从 <code>e2e/desktop/modules/model-sse.mjs</code> 导入 <code>sse(events)</code> 编码一批事件，
 或用 <code>writeSseEvents(response, events)</code> 逐帧写入。需要复用 Responses 协议的
-终态输出合并逻辑时，用 <code>response-protocol.mjs</code> 中的 <code>createSse</code>。</li>
-<li class="">从 <code>e2e/desktop/modules/model-response-gates.mjs</code> 导入 <code>createModelResponseGates()</code>，
+终态输出合并逻辑时，用 <code>response-protocol.mjs</code> 中的 <code>createSse</code>。</p>
+</li>
+<li class="">
+<p>从 <code>e2e/desktop/modules/model-response-gates.mjs</code> 导入 <code>createModelResponseGates()</code>，
 每段需要暂停的响应调用一次 <code>gates.pause()</code>。模型写出部分响应后等待
 <code>gate.promise</code>，场景观测到目标状态后调用 <code>gate.resolve()</code>。在场景清理时调用
-<code>gates.cleanup()</code>，统一释放仍在等待的响应。</li>
+<code>gates.cleanup()</code>，统一释放仍在等待的响应。</p>
+</li>
+<li class="">
+<p>共享 Codex 配置将 ChatGPT 后端请求指向回环故障端点。端点接收请求后保持响应挂起，
+由 Codex 自身的超时或取消机制结束请求。桌面 E2E 的 HTTP 请求诊断会保留这类请求的路径
+和中断时间。模型推理仍由原模型 fixture 提供。</p>
+</li>
+<li class="">
+<p>订阅、云配置和代理隔离场景可以指定自己的 ChatGPT 后端或阻塞代理，以验证真实协议。
+本地真实模型模式继续使用真实模型配置。此注入覆盖 Codex 配置管理的 ChatGPT 后端请求，
+作用范围是 HTTP 响应超时。</p>
+</li>
 </ul>
 <h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="等待可观测状态">等待可观测状态<a href="#等待可观测状态" class="hash-link" aria-label="等待可观测状态的直接链接" title="等待可观测状态的直接链接" translate="no">​</a></h4>
 <ul>

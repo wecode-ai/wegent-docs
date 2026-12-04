@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.9.2">
 <title data-rh="true">E2E Automation | Wegent</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:image" content="https://wecode-ai.github.io/wegent-docs/img/wegent-social-card.png"><meta data-rh="true" name="twitter:image" content="https://wecode-ai.github.io/wegent-docs/img/wegent-social-card.png"><meta data-rh="true" property="og:url" content="https://wecode-ai.github.io/wegent-docs/docs/wework/developer-guide/wework-e2e-automation"><meta data-rh="true" property="og:locale" content="en_US"><meta data-rh="true" property="og:locale:alternate" content="zh_CN"><meta data-rh="true" name="docusaurus_locale" content="en"><meta data-rh="true" name="docsearch:language" content="en"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="E2E Automation | Wegent"><meta data-rh="true" name="description" content="CI background task load policy"><meta data-rh="true" property="og:description" content="CI background task load policy"><link data-rh="true" rel="icon" href="/wegent-docs/img/wegent.png"><link data-rh="true" rel="canonical" href="https://wecode-ai.github.io/wegent-docs/docs/wework/developer-guide/wework-e2e-automation"><link data-rh="true" rel="alternate" href="https://wecode-ai.github.io/wegent-docs/docs/wework/developer-guide/wework-e2e-automation" hreflang="en-US"><link data-rh="true" rel="alternate" href="https://wecode-ai.github.io/wegent-docs/zh/docs/wework/developer-guide/wework-e2e-automation" hreflang="zh-CN"><link data-rh="true" rel="alternate" href="https://wecode-ai.github.io/wegent-docs/docs/wework/developer-guide/wework-e2e-automation" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Developer guide","item":"https://wecode-ai.github.io/wegent-docs/docs/category/developer-guide-1"},{"@type":"ListItem","position":2,"name":"E2E Automation","item":"https://wecode-ai.github.io/wegent-docs/docs/wework/developer-guide/wework-e2e-automation"}]}</script><link rel="stylesheet" href="/wegent-docs/assets/css/styles.3b869d6d.css">
-<script src="/wegent-docs/assets/js/runtime~main.fae967f4.js" defer="defer"></script>
+<script src="/wegent-docs/assets/js/runtime~main.900070fd.js" defer="defer"></script>
 <script src="/wegent-docs/assets/js/main.5b75b764.js" defer="defer"></script>
 </head>
 <body class="navigation-with-keyboard">
@@ -172,18 +172,36 @@ hook runs while the controller, proxies, and Backend are still available.</li>
 </ul>
 <h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="model-fixtures">Model fixtures<a href="#model-fixtures" class="hash-link" aria-label="Direct link to Model fixtures" title="Direct link to Model fixtures" translate="no">​</a></h4>
 <ul>
-<li class="">Use the runner&#x27;s loopback model endpoint for ordinary scenarios. The scenario&#x27;s
+<li class="">
+<p>Use the runner&#x27;s loopback model endpoint for ordinary scenarios. The scenario&#x27;s
 <code>handleHttp</code> hook can supply scenario-specific model responses while the app,
-runtime, and tool calls continue through their real paths.</li>
-<li class="">Import <code>sse(events)</code> from <code>e2e/desktop/modules/model-sse.mjs</code> to encode a
+runtime, and tool calls continue through their real paths.</p>
+</li>
+<li class="">
+<p>Import <code>sse(events)</code> from <code>e2e/desktop/modules/model-sse.mjs</code> to encode a
 batch or use <code>writeSseEvents(response, events)</code> to write frames individually.
 Use <code>createSse</code> from <code>response-protocol.mjs</code> when a Responses stream needs the
-existing terminal-output merge.</li>
-<li class="">Import <code>createModelResponseGates()</code> from
+existing terminal-output merge.</p>
+</li>
+<li class="">
+<p>Import <code>createModelResponseGates()</code> from
 <code>e2e/desktop/modules/model-response-gates.mjs</code> and call <code>gates.pause()</code> for
 each stage that needs a pause. Await <code>gate.promise</code> after writing a partial
 response and call <code>gate.resolve()</code> once the scenario observes the expected
-state. Call <code>gates.cleanup()</code> during teardown to release all pending responses.</li>
+state. Call <code>gates.cleanup()</code> during teardown to release all pending responses.</p>
+</li>
+<li class="">
+<p>The shared Codex configuration routes ChatGPT backend requests to a loopback
+fault endpoint. The endpoint leaves the response pending until Codex times
+out or cancels. The desktop E2E HTTP diagnostics record the request path and
+abort time. Model inference continues through the existing model fixture.</p>
+</li>
+<li class="">
+<p>Subscription, cloud configuration, and proxy isolation scenarios can specify
+their own ChatGPT backend or blocking proxy to verify the real protocol.
+Local real-model mode uses its real model configuration. Fault injection
+covers the HTTP response deadline for configured Codex ChatGPT backend calls.</p>
+</li>
 </ul>
 <h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="waiting-for-observable-state">Waiting for observable state<a href="#waiting-for-observable-state" class="hash-link" aria-label="Direct link to Waiting for observable state" title="Direct link to Waiting for observable state" translate="no">​</a></h4>
 <ul>
