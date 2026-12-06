@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.9.2">
 <title data-rh="true">与 AI 协作 | Wegent</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:image" content="https://wecode-ai.github.io/wegent-docs/zh/img/wegent-social-card.png"><meta data-rh="true" name="twitter:image" content="https://wecode-ai.github.io/wegent-docs/zh/img/wegent-social-card.png"><meta data-rh="true" property="og:url" content="https://wecode-ai.github.io/wegent-docs/zh/docs/wework/tasks"><meta data-rh="true" property="og:locale" content="zh_CN"><meta data-rh="true" property="og:locale:alternate" content="en_US"><meta data-rh="true" name="docusaurus_locale" content="zh"><meta data-rh="true" name="docsearch:language" content="zh"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="与 AI 协作 | Wegent"><meta data-rh="true" name="description" content="在 Wework 中续谈设备任务"><meta data-rh="true" property="og:description" content="在 Wework 中续谈设备任务"><link data-rh="true" rel="icon" href="/wegent-docs/zh/img/wegent.png"><link data-rh="true" rel="canonical" href="https://wecode-ai.github.io/wegent-docs/zh/docs/wework/tasks"><link data-rh="true" rel="alternate" href="https://wecode-ai.github.io/wegent-docs/docs/wework/tasks" hreflang="en-US"><link data-rh="true" rel="alternate" href="https://wecode-ai.github.io/wegent-docs/zh/docs/wework/tasks" hreflang="zh-CN"><link data-rh="true" rel="alternate" href="https://wecode-ai.github.io/wegent-docs/docs/wework/tasks" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"与 AI 协作","item":"https://wecode-ai.github.io/wegent-docs/zh/docs/wework/tasks"}]}</script><link rel="stylesheet" href="/wegent-docs/zh/assets/css/styles.3b869d6d.css">
-<script src="/wegent-docs/zh/assets/js/runtime~main.c4ca085b.js" defer="defer"></script>
+<script src="/wegent-docs/zh/assets/js/runtime~main.657a31c0.js" defer="defer"></script>
 <script src="/wegent-docs/zh/assets/js/main.7d847a8f.js" defer="defer"></script>
 </head>
 <body class="navigation-with-keyboard">
@@ -23,7 +23,9 @@
 <a id="sequential-messages"></a>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="按顺序发送消息">按顺序发送消息<a href="#按顺序发送消息" class="hash-link" aria-label="按顺序发送消息的直接链接" title="按顺序发送消息的直接链接" translate="no">​</a></h3>
 <p>在新建或已有的个人 Codex、Claude Code 会话中，点击输入框工具栏的列表图标 <strong>按顺序发送</strong>。输入框已有内容时，第一条会沿用当前草稿。逐条输入正文，选择普通、计划或 Goal 模式，可以为每条单独添加附件，再用上下箭头调整顺序。</p>
-<p>点 <strong>确认发送整组</strong> 后，待发送项显示在输入框上方。普通或计划消息在本轮成功结束后放行。Goal 可能跨越多轮，只有目标完成且最后一轮结束时才会放行下一条。失败或取消时，队列保留后续消息。可以重试当前条，也可以移除它再手动继续。</p>
+<p>点 <strong>确认发送整组</strong> 后，待发送消息显示在输入框上方的同一个队列里。在会话忙碌时单独排队发送的消息接在队尾。执行器确认开始处理某条消息后，该条从待发送列表移除。普通或计划消息在本轮成功结束后放行下一条。Goal 可能跨越多轮，下一条要等目标完成且最后一轮结束。失败或取消时，队列会显示失败项并保留后续消息。可以重试当前条，也可以移除它再手动继续。</p>
+<p>Goal 因订阅而等待时，后续消息继续排队。订阅唤醒 Goal 后，队列会等到它完成再继续。</p>
+<p>在待发送消息的更多菜单中选择 <strong>编辑</strong>，可直接在原输入框改正文。保存会更新原队列位置，保存或取消后会恢复你之前的草稿。</p>
 <p>点 <strong>保存为快捷短语</strong> 并输入名称，可重复使用整组。在输入框工具栏打开 <strong>快捷短语</strong> 并选择消息组，会先进入编辑区供你检查，确认后才发送。已有的单条短语仍会直接填入输入框。</p>
 <p>队列保存在执行设备上。切换会话不影响顺序，执行器离线时等设备重新上线。若重启后无法确认某条是否已发送，队列会停在该条供你处理。</p>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="持续目标的状态与控制">持续目标的状态与控制<a href="#持续目标的状态与控制" class="hash-link" aria-label="持续目标的状态与控制的直接链接" title="持续目标的状态与控制的直接链接" translate="no">​</a></h3>
