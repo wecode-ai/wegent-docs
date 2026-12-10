@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.9.2">
 <title data-rh="true">我的助理 | Wegent</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:image" content="https://wecode-ai.github.io/wegent-docs/zh/img/wegent-social-card.png"><meta data-rh="true" name="twitter:image" content="https://wecode-ai.github.io/wegent-docs/zh/img/wegent-social-card.png"><meta data-rh="true" property="og:url" content="https://wecode-ai.github.io/wegent-docs/zh/docs/wework/personal-stand-in"><meta data-rh="true" property="og:locale" content="zh_CN"><meta data-rh="true" property="og:locale:alternate" content="en_US"><meta data-rh="true" name="docusaurus_locale" content="zh"><meta data-rh="true" name="docsearch:language" content="zh"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="我的助理 | Wegent"><meta data-rh="true" name="description" content="从 Wework 左侧栏选择 我的助理。在桌面端的 插件 和 应用 页面也可以从左侧栏直接打开。启用协作体验预览时，这里会打开新版助理中心。关闭预览后，同一入口显示原有助理页面。已配置的助理、来源和处理记录会保留。"><meta data-rh="true" property="og:description" content="从 Wework 左侧栏选择 我的助理。在桌面端的 插件 和 应用 页面也可以从左侧栏直接打开。启用协作体验预览时，这里会打开新版助理中心。关闭预览后，同一入口显示原有助理页面。已配置的助理、来源和处理记录会保留。"><link data-rh="true" rel="icon" href="/wegent-docs/zh/img/wegent.png"><link data-rh="true" rel="canonical" href="https://wecode-ai.github.io/wegent-docs/zh/docs/wework/personal-stand-in"><link data-rh="true" rel="alternate" href="https://wecode-ai.github.io/wegent-docs/docs/wework/personal-stand-in" hreflang="en-US"><link data-rh="true" rel="alternate" href="https://wecode-ai.github.io/wegent-docs/zh/docs/wework/personal-stand-in" hreflang="zh-CN"><link data-rh="true" rel="alternate" href="https://wecode-ai.github.io/wegent-docs/docs/wework/personal-stand-in" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"我的助理","item":"https://wecode-ai.github.io/wegent-docs/zh/docs/wework/personal-stand-in"}]}</script><link rel="stylesheet" href="/wegent-docs/zh/assets/css/styles.3b869d6d.css">
-<script src="/wegent-docs/zh/assets/js/runtime~main.916739d6.js" defer="defer"></script>
+<script src="/wegent-docs/zh/assets/js/runtime~main.9daa520c.js" defer="defer"></script>
 <script src="/wegent-docs/zh/assets/js/main.7d847a8f.js" defer="defer"></script>
 </head>
 <body class="navigation-with-keyboard">
@@ -168,7 +168,7 @@
 <a id="dingtalk-delegation"></a>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="连接钉钉">连接钉钉<a href="#连接钉钉" class="hash-link" aria-label="连接钉钉的直接链接" title="连接钉钉的直接链接" translate="no">​</a></h3>
 <p>首次引导、默认助理和已添加助理共用钉钉连接页。点 <strong>添加接收范围</strong>，一次选择 <strong>全部消息</strong>、<strong>群聊</strong> 或 <strong>私聊</strong>。<strong>全部消息</strong> 包含可访问群聊的每条新消息和所有联系人发来的新私聊。要只收全部私聊，添加 <strong>私聊 → 全部私聊</strong>。选 <strong>指定群聊</strong> 或 <strong>指定联系人</strong> 才显示搜索。返回后可点已选范围修改或移除。群聊可选 <strong>每条新消息</strong> 或 <strong>仅 @ 我</strong>。私聊收到每条新消息时触发。在范围详情页点 <strong>放弃</strong> 会丢弃本次修改；点左上角返回时若有未保存修改会先询问是否放弃。在范围详情页点击 <strong>保存接收范围</strong> 后回到钉钉的接收范围列表。</p>
-<p>默认助理的普通钉钉连接在发消息前需要你确认。</p>
+<p>默认助理的钉钉范围默认开启 <strong>发送前逐次确认</strong>。关闭开关、确认并保存范围后，助理可在该范围内持续回复。在确认对话框中取消会保留逐次确认。</p>
 <p>当你请助理通过钉钉向联系人询问业务问题时，可以确认发送并在整个交流期间临时接收回复。对方引用该问题回复后，助理会在原会话中继续工作。单聊中只有一个未结束的问询时，普通回复也可作为候选反馈，优先交给问询所属会话，避免同时触发该联系人的常规订阅。存在多个候选问询时，沿用已有的归属确认流程。收到答案或结束当前执行轮次后，助理继续接收补充和纠正。整个任务确认完成时，助理关闭该任务的剩余问询；如果问询所属会话关联的 Issue 已完成或取消，或问询所属 Goal 已完成，则自动结束等待。你也可以要求取消等待，默认等待期限为 7 天。群聊的临时接收需要已有的该群全部消息接收权限。</p>
 <a id="dingtalk-blacklist"></a>
 <p>要排除群聊或联系人，打开已添加的群聊或私聊范围，或从 <strong>添加接收范围</strong> 进入相应类型，把 <strong>范围规则</strong> 设为 <strong>排除所选</strong>，再搜索并勾选要排除的条目。取消勾选并保存可恢复接收。排除期间已轮询的消息会被过滤，轮询进度继续推进。如果设备离线或来源读取失败，恢复接收后仍可能收到此前未拉取的消息。排除只影响当前助理从该账号和来源类型接收新消息及派发尚未处理的消息。</p>
@@ -183,7 +183,7 @@
 <p>连接来源由 DSH 的统一 EventBus 调度。助理、GitHub／GitLab 侧边栏和任务订阅登记各自的监听来源，宿主合并重复采集，插件按资源读取，Executor 分别保存游标和投递回执。单次来源采集最多等待 15 秒，超时会取消该采集；已经进入会话的模型轮次按原会话管理。</p>
 <p>每个来源可分别设置为手动交办、操作前询问，或自动处理。新钉钉连接默认在操作前询问。接入使用执行设备上已安装的钉钉插件及其账号；需要登录时，通过原有钉钉连接入口完成授权。</p>
 <p>助理读取已连接会话的截图时，图片随该会话的只读查询下载到系统生成的临时文件，不会为查看图片再次要求操作授权。账号未登录或原有来源权限失效时，仍需恢复对应连接。要求在群聊中 @ 同事时，助理需要取得真实人员 ID 并通过回复工具的提及参数发送；正文里的“@姓名”只是文本。发送回复仍遵循该来源的确认设置，接口接受消息不代表已验证对方收到提醒。</p>
-<p>进入 <strong>我的助理 → 助理详情 → 管理助理 → 连接 → 来源详情 → 处理方式</strong>，“处理方式”入口先显示当前策略摘要，点击右侧明确标出的 <strong>配置</strong>（整行均可点击）后展开设置，点击 <strong>收起</strong> 可折叠；保存助理设置后生效：</p>
+<p>进入 <strong>我的助理 → 助理详情 → 管理助理 → 连接 → 来源详情 → 处理方式</strong>，只有一组策略的钉钉范围会直接显示设置。对于折叠显示策略摘要的来源，点击 <strong>配置</strong> 展开设置，点击 <strong>收起</strong> 折叠。保存助理设置后生效：</p>
 <ul>
 <li class=""><strong>处理方式</strong>：用下拉框选择 <strong>手动处理</strong>、<strong>后台排队</strong> 或 <strong>触发即处理</strong>。后台排队从当前来源首条待处理事件入队时起等待五分钟，再由助理判断需要处理的事件。新配置的钉钉来源默认触发即处理，已保存的来源继续使用各自的处理方式。</li>
 <li class=""><strong>每次新建会话</strong>：默认关闭，继续这个来源的同一会话；开启后，每个新事件各用一个独立会话。关闭时，同一助理、同一账号下的同一具体来源使用同一会话，不同群聊、联系人或来源不混用。“全部范围”内的不同具体来源也不合并。明确回复未归档的已有工作仍返回原会话，重复投递不会再建会话。</li>
