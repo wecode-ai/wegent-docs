@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.9.2">
 <title data-rh="true">Settings and data | Wegent</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:image" content="https://wecode-ai.github.io/wegent-docs/img/wegent-social-card.png"><meta data-rh="true" name="twitter:image" content="https://wecode-ai.github.io/wegent-docs/img/wegent-social-card.png"><meta data-rh="true" property="og:url" content="https://wecode-ai.github.io/wegent-docs/docs/wework/settings"><meta data-rh="true" property="og:locale" content="en_US"><meta data-rh="true" property="og:locale:alternate" content="zh_CN"><meta data-rh="true" name="docusaurus_locale" content="en"><meta data-rh="true" name="docsearch:language" content="en"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="Settings and data | Wegent"><meta data-rh="true" name="description" content="Open bottom-left account menu → Settings, then select a page from the grouped navigation. See Interface navigation and feature locations for all entries, visibility conditions and missing-entry checks."><meta data-rh="true" property="og:description" content="Open bottom-left account menu → Settings, then select a page from the grouped navigation. See Interface navigation and feature locations for all entries, visibility conditions and missing-entry checks."><link data-rh="true" rel="icon" href="/wegent-docs/img/wegent.png"><link data-rh="true" rel="canonical" href="https://wecode-ai.github.io/wegent-docs/docs/wework/settings"><link data-rh="true" rel="alternate" href="https://wecode-ai.github.io/wegent-docs/docs/wework/settings" hreflang="en-US"><link data-rh="true" rel="alternate" href="https://wecode-ai.github.io/wegent-docs/zh/docs/wework/settings" hreflang="zh-CN"><link data-rh="true" rel="alternate" href="https://wecode-ai.github.io/wegent-docs/docs/wework/settings" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Settings and data","item":"https://wecode-ai.github.io/wegent-docs/docs/wework/settings"}]}</script><link rel="stylesheet" href="/wegent-docs/assets/css/styles.3b869d6d.css">
-<script src="/wegent-docs/assets/js/runtime~main.69a20497.js" defer="defer"></script>
-<script src="/wegent-docs/assets/js/main.5b75b764.js" defer="defer"></script>
+<script src="/wegent-docs/assets/js/runtime~main.f6ad0df8.js" defer="defer"></script>
+<script src="/wegent-docs/assets/js/main.48e0d070.js" defer="defer"></script>
 </head>
 <body class="navigation-with-keyboard">
 <svg style="display: none;"><defs>
@@ -163,9 +163,25 @@ versions, or other critical files, follow the recovery instructions and then cho
 <p>Common macOS shortcuts include:</p>
 <table><thead><tr><th>Action</th><th>Shortcut</th></tr></thead><tbody><tr><td>Open Settings</td><td><code>Command+,</code></td></tr><tr><td>Toggle left sidebar</td><td><code>Command+B</code></td></tr><tr><td>Toggle right workspace</td><td><code>Option+Command+B</code></td></tr><tr><td>Toggle bottom panel</td><td><code>Command+J</code></td></tr><tr><td>Back / Forward</td><td><code>Command+[</code> / <code>Command+]</code></td></tr><tr><td>Select model</td><td><code>Control+Shift+M</code></td></tr><tr><td>Appshot</td><td><code>Command+Shift+2</code></td></tr></tbody></table>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="local-harnesses">Local harnesses<a href="#local-harnesses" class="hash-link" aria-label="Direct link to Local harnesses" title="Direct link to Local harnesses" translate="no">​</a></h2>
+<a id="local-coding-harnesses"></a>
+<p>Open <strong>Settings → Coding → Coding tools → Conversation tools</strong> to see whether Codex and Claude Code
+are available on this device. For Antigravity, select <strong>Sign in to Antigravity</strong>. If the tool is
+not on your PATH, select <strong>Configure</strong>, choose the installed executable, and sign in from
+the form. Wework opens your system browser. After you sign in, paste the displayed authorization
+code in Settings and select <strong>Finish sign-in</strong>. Once the tool is available, select it in the
+conversation model picker. Use <strong>Cancel sign-in</strong> to stop waiting. The first successful sign-in
+saves the configuration. For an already connected instance, use <strong>Save</strong> to apply configuration changes.</p>
+<p>If a conversation reports that Antigravity requires sign-in, go to <strong>Conversation tools → Antigravity → Edit → Sign in again</strong>, then start a new conversation. Existing conversations remain bound to their original instance configuration and their history remains readable.</p>
+<p>For other compatible tools, select <strong>Add ACP tool</strong>. Enter the instance name, executable, and one
+default argument per line, then save. The executable receives those arguments directly. If the tool
+requires sign-in, complete it with the tool and save the configuration again to recheck availability.
+Use the model picker when starting a local conversation to choose the available instance and model. The permission menu shows which modes the tool can enforce.
+Select <strong>Edit</strong> to change an instance or choose <strong>Remove</strong> and confirm. Conversation history remains readable after removal.</p>
 <table><thead><tr><th>Field</th><th>Steps and effect</th></tr></thead><tbody><tr><td>Executable</td><td>Leave blank for detection or select a local executable; restore automatic detection if needed</td></tr><tr><td>Permission mode</td><td>For Claude Code, choose default, plan or the explicit permission-bypass option only after understanding its risks</td></tr><tr><td>Default arguments</td><td>Enter one argument per line; the application does not parse these through a shell</td></tr><tr><td>Environment</td><td>Enter one NAME=VALUE per line; saved on this device, not in chat</td></tr></tbody></table>
 <p>The desktop app can launch an installed OpenCode, Claude Code, or Kimi Code executable as a local coding
-harness. Under <strong>Settings → Coding → Coding tools</strong> (experimental), you can:</p>
+harness. These switches apply to terminal sessions. For example, turning off Claude Code here
+still allows you to use a configured Claude Code instance in the conversation model picker.
+Under <strong>Settings → Coding → Coding tools → Terminal coding tools</strong> (experimental), you can:</p>
 <ul>
 <li class="">Enable or hide each harness. Only enabled harnesses that are detected successfully appear in
 the new-conversation runtime selector.</li>

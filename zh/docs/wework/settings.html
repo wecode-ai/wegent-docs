@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.9.2">
 <title data-rh="true">设置与数据 | Wegent</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:image" content="https://wecode-ai.github.io/wegent-docs/zh/img/wegent-social-card.png"><meta data-rh="true" name="twitter:image" content="https://wecode-ai.github.io/wegent-docs/zh/img/wegent-social-card.png"><meta data-rh="true" property="og:url" content="https://wecode-ai.github.io/wegent-docs/zh/docs/wework/settings"><meta data-rh="true" property="og:locale" content="zh_CN"><meta data-rh="true" property="og:locale:alternate" content="en_US"><meta data-rh="true" name="docusaurus_locale" content="zh"><meta data-rh="true" name="docsearch:language" content="zh"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="设置与数据 | Wegent"><meta data-rh="true" name="description" content="打开 左下角账户菜单 → 设置 后，在左侧按分组选择页面。完整入口、显示条件和找不到按钮时的检查步骤见界面导航与功能位置。"><meta data-rh="true" property="og:description" content="打开 左下角账户菜单 → 设置 后，在左侧按分组选择页面。完整入口、显示条件和找不到按钮时的检查步骤见界面导航与功能位置。"><link data-rh="true" rel="icon" href="/wegent-docs/zh/img/wegent.png"><link data-rh="true" rel="canonical" href="https://wecode-ai.github.io/wegent-docs/zh/docs/wework/settings"><link data-rh="true" rel="alternate" href="https://wecode-ai.github.io/wegent-docs/docs/wework/settings" hreflang="en-US"><link data-rh="true" rel="alternate" href="https://wecode-ai.github.io/wegent-docs/zh/docs/wework/settings" hreflang="zh-CN"><link data-rh="true" rel="alternate" href="https://wecode-ai.github.io/wegent-docs/docs/wework/settings" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"设置与数据","item":"https://wecode-ai.github.io/wegent-docs/zh/docs/wework/settings"}]}</script><link rel="stylesheet" href="/wegent-docs/zh/assets/css/styles.3b869d6d.css">
-<script src="/wegent-docs/zh/assets/js/runtime~main.d2624a5a.js" defer="defer"></script>
-<script src="/wegent-docs/zh/assets/js/main.7d847a8f.js" defer="defer"></script>
+<script src="/wegent-docs/zh/assets/js/runtime~main.d868aff8.js" defer="defer"></script>
+<script src="/wegent-docs/zh/assets/js/main.54121717.js" defer="defer"></script>
 </head>
 <body class="navigation-with-keyboard">
 <svg style="display: none;"><defs>
@@ -155,8 +155,15 @@ Wework 会先完成更新包下载，下载过程中不会弹出重启确认；�
 <table><thead><tr><th>功能</th><th>macOS 默认快捷键</th></tr></thead><tbody><tr><td>打开设置</td><td><code>Command+,</code></td></tr><tr><td>切换左侧边栏</td><td><code>Command+B</code></td></tr><tr><td>切换右侧工作区</td><td><code>Option+Command+B</code></td></tr><tr><td>切换底部面板</td><td><code>Command+J</code></td></tr><tr><td>返回 / 前进</td><td><code>Command+[</code> / <code>Command+]</code></td></tr><tr><td>选择模型</td><td><code>Control+Shift+M</code></td></tr><tr><td>应用快照</td><td><code>Command+Shift+2</code></td></tr></tbody></table>
 <p>Windows 和 Linux 使用界面中显示的对应组合键。</p>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="本地运行工具">本地运行工具<a href="#本地运行工具" class="hash-link" aria-label="本地运行工具的直接链接" title="本地运行工具的直接链接" translate="no">​</a></h2>
-<p>桌面端可以把已安装的 OpenCode、Claude Code 或 Kimi Code 作为本地运行工具直接启动。在
-<strong>设置 → 编码 → 编码工具</strong> 中可以：</p>
+<a id="local-coding-harnesses"></a>
+<p>在 <strong>设置 → 编码 → 编码工具 → 会话执行工具</strong> 查看当前设备的 Codex 和 Claude Code 可用状态。
+配置 Antigravity 时，点击 <strong>登录 Antigravity</strong>。如果工具未在本机 PATH 上，请先点击 <strong>配置</strong> 并选择已安装的可执行文件，再从表单中登录。Wework 会打开系统浏览器。完成浏览器登录后，将授权码粘贴到设置页并点击 <strong>完成登录</strong>。可用状态出现后，在会话的模型选择器中选用；点击 <strong>取消登录</strong> 可结束等待。首次配置时，登录成功后 Wework 自动保存配置。已连接的实例可以单独保存修改。其他 ACP 工具通过 <strong>添加 ACP 工具</strong> 配置。</p>
+<p>如果会话提示 Antigravity 需要登录，从 <strong>会话执行工具 → Antigravity → 编辑 → 重新登录</strong> 刷新授权，然后新建会话。已有会话仍绑定创建时的实例配置，可以打开并查看历史。</p>
+<p>填写实例名称、可执行文件和每行一个默认参数后点击 <strong>保存</strong>；参数会直接传给可执行文件。工具需要登录时，
+先按工具要求完成登录，再编辑并保存以重新检测。在本机新建会话时，用输入框的模型选择器选择已成功检测的实例及模型。权限菜单会标明工具无法保障的模式。
+在实例的 <strong>编辑</strong> 中可修改配置，或选择 <strong>移除</strong> 后确认。已有会话在移除后仍可浏览历史。</p>
+<p>桌面端可以把已安装的 OpenCode、Claude Code 或 Kimi Code 作为终端工具启动。下方的终端开关独立于上方的会话执行工具，关闭 Claude Code 的终端开关仍可在会话模型选择器中使用已配置的 Claude Code。
+在 <strong>设置 → 编码 → 编码工具 → 终端编码工具</strong> 中可以：</p>
 <ul>
 <li class="">启用或隐藏某个工具。只有已启用且检测成功的工具才会出现在新对话的运行工具选择器中。</li>
 <li class="">留空可执行文件路径，让 Wework 从当前进程的 <code>PATH</code> 和工具的常见安装目录中检测；也可以填写绝对路径。</li>
