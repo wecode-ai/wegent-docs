@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.9.2">
 <title data-rh="true">沙箱工作区归档 | Wegent</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:image" content="https://wecode-ai.github.io/wegent-docs/zh/img/wegent-social-card.png"><meta data-rh="true" name="twitter:image" content="https://wecode-ai.github.io/wegent-docs/zh/img/wegent-social-card.png"><meta data-rh="true" property="og:url" content="https://wecode-ai.github.io/wegent-docs/zh/docs/wegent/developer-guide/sandbox-workspace-archive"><meta data-rh="true" property="og:locale" content="zh_CN"><meta data-rh="true" property="og:locale:alternate" content="en_US"><meta data-rh="true" name="docusaurus_locale" content="zh"><meta data-rh="true" name="docsearch:language" content="zh"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="沙箱工作区归档 | Wegent"><meta data-rh="true" name="description" content="沙箱工作区归档用于在 Sandbox runtime 被 24 小时空闲清理删除前保存文件状态，并在同一 Task 后续重新对话时恢复到新建的 Sandbox runtime。该机制复用现有 executor Pod 工作区归档链路，executor 与 sandbox 都使用 home/ 和 workspace/ 两个归档根目录，并通过 runtime_type 选择运行时 home 路径。"><meta data-rh="true" property="og:description" content="沙箱工作区归档用于在 Sandbox runtime 被 24 小时空闲清理删除前保存文件状态，并在同一 Task 后续重新对话时恢复到新建的 Sandbox runtime。该机制复用现有 executor Pod 工作区归档链路，executor 与 sandbox 都使用 home/ 和 workspace/ 两个归档根目录，并通过 runtime_type 选择运行时 home 路径。"><link data-rh="true" rel="icon" href="/wegent-docs/zh/img/wegent.png"><link data-rh="true" rel="canonical" href="https://wecode-ai.github.io/wegent-docs/zh/docs/wegent/developer-guide/sandbox-workspace-archive"><link data-rh="true" rel="alternate" href="https://wecode-ai.github.io/wegent-docs/docs/wegent/developer-guide/sandbox-workspace-archive" hreflang="en-US"><link data-rh="true" rel="alternate" href="https://wecode-ai.github.io/wegent-docs/zh/docs/wegent/developer-guide/sandbox-workspace-archive" hreflang="zh-CN"><link data-rh="true" rel="alternate" href="https://wecode-ai.github.io/wegent-docs/docs/wegent/developer-guide/sandbox-workspace-archive" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Developer Guide","item":"https://wecode-ai.github.io/wegent-docs/zh/docs/category/developer-guide"},{"@type":"ListItem","position":2,"name":"沙箱工作区归档","item":"https://wecode-ai.github.io/wegent-docs/zh/docs/wegent/developer-guide/sandbox-workspace-archive"}]}</script><link rel="stylesheet" href="/wegent-docs/zh/assets/css/styles.3b869d6d.css">
-<script src="/wegent-docs/zh/assets/js/runtime~main.45d632b8.js" defer="defer"></script>
+<script src="/wegent-docs/zh/assets/js/runtime~main.488711ee.js" defer="defer"></script>
 <script src="/wegent-docs/zh/assets/js/main.c8e4ce05.js" defer="defer"></script>
 </head>
 <body class="navigation-with-keyboard">
@@ -18,7 +18,7 @@
 <ul>
 <li class="">Sandbox 空闲超过清理阈值后，Executor Manager 在删除前请求 Backend 归档。</li>
 <li class="">用户后续继续同一个 Task 的沙箱对话时，Executor Manager 新建 Sandbox，并请求 Backend 恢复归档。</li>
-<li class="">如果归档或恢复失败，Sandbox 删除和创建不会被阻断；失败只记录日志。</li>
+<li class="">自动清理中的归档失败会在宽限期内重试，超过宽限期后可继续清理。已有待恢复标记的 Sandbox 若重试恢复失败，创建会返回 <code>failed</code>，并清除运行时 URL。</li>
 </ul>
 <p>普通 executor Pod 仍使用 code task 恢复链路。调用不传 <code>runtime_type</code> 时默认按 executor 行为处理。</p>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="架构">架构<a href="#架构" class="hash-link" aria-label="架构的直接链接" title="架构的直接链接" translate="no">​</a></h2>
@@ -35,7 +35,7 @@
 <p>恢复路径：</p>
 <ol>
 <li class="">后续对话需要 Sandbox 时，Executor Manager 新建 Sandbox。</li>
-<li class="">新 Sandbox 启动成功后，Executor Manager 调用 Backend 内部接口 <code>POST /api/internal/workspace-archives/{task_id}/restore-sandbox</code>。</li>
+<li class="">容器运行且工作区初始化后，Executor Manager 调用 Backend 内部接口 <code>POST /api/internal/workspace-archives/{task_id}/restore-sandbox</code>。Skill 同步失败时，Executor Manager 仍会尝试恢复。</li>
 <li class="">Backend 检查 <code>Task.status.archive</code> 是否存在、未过期且对象仍存在。</li>
 <li class="">Backend 生成预签名下载 URL，并调用 Executor Manager <code>/executor/restore</code>。</li>
 <li class="">Executor Manager 将 <code>runtime_type=sandbox</code> 转发到新 Sandbox envd <code>/api/restore</code>。</li>
@@ -70,9 +70,11 @@
 <p>Sandbox 清理和恢复采用 best-effort 策略：</p>
 <ul>
 <li class="">删除前归档失败：记录 warning，继续删除 Sandbox，避免空闲资源堆积。</li>
-<li class="">新建后恢复失败：记录 warning，新 Sandbox 仍可用于后续对话。</li>
+<li class="">首次激活且没有待恢复标记时，如果仅归档恢复失败，服务会记录 warning，Sandbox 仍可用于后续对话。</li>
+<li class="">Skill 同步和归档恢复同时失败时，创建结果为 <code>failed</code>，并留下待恢复标记。只要恢复仍失败，后续创建就会继续返回失败，即使 Skill 同步已成功。清理会保留原归档。</li>
+<li class="">清理会删除运行时和执行记录。保存待恢复标记时，TTL 至少为 Sandbox 常规会话有效期和 <code>WORKSPACE_ARCHIVE_RETENTION_DAYS</code>（默认 30 天）中的较大值。再次保存待恢复状态会重新计算 TTL。若修改归档保留期，请在 Backend 和 Executor Manager 配置相同值。</li>
 <li class="">没有 <code>task_id</code> 的 Sandbox：跳过归档和恢复。</li>
-<li class="">归档过期或对象不存在：Backend 返回恢复失败，Executor Manager 不阻断 Sandbox 创建。</li>
+<li class="">归档已过期或确认对象不存在：Backend 返回跳过恢复的回执。对象存储请求失败且已有待恢复标记时，后续创建会重试恢复。</li>
 </ul>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="管理清理接口">管理清理接口<a href="#管理清理接口" class="hash-link" aria-label="管理清理接口的直接链接" title="管理清理接口的直接链接" translate="no">​</a></h2>
 <p>除全量 stale cleanup 外，管理员可以按 Task 精确清理一个 Sandbox runtime，避免遍历全部 Sandbox：</p>
@@ -84,7 +86,7 @@
 <p>Chat Shell 的 Sandbox client 在复用本地缓存的 <code>sandbox_id</code> 前会重新查询 Executor Manager。若缓存的 Sandbox 已被删除、返回 404 或状态不是 <code>running</code>，client 会清空缓存并重新创建。</p>
 <p>如果执行请求发出时 Sandbox 刚好被删除，<code>execute</code> 遇到 404 或 not found 后会清空缓存、重新创建 Sandbox，并重试一次。只重试一次是为了避免基础设施故障时进入循环。</p>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="并发重建处理">并发重建处理<a href="#并发重建处理" class="hash-link" aria-label="并发重建处理的直接链接" title="并发重建处理的直接链接" translate="no">​</a></h2>
-<p>同一个 Task 的 Sandbox 重建在 Executor Manager 内按 <code>task_id</code> 串行化。第一个请求会完成容器启动和归档恢复后再释放锁；并发进入的后续请求会在锁内重新检查并复用已经 <code>running</code> 的 Sandbox。这样可以避免同一 Task 同时创建两个容器，或执行请求落到尚未恢复完成的失败实例。</p>
+<p>同一个 Task 的 Sandbox 重建在 Executor Manager 内按 <code>task_id</code> 串行化。第一个请求在锁内启动容器、尝试恢复归档并写入创建结果。并发进入的后续请求在锁内重新检查状态，并复用健康的 <code>running</code> 实例。</p>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="本地验证">本地验证<a href="#本地验证" class="hash-link" aria-label="本地验证的直接链接" title="本地验证的直接链接" translate="no">​</a></h2>
 <p>单元测试：</p>
 <div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><span class="token-line" style="color:#393A34"><span class="token builtin class-name">cd</span><span class="token plain"> executor</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">uv run pytest tests/test_envd_workspace_archive.py</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain" style="display:inline-block"></span><br></span><span class="token-line" style="color:#393A34"><span class="token plain"></span><span class="token builtin class-name">cd</span><span class="token plain"> </span><span class="token punctuation" style="color:#393A34">..</span><span class="token plain">/executor_manager</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">uv run pytest tests/services/test_sandbox_manager.py tests/routers/test_sandbox_cleanup_routes.py tests/routers/test_workspace_archive_routes.py </span><span class="token parameter variable" style="color:#36acaa">-q</span><span class="token plain"></span><br></span><span class="token-line" style="color:#393A34"><span class="token plain" style="display:inline-block"></span><br></span><span class="token-line" style="color:#393A34"><span class="token plain"></span><span class="token builtin class-name">cd</span><span class="token plain"> </span><span class="token punctuation" style="color:#393A34">..</span><span class="token plain">/backend</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">uv run pytest tests/api/endpoints/internal/test_workspace_archives_api.py tests/api/endpoints/test_admin_runtime_cleanup_api.py </span><span class="token parameter variable" style="color:#36acaa">-q</span><span class="token plain"></span><br></span><span class="token-line" style="color:#393A34"><span class="token plain" style="display:inline-block"></span><br></span><span class="token-line" style="color:#393A34"><span class="token plain"></span><span class="token builtin class-name">cd</span><span class="token plain"> </span><span class="token punctuation" style="color:#393A34">..</span><span class="token plain">/chat_shell</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">uv run pytest tests/test_sandbox_client.py</span><br></span></code></pre></div></div>
