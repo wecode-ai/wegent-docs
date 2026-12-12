@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.9.2">
 <title data-rh="true">与 AI 协作 | Wegent</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:image" content="https://wecode-ai.github.io/wegent-docs/zh/img/wegent-social-card.png"><meta data-rh="true" name="twitter:image" content="https://wecode-ai.github.io/wegent-docs/zh/img/wegent-social-card.png"><meta data-rh="true" property="og:url" content="https://wecode-ai.github.io/wegent-docs/zh/docs/wework/tasks"><meta data-rh="true" property="og:locale" content="zh_CN"><meta data-rh="true" property="og:locale:alternate" content="en_US"><meta data-rh="true" name="docusaurus_locale" content="zh"><meta data-rh="true" name="docsearch:language" content="zh"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="与 AI 协作 | Wegent"><meta data-rh="true" name="description" content="在 Wework 中续谈设备任务"><meta data-rh="true" property="og:description" content="在 Wework 中续谈设备任务"><link data-rh="true" rel="icon" href="/wegent-docs/zh/img/wegent.png"><link data-rh="true" rel="canonical" href="https://wecode-ai.github.io/wegent-docs/zh/docs/wework/tasks"><link data-rh="true" rel="alternate" href="https://wecode-ai.github.io/wegent-docs/docs/wework/tasks" hreflang="en-US"><link data-rh="true" rel="alternate" href="https://wecode-ai.github.io/wegent-docs/zh/docs/wework/tasks" hreflang="zh-CN"><link data-rh="true" rel="alternate" href="https://wecode-ai.github.io/wegent-docs/docs/wework/tasks" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"与 AI 协作","item":"https://wecode-ai.github.io/wegent-docs/zh/docs/wework/tasks"}]}</script><link rel="stylesheet" href="/wegent-docs/zh/assets/css/styles.3b869d6d.css">
-<script src="/wegent-docs/zh/assets/js/runtime~main.7f659cc4.js" defer="defer"></script>
-<script src="/wegent-docs/zh/assets/js/main.c8e4ce05.js" defer="defer"></script>
+<script src="/wegent-docs/zh/assets/js/runtime~main.b99be895.js" defer="defer"></script>
+<script src="/wegent-docs/zh/assets/js/main.a1718967.js" defer="defer"></script>
 </head>
 <body class="navigation-with-keyboard">
 <svg style="display: none;"><defs>
@@ -68,6 +68,7 @@
 <p>界面高度随内容变化，已保存的交互状态在再次打开会话时恢复。鼠标位于卡片内时也可上下滚动会话；文本框等内容可滚动时先在内部滚动，达到边界后继续滚动会话。需要更多空间时使用 <strong>展开</strong>，完成后可以收回到消息内。此能力面向有个人控制权限的 Codex 会话，不向委派执行提供额外权限。</p>
 <a id="connection-event-waits"></a>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="让-ai-等待连接事件">让 AI 等待连接事件<a href="#让-ai-等待连接事件" class="hash-link" aria-label="让 AI 等待连接事件的直接链接" title="让 AI 等待连接事件的直接链接" translate="no">​</a></h3>
+<p>要让当前会话稍后继续，可以说“5 分钟后再检查这个任务”。内置的定时唤醒连接器（<code>wework/timer</code>）从订阅成功时开始计时，支持小数分钟，向上取整到秒。到点后，原会话收到一次 <code>timer.elapsed</code>。执行器需要在线才能投递，若正在等待你回答问题，任务会等你回答后再继续。</p>
 <p>连接事件订阅默认等待 30 分钟。AI 可在订阅时用 <code>timeout_seconds</code> 指定秒数。到期时，原会话收到 <code>connection.wait_timeout</code>，随后检查来源的当前状态。如果仍需等待，AI 可以用新的 <code>subscription_key</code> 再订阅，并为这一轮选择新的时长。</p>
 <p>Codex 会话的后续轮次会收到当前仍在等待事件的订阅摘要。最后一条等待结束后，下一轮会收到空列表。摘要反映轮次提交时的状态，AI 可通过订阅查询工具读取最新状态。会话绑定了 PR 或 MR 时，上下文还会带上已绑定的链接，并提示 AI 在需要等待时核验当前提交后使用事件订阅。</p>
 <p>匹配事件到达时，空闲的 Codex 会话会启动新一轮，运行中的会话会在当前轮次收到引导。如果原目标因订阅而等待，用户可以直接发消息恢复目标。遇到待回答的问题或待确认的审批，事件会等用户处理后再投递。</p>
