@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.9.2">
 <title data-rh="true">使用指南 | Wegent</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:image" content="https://wecode-ai.github.io/wegent-docs/zh/img/wegent-social-card.png"><meta data-rh="true" name="twitter:image" content="https://wecode-ai.github.io/wegent-docs/zh/img/wegent-social-card.png"><meta data-rh="true" property="og:url" content="https://wecode-ai.github.io/wegent-docs/zh/docs/wegent/user-guide/knowledge/knowledge-base-guide"><meta data-rh="true" property="og:locale" content="zh_CN"><meta data-rh="true" property="og:locale:alternate" content="en_US"><meta data-rh="true" name="docusaurus_locale" content="zh"><meta data-rh="true" name="docsearch:language" content="zh"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="使用指南 | Wegent"><meta data-rh="true" name="description" content="知识库支持存储、组织和检索文档，实现 RAG（检索增强生成），让 AI 智能体能够基于您的特定文档回答问题。"><meta data-rh="true" property="og:description" content="知识库支持存储、组织和检索文档，实现 RAG（检索增强生成），让 AI 智能体能够基于您的特定文档回答问题。"><link data-rh="true" rel="icon" href="/wegent-docs/zh/img/wegent.png"><link data-rh="true" rel="canonical" href="https://wecode-ai.github.io/wegent-docs/zh/docs/wegent/user-guide/knowledge/knowledge-base-guide"><link data-rh="true" rel="alternate" href="https://wecode-ai.github.io/wegent-docs/docs/wegent/user-guide/knowledge/knowledge-base-guide" hreflang="en-US"><link data-rh="true" rel="alternate" href="https://wecode-ai.github.io/wegent-docs/zh/docs/wegent/user-guide/knowledge/knowledge-base-guide" hreflang="zh-CN"><link data-rh="true" rel="alternate" href="https://wecode-ai.github.io/wegent-docs/docs/wegent/user-guide/knowledge/knowledge-base-guide" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"User Guide","item":"https://wecode-ai.github.io/wegent-docs/zh/docs/category/user-guide"},{"@type":"ListItem","position":2,"name":"Knowledge","item":"https://wecode-ai.github.io/wegent-docs/zh/docs/wegent/user-guide/knowledge/"},{"@type":"ListItem","position":3,"name":"使用指南","item":"https://wecode-ai.github.io/wegent-docs/zh/docs/wegent/user-guide/knowledge/knowledge-base-guide"}]}</script><link rel="stylesheet" href="/wegent-docs/zh/assets/css/styles.3b869d6d.css">
-<script src="/wegent-docs/zh/assets/js/runtime~main.03b92fa2.js" defer="defer"></script>
+<script src="/wegent-docs/zh/assets/js/runtime~main.bcfb48c1.js" defer="defer"></script>
 <script src="/wegent-docs/zh/assets/js/main.c8e4ce05.js" defer="defer"></script>
 </head>
 <body class="navigation-with-keyboard">
@@ -51,7 +51,7 @@
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="查找知识库">查找知识库<a href="#查找知识库" class="hash-link" aria-label="查找知识库的直接链接" title="查找知识库的直接链接" translate="no">​</a></h2>
 <p>知识页只列出您当前可以直接访问的有效知识库。</p>
 <table><thead><tr><th>入口</th><th>内容</th></tr></thead><tbody><tr><td>全部</td><td>当前列表接口返回的所有可访问库，包含公司库</td></tr><tr><td>我创建的</td><td>您创建的个人和团队库，不包含公司库</td></tr><tr><td>与我共享</td><td>非本人创建、通过人员或团队等授权可访问的库，不包含公司空间的库</td></tr><tr><td>公司知识</td><td>实际归属公司空间的库</td></tr></tbody></table>
-<p>空间筛选按库的实际归属选择个人空间或团队；“全部”还可筛选公司空间，“公司知识”不显示空间筛选。共享给团队不会改变库的归属。同一库命中多种授权只显示一行；侧栏数量不随局部筛选变化，筛选选项数量与当前入口、搜索和类型条件一致。退出团队后，不额外发现原列表接口未返回的库。</p>
+<p>可按个人、组织、公司三个层级筛选知识库。“公司知识”不显示层级筛选。个人库有有效共享时归入组织层级，撤销最后一项有效共享后恢复个人层级。共享不会改变库的实际归属。同一库通过多种授权可见时只显示一行。侧栏数量不随局部筛选变化，层级数量与当前入口、搜索和类型条件一致。退出团队后，列表仅展示接口返回的知识库。</p>
 <p>手机上可展开导航，并从纵向列表查看库名、空间及操作。无法确认实际空间类别时显示未知；无法确认有效权限时，列表不显示权限信息。点击权限入口可通过服务端确认自己的有效权限和来源；有管理权限时可管理成员和角色。旧库链接、代码知识库及原有迁移入口继续可用。</p>
 <hr>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="-创建知识库">🆕 创建知识库<a href="#-创建知识库" class="hash-link" aria-label="🆕 创建知识库的直接链接" title="🆕 创建知识库的直接链接" translate="no">​</a></h2>
@@ -76,7 +76,7 @@
 <table><thead><tr><th>参数</th><th>范围</th><th>默认值</th><th>描述</th></tr></thead><tbody><tr><td><strong>top_k</strong></td><td>1-50</td><td>5</td><td>返回结果数量</td></tr><tr><td><strong>score_threshold</strong></td><td>0.0-1.0</td><td>0.5</td><td>最低相关度分数</td></tr></tbody></table>
 <hr>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="所在空间与创建结果">所在空间与创建结果<a href="#所在空间与创建结果" class="hash-link" aria-label="所在空间与创建结果的直接链接" title="所在空间与创建结果的直接链接" translate="no">​</a></h3>
-<p>普通创建默认使用个人空间，其他有权创建的空间可在“更多设置”中选择。已筛选有创建权限的团队时，创建窗口默认选择该团队，并提示继承团队权限。若无权在所选空间创建，系统会显示原因，需由您明确选择个人或其他有权空间。</p>
+<p>普通创建默认使用个人空间。筛选“组织”不会预选具体团队，请在“更多设置”中选择有创建权限的空间。筛选“公司”时，创建窗口默认选择公司空间。若当前空间不允许创建，请选择个人空间或其他有权限的空间。</p>
 <p>创建成功后，新建弹窗关闭，当前列表自动刷新。刷新失败时可在列表中点击 <strong>重试</strong>。需要授权时，从知识库的 <strong>权限详情</strong> 添加协作者。</p>
 <hr>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="️-检索配置">⚙️ 检索配置<a href="#️-检索配置" class="hash-link" aria-label="⚙️ 检索配置的直接链接" title="⚙️ 检索配置的直接链接" translate="no">​</a></h2>
