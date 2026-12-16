@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.9.2">
 <title data-rh="true">E2E 自动化 | Wegent</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:image" content="https://wecode-ai.github.io/wegent-docs/zh/img/wegent-social-card.png"><meta data-rh="true" name="twitter:image" content="https://wecode-ai.github.io/wegent-docs/zh/img/wegent-social-card.png"><meta data-rh="true" property="og:url" content="https://wecode-ai.github.io/wegent-docs/zh/docs/wework/developer-guide/wework-e2e-automation"><meta data-rh="true" property="og:locale" content="zh_CN"><meta data-rh="true" property="og:locale:alternate" content="en_US"><meta data-rh="true" name="docusaurus_locale" content="zh"><meta data-rh="true" name="docsearch:language" content="zh"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="E2E 自动化 | Wegent"><meta data-rh="true" name="description" content="CI 后台任务负载策略"><meta data-rh="true" property="og:description" content="CI 后台任务负载策略"><link data-rh="true" rel="icon" href="/wegent-docs/zh/img/wegent.png"><link data-rh="true" rel="canonical" href="https://wecode-ai.github.io/wegent-docs/zh/docs/wework/developer-guide/wework-e2e-automation"><link data-rh="true" rel="alternate" href="https://wecode-ai.github.io/wegent-docs/docs/wework/developer-guide/wework-e2e-automation" hreflang="en-US"><link data-rh="true" rel="alternate" href="https://wecode-ai.github.io/wegent-docs/zh/docs/wework/developer-guide/wework-e2e-automation" hreflang="zh-CN"><link data-rh="true" rel="alternate" href="https://wecode-ai.github.io/wegent-docs/docs/wework/developer-guide/wework-e2e-automation" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Developer guide","item":"https://wecode-ai.github.io/wegent-docs/zh/docs/category/developer-guide-1"},{"@type":"ListItem","position":2,"name":"E2E 自动化","item":"https://wecode-ai.github.io/wegent-docs/zh/docs/wework/developer-guide/wework-e2e-automation"}]}</script><link rel="stylesheet" href="/wegent-docs/zh/assets/css/styles.3b869d6d.css">
-<script src="/wegent-docs/zh/assets/js/runtime~main.d8ed0215.js" defer="defer"></script>
+<script src="/wegent-docs/zh/assets/js/runtime~main.f11450b2.js" defer="defer"></script>
 <script src="/wegent-docs/zh/assets/js/main.7ae5ca7e.js" defer="defer"></script>
 </head>
 <body class="navigation-with-keyboard">
@@ -149,8 +149,8 @@ checkpoint 并发上限保持 4。保留的 Core 性能基准分片以及 Cloud 
 <code>prepareApp</code>，需要重启时用 runner 通过 <code>setRestartDesktopApp</code> 提供的函数。
 该函数会等控制器重新连接并检查设备身份。普通发布包冷启动使用分阶段就绪检查。</li>
 <li class="">在 <code>e2e/desktop/modules/workspace-flows.mjs</code> 中复用
-<code>createLocalCollaborationProject</code> 准备已有的本地项目，或用
-<code>completeLocalCollaborationFolderImport</code> 驱动目录导入界面。两个入口共用隔离的 Git 仓库准备。
+<code>createLocalCollaborationProject</code> 准备历史本地项目。已有隔离 Git 仓库的场景可用
+<code>importLegacyCollaborationProject</code> 直接写入历史记录。协作页只创建云端项目。
 验证云协作项目时，可以用 <code>workspace-agent-setup.mjs</code> 的
 <code>createWorkspaceAndProject</code> 完成创建并等到看板就绪。</li>
 <li class="">创建资源后立即记录对应的清理动作。需要逐项释放资源时，从
