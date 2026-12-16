@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.9.2">
 <title data-rh="true">Wework Chat State Sources | Wegent</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:image" content="https://wecode-ai.github.io/wegent-docs/img/wegent-social-card.png"><meta data-rh="true" name="twitter:image" content="https://wecode-ai.github.io/wegent-docs/img/wegent-social-card.png"><meta data-rh="true" property="og:url" content="https://wecode-ai.github.io/wegent-docs/docs/wework/developer-guide/wework-chat-state-sources"><meta data-rh="true" property="og:locale" content="en_US"><meta data-rh="true" property="og:locale:alternate" content="zh_CN"><meta data-rh="true" name="docusaurus_locale" content="en"><meta data-rh="true" name="docsearch:language" content="en"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="Wework Chat State Sources | Wegent"><meta data-rh="true" name="description" content="This document records the state sources for the Wework chat path. The goal is to make UI code read one explicit derived status instead of letting the send button, message stream, queue, and runtime task list override each other."><meta data-rh="true" property="og:description" content="This document records the state sources for the Wework chat path. The goal is to make UI code read one explicit derived status instead of letting the send button, message stream, queue, and runtime task list override each other."><link data-rh="true" rel="icon" href="/wegent-docs/img/wegent.png"><link data-rh="true" rel="canonical" href="https://wecode-ai.github.io/wegent-docs/docs/wework/developer-guide/wework-chat-state-sources"><link data-rh="true" rel="alternate" href="https://wecode-ai.github.io/wegent-docs/docs/wework/developer-guide/wework-chat-state-sources" hreflang="en-US"><link data-rh="true" rel="alternate" href="https://wecode-ai.github.io/wegent-docs/zh/docs/wework/developer-guide/wework-chat-state-sources" hreflang="zh-CN"><link data-rh="true" rel="alternate" href="https://wecode-ai.github.io/wegent-docs/docs/wework/developer-guide/wework-chat-state-sources" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Developer guide","item":"https://wecode-ai.github.io/wegent-docs/docs/category/developer-guide-1"},{"@type":"ListItem","position":2,"name":"Wework Chat State Sources","item":"https://wecode-ai.github.io/wegent-docs/docs/wework/developer-guide/wework-chat-state-sources"}]}</script><link rel="stylesheet" href="/wegent-docs/assets/css/styles.3b869d6d.css">
-<script src="/wegent-docs/assets/js/runtime~main.f1fcb109.js" defer="defer"></script>
+<script src="/wegent-docs/assets/js/runtime~main.56a8cf28.js" defer="defer"></script>
 <script src="/wegent-docs/assets/js/main.341f7adf.js" defer="defer"></script>
 </head>
 <body class="navigation-with-keyboard">
@@ -228,6 +228,46 @@ or plan mode. Both modes explicitly enable native V2 collaboration on resume,
 including threads previously persisted as disabled. Explicit single-agent
 executions still disable collaboration tools. Desktop requests no longer send
 the conflicting legacy single field alongside their native mode.</p>
+<p>The device preference <code>persistentModeEnabled</code> defaults to off. Only when it is
+<code>true</code> and the model advertises <code>persistent</code> can the user click <strong>∞</strong> or drag past
+the highest effort to activate it for the current chat. Turning the preference off
+restores the previous effort or the model default for new and resumed turns
+without changing the running turn.</p>
+<p>A drag can start directly at Ultra. It preserves the grab
+offset from the thumb center independently of ordinary effort changes. As soon
+as the pointer pulls the thumb beyond the last stop, the thumb draws closer to
+<strong>∞</strong> and stars fade in. At 80 CSS pixels beyond the last stop, <strong>∞</strong> starts filling
+over one second. Pulling back to 73 pixels or less, releasing early, or cancelling
+the pointer cancels activation. Releasing after the fill commits the choice.
+Clicking <strong>∞</strong> again restores the previous effort. Dragging it left by at least
+15 CSS pixels previews ordinary efforts. Release to commit or cancel to stay in Persistent mode.
+Ordinary stops, recommended presets and new chat defaults exclude this option. While enabled,
+the conversation stores <code>persistent</code> in <code>modelSelection.options.reasoning</code> and
+keeps the previous level in <code>reasoningBeforePersistent</code>. Default and plan modes
+both use native Codex execution. Permission checks, tool approvals and separate
+Goal controls keep their existing behavior.</p>
+<p><strong>+ → Goal</strong> always opens a goal draft. When preferences are loading, the setting
+is off or no compatible model is available, <code>/goal</code> opens a goal draft and
+<code>/persistent</code> stays hidden. When Persistent mode is available, both commands use
+the same action. If the current model lacks support, select an eligible model
+first. The usual model switch confirmation still applies. A successful selection
+clears a pending goal draft and leaves existing goals intact.</p>
+<p>The ∞ timer above the composer reads the executing task&#x27;s model selection and
+the current turn&#x27;s start time. Changing the next turn&#x27;s effort leaves it running.
+During a native <code>sleep</code>, the timer counts down from the start time and
+<code>duration_ms</code>. Unknown durations show the sleep state alone. The native completion
+event resumes the timer from the original turn start. It disappears when the turn ends.</p>
+<p>The send button and shortcuts guide the running Persistent turn directly,
+including while it sleeps. Each follow-up uses a distinct
+<code>clientUserMessageId</code> with the same <code>expectedTurnId</code> on <code>turn/steer</code>. Accepted
+messages appear in the conversation and reconcile by ID when Codex applies them.
+Persistent turns hide the queue and interrupt menu. Ordinary turns keep the user&#x27;s send preferences.</p>
+<p>To check the request, look for <code>reasoning_effort</code> set to <code>persistent</code> in
+<code>x-codex-turn-metadata</code>. Codex 0.177.3 sets fixed reasoning effort to <code>disabled</code>
+and takes the task deadline from the model catalog. When switching in the same
+thread, the latest <code>configuration_update</code> takes precedence over the top-level
+<code>reasoning.effort</code>. The executor only passes the selected effort to Codex.</p>
+<!-- -->
 <p>When neither <code>agents.max_concurrent_threads_per_session</code> nor <code>agents.max_threads</code>
 is present, executor initialization adds <code>[agents] max_concurrent_threads_per_session = 6</code>.
 A non-table <code>agents</code> value is preserved for native configuration validation.
