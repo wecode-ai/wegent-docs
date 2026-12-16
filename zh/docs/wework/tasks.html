@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.9.2">
 <title data-rh="true">与 AI 协作 | Wegent</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:image" content="https://wecode-ai.github.io/wegent-docs/zh/img/wegent-social-card.png"><meta data-rh="true" name="twitter:image" content="https://wecode-ai.github.io/wegent-docs/zh/img/wegent-social-card.png"><meta data-rh="true" property="og:url" content="https://wecode-ai.github.io/wegent-docs/zh/docs/wework/tasks"><meta data-rh="true" property="og:locale" content="zh_CN"><meta data-rh="true" property="og:locale:alternate" content="en_US"><meta data-rh="true" name="docusaurus_locale" content="zh"><meta data-rh="true" name="docsearch:language" content="zh"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="与 AI 协作 | Wegent"><meta data-rh="true" name="description" content="在 Wework 中续谈设备任务"><meta data-rh="true" property="og:description" content="在 Wework 中续谈设备任务"><link data-rh="true" rel="icon" href="/wegent-docs/zh/img/wegent.png"><link data-rh="true" rel="canonical" href="https://wecode-ai.github.io/wegent-docs/zh/docs/wework/tasks"><link data-rh="true" rel="alternate" href="https://wecode-ai.github.io/wegent-docs/docs/wework/tasks" hreflang="en-US"><link data-rh="true" rel="alternate" href="https://wecode-ai.github.io/wegent-docs/zh/docs/wework/tasks" hreflang="zh-CN"><link data-rh="true" rel="alternate" href="https://wecode-ai.github.io/wegent-docs/docs/wework/tasks" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"与 AI 协作","item":"https://wecode-ai.github.io/wegent-docs/zh/docs/wework/tasks"}]}</script><link rel="stylesheet" href="/wegent-docs/zh/assets/css/styles.3b869d6d.css">
-<script src="/wegent-docs/zh/assets/js/runtime~main.035af396.js" defer="defer"></script>
+<script src="/wegent-docs/zh/assets/js/runtime~main.b7eb7a2f.js" defer="defer"></script>
 <script src="/wegent-docs/zh/assets/js/main.7ae5ca7e.js" defer="defer"></script>
 </head>
 <body class="navigation-with-keyboard">
@@ -159,9 +159,10 @@ token，并使用独立的 executor home 与 Codex home（不读取个人 Codex 
 云端设备协议执行并写回评论与执行记录。</li>
 <li class="">运行数据与日志位于 <code>~/.wegent-executor-cloud-device/</code>。</li>
 </ul>
+<a id="task-execution-tool"></a>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="选择模型和设备">选择模型和设备<a href="#选择模型和设备" class="hash-link" aria-label="选择模型和设备的直接链接" title="选择模型和设备的直接链接" translate="no">​</a></h2>
 <p>模型决定任务使用的 AI 能力，设备决定代码和命令在哪里执行。本地模型只能用于本机设备；云端模型和设备需要先连接 Wegent。</p>
-<p>在 <strong>设置 → 个人 → 通用</strong> 开启 <strong>实验性功能</strong>，即可在桌面任务输入框先选择会话执行工具，再从模型菜单选择该工具实例提供的模型。关闭实验性功能后，仍可直接使用模型选择器。例如选择 Antigravity 后，模型菜单只显示 Antigravity 可用的模型。工具没有可用模型时，草稿会保留，可在设置中检查配置或改选其他工具。目前任务输入框不提供直接选择云端 Wegent 智能体的入口；需要让云端智能体自动处理项目任务时，请在项目空间的 <strong>自动化</strong> 中配置机器人和执行环境。</p>
+<p>在桌面端新建任务时，点击输入框中的 <strong>选择执行工具</strong> 或当前工具名称，选择 Codex、Claude Code 等可用工具，再从模型菜单中选择该工具提供的模型。无需开启实验性功能。工具没有可用模型时，草稿会保留，可在设置中检查配置或改选其他工具。目前任务输入框不提供直接选择云端 Wegent 智能体的入口；需要让云端智能体自动处理项目任务时，请在项目空间的 <strong>自动化</strong> 中配置机器人和执行环境。</p>
 <p>打开输入区的模型选择器后，简版面板会分开显示账户来源、选择模式、当前模型和推理强度：</p>
 <ul>
 <li class=""><strong>推荐模型集</strong>：滑条的每个档位对应一组模型和推理强度，调整档位可能切换模型。其他模型集显示各自的名称。</li>
@@ -175,7 +176,7 @@ token，并使用独立的 executor home 与 Codex home（不读取个人 Codex 
 <li class="">任务启动后，模型和推理强度属于该任务。继续发送消息时会保存最新选择，切换到其他任务再返回时仍会恢复；它不会反向修改新任务默认或项目默认。</li>
 </ul>
 <p>会话启动后仍可在官方 GPT/Codex 模型和第三方模型之间切换。选择不同模型时，Wework 会先显示确认提示；确认后，新模型从下一条消息开始生效。</p>
-<p>在桌面任务中切换到另一个已识别的执行工具时，例如从 Codex 切到 Claude Code，点击 <strong>在新会话中继续</strong>。新会话沿用原工作区，预选目标模型，并带入原会话引用与当前文字草稿。附件保留在原会话中。点击 <strong>取消</strong> 可留在原会话。</p>
+<p>任务创建后，执行工具菜单会隐藏。你仍可在模型菜单中切换当前工具支持的模型。如需改用其他执行工具，请新建任务。</p>
 <p>在使用官方 OAuth 的 Codex 任务中，官方 GPT 与第三方模型共用同一兼容层。切换时，executor 会清理原 provider 专属的加密推理或压缩状态；如果第三方历史把可读推理写在 <code>reasoning.content</code> 中，请求发送给官方 GPT 前会将其提升为 <code>summary_text</code> 并清空受限的 <code>content</code> 数组。转换只作用于发送副本，原始线程历史不变。普通消息、工具结果和其他可移植上下文会继续保留，因此无需为了切模型新建对话或引用旧对话。</p>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="任务运行中的控制">任务运行中的控制<a href="#任务运行中的控制" class="hash-link" aria-label="任务运行中的控制的直接链接" title="任务运行中的控制的直接链接" translate="no">​</a></h2>
 <p>项目收起后，项目名旁会显示一个转圈，直到最后一个运行任务结束。展开项目时，在各任务行查看运行状态。展开或收起历史任务列表同样不会改变任务的运行状态。继续已有对话时，上一轮的完成状态不会结束当前正在执行的新一轮；当前轮次结束后，运行指示才会消失。</p>
