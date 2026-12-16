@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.9.2">
 <title data-rh="true">Issue notification and human-task CI regression | Wegent</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:image" content="https://wecode-ai.github.io/wegent-docs/img/wegent-social-card.png"><meta data-rh="true" name="twitter:image" content="https://wecode-ai.github.io/wegent-docs/img/wegent-social-card.png"><meta data-rh="true" property="og:url" content="https://wecode-ai.github.io/wegent-docs/docs/wework/developer-guide/wework-issue-notification-ci-regression"><meta data-rh="true" property="og:locale" content="en_US"><meta data-rh="true" property="og:locale:alternate" content="zh_CN"><meta data-rh="true" name="docusaurus_locale" content="en"><meta data-rh="true" name="docsearch:language" content="en"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="Issue notification and human-task CI regression | Wegent"><meta data-rh="true" name="description" content="Read synchronization when opening an Issue from another entry"><meta data-rh="true" property="og:description" content="Read synchronization when opening an Issue from another entry"><link data-rh="true" rel="icon" href="/wegent-docs/img/wegent.png"><link data-rh="true" rel="canonical" href="https://wecode-ai.github.io/wegent-docs/docs/wework/developer-guide/wework-issue-notification-ci-regression"><link data-rh="true" rel="alternate" href="https://wecode-ai.github.io/wegent-docs/docs/wework/developer-guide/wework-issue-notification-ci-regression" hreflang="en-US"><link data-rh="true" rel="alternate" href="https://wecode-ai.github.io/wegent-docs/zh/docs/wework/developer-guide/wework-issue-notification-ci-regression" hreflang="zh-CN"><link data-rh="true" rel="alternate" href="https://wecode-ai.github.io/wegent-docs/docs/wework/developer-guide/wework-issue-notification-ci-regression" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Developer guide","item":"https://wecode-ai.github.io/wegent-docs/docs/category/developer-guide-1"},{"@type":"ListItem","position":2,"name":"Issue notification and human-task CI regression","item":"https://wecode-ai.github.io/wegent-docs/docs/wework/developer-guide/wework-issue-notification-ci-regression"}]}</script><link rel="stylesheet" href="/wegent-docs/assets/css/styles.3b869d6d.css">
-<script src="/wegent-docs/assets/js/runtime~main.1a371f57.js" defer="defer"></script>
+<script src="/wegent-docs/assets/js/runtime~main.1b980bac.js" defer="defer"></script>
 <script src="/wegent-docs/assets/js/main.341f7adf.js" defer="defer"></script>
 </head>
 <body class="navigation-with-keyboard">
@@ -79,13 +79,9 @@ product highlight behavior is unchanged.</p>
 failure cleanup. Real Electron continues to run the existing
 <code>collaboration-issue-comment-notification</code> checkpoint in Core CI.</p>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="local-push-gate-resource-isolation">Local push-gate resource isolation<a href="#local-push-gate-resource-isolation" class="hash-link" aria-label="Direct link to Local push-gate resource isolation" title="Direct link to Local push-gate resource isolation" translate="no">​</a></h3>
-<p>Memory-constrained hosts can set
-<code>WEWORK_PRE_PUSH_RENDERER_SHARD_CONCURRENCY=1</code> to run the original complete
-<code>1/2</code> and <code>2/2</code> renderer shards serially. The default still runs both concurrently;
-<code>WEWORK_PRE_PUSH_TEST_WORKERS</code> continues to control workers per shard.
-All files, timeouts, and failure propagation remain intact, and a failed first
-shard still runs the second. Invalid concurrency values explicitly block the push.
-Gate regressions cover non-overlap, complete coverage, and failure propagation.</p>
+<p>After static checks, pre-push selects renderer tests for the changed files.
+Configuration changes do not trigger the full suite. <code>WEWORK_PRE_PUSH_TEST_WORKERS</code>
+controls concurrency. CI continues to run the full suite.</p>
 <p>The visible activity cursor unit test waits for loaded comments and drives the
 real scrolling hook with controlled animation frames. It no longer depends on
 the host scheduling <code>requestAnimationFrame</code> promptly. No read may occur before

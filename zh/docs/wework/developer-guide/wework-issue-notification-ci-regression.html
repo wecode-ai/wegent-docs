@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.9.2">
 <title data-rh="true">Issue 通知与人工任务 CI 回归 | Wegent</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:image" content="https://wecode-ai.github.io/wegent-docs/zh/img/wegent-social-card.png"><meta data-rh="true" name="twitter:image" content="https://wecode-ai.github.io/wegent-docs/zh/img/wegent-social-card.png"><meta data-rh="true" property="og:url" content="https://wecode-ai.github.io/wegent-docs/zh/docs/wework/developer-guide/wework-issue-notification-ci-regression"><meta data-rh="true" property="og:locale" content="zh_CN"><meta data-rh="true" property="og:locale:alternate" content="en_US"><meta data-rh="true" name="docusaurus_locale" content="zh"><meta data-rh="true" name="docsearch:language" content="zh"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="Issue 通知与人工任务 CI 回归 | Wegent"><meta data-rh="true" name="description" content="从其他入口打开 Issue 的已读同步"><meta data-rh="true" property="og:description" content="从其他入口打开 Issue 的已读同步"><link data-rh="true" rel="icon" href="/wegent-docs/zh/img/wegent.png"><link data-rh="true" rel="canonical" href="https://wecode-ai.github.io/wegent-docs/zh/docs/wework/developer-guide/wework-issue-notification-ci-regression"><link data-rh="true" rel="alternate" href="https://wecode-ai.github.io/wegent-docs/docs/wework/developer-guide/wework-issue-notification-ci-regression" hreflang="en-US"><link data-rh="true" rel="alternate" href="https://wecode-ai.github.io/wegent-docs/zh/docs/wework/developer-guide/wework-issue-notification-ci-regression" hreflang="zh-CN"><link data-rh="true" rel="alternate" href="https://wecode-ai.github.io/wegent-docs/docs/wework/developer-guide/wework-issue-notification-ci-regression" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Developer guide","item":"https://wecode-ai.github.io/wegent-docs/zh/docs/category/developer-guide-1"},{"@type":"ListItem","position":2,"name":"Issue 通知与人工任务 CI 回归","item":"https://wecode-ai.github.io/wegent-docs/zh/docs/wework/developer-guide/wework-issue-notification-ci-regression"}]}</script><link rel="stylesheet" href="/wegent-docs/zh/assets/css/styles.3b869d6d.css">
-<script src="/wegent-docs/zh/assets/js/runtime~main.f70ec6f1.js" defer="defer"></script>
+<script src="/wegent-docs/zh/assets/js/runtime~main.af77b59c.js" defer="defer"></script>
 <script src="/wegent-docs/zh/assets/js/main.7ae5ca7e.js" defer="defer"></script>
 </head>
 <body class="navigation-with-keyboard">
@@ -62,11 +62,8 @@
 <p>聚焦测试覆盖动画结束后的记录保留、精确评论归属及失败清理。真实 Electron
 仍运行现有 <code>collaboration-issue-comment-notification</code> checkpoint，由 Core CI 调用。</p>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="本地门禁资源隔离">本地门禁资源隔离<a href="#本地门禁资源隔离" class="hash-link" aria-label="本地门禁资源隔离的直接链接" title="本地门禁资源隔离的直接链接" translate="no">​</a></h3>
-<p>低内存主机可设置 <code>WEWORK_PRE_PUSH_RENDERER_SHARD_CONCURRENCY=1</code>，串行执行
-原来的 <code>1/2</code>、<code>2/2</code> 两个完整 renderer 分片；默认仍并发两个分片。
-<code>WEWORK_PRE_PUSH_TEST_WORKERS</code> 仍控制每个分片的 worker 数。串行模式保留所有
-文件、原有超时和失败传播，首个分片失败也会执行第二个；无效并发值明确阻止推送。
-门禁回归检查分片不重叠、覆盖完整及失败不被吞掉。</p>
+<p>本地 pre-push 在静态检查结束后按改动选择渲染层测试。配置变更不会触发全量测试。
+<code>WEWORK_PRE_PUSH_TEST_WORKERS</code> 控制并发数。CI 继续运行完整测试集。</p>
 <p>可见活动游标单测先等评论加载，再用受控动画帧驱动真实滚动读取 hook，避免依赖
 宿主及时调度 <code>requestAnimationFrame</code>。帧执行前不得读，执行后仍必须只确认可见的
 序号 2，不得确认屏外序号 3，并保留父级回调检查；不修改产品滚动或展示逻辑。</p>
