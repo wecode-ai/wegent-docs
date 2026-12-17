@@ -233,7 +233,7 @@ Issue 详情的 **参与者 → +** 支持搜索多选，负责人选择器也�
 | 左侧栏 → 已安排   | 查看定时任务                                                                                                                     | `/automations` |
 | 左侧栏 → 插件     | 查找、安装、更新插件、管理应用授权及移除自定义市场，见[插件与 Skills](./plugins-and-skills.md)                                   | `/plugins`     |
 | 左侧栏 → 应用     | 打开应用页面                                                                                                                     | `/sites`       |
-| 左侧栏 → 云端工作 | 查看设备与云端项目、重命名设备，并在「已注册的电脑」中删除其他离线电脑的注册记录。桌面端可查看本机版本。支持重启的部署可从设备菜单或“有新版本”徽标重启云设备，见[设备与云端工作](./devices.md) | `/cloud-work`  |
+| 左侧栏 → 云端工作 | 查看设备与云端项目、选择本机显示哪些设备的项目、重命名设备，并在「已注册的电脑」中删除其他离线电脑的注册记录。桌面端可查看本机版本。支持重启的部署可从设备菜单或“有新版本”徽标重启云设备，见[设备与云端工作](./devices.md) | `/cloud-work`  |
 | 任务输入框 → 需升级          | 云设备符合版本提醒条件时，打开[云设备升级提醒](./devices.md#cloud-device-upgrade-reminder)以重启设备 | 桌面端 |
 | 我的助理 → 发送消息 → 云设备需要升级 | 发送消息时可能同时弹出提醒，发送无需等待选择。**稍后处理** 关闭弹窗，**立即重启升级** 发起升级。显示条件见[云设备升级提醒](./devices.md#cloud-device-upgrade-reminder) | 桌面端 |
 
@@ -268,7 +268,7 @@ Issue 详情的 **参与者 → +** 支持搜索多选，负责人选择器也�
 | 个人 → 云端连接     | Wegent 登录、连接与设备，以及[个人默认执行环境](./devices.md#collaboration-device-defaults) | `/settings/connections`                 |
 | 个人 → 外观         | 主题、背景                                                                            | `/settings/appearance`                  |
 | 个人 → 上下文       | 个性与任务上下文偏好                                                                  | `/settings/personal/context`            |
-| 个人 → 模型         | Codex 订阅 → 管理账号 → 登录；自定义模型、Catalog，见[模型设置](./user-guide/model-settings.md)         | `/settings/personal/models`             |
+| 个人 → 模型         | Codex 订阅 → 管理账号 → 登录；Codex 认证同步 → 目标设备 → 强制同步；自定义模型、Catalog，见[模型设置](./user-guide/model-settings.md)         | `/settings/personal/models`             |
 | 个人 → 代理         | 本地与云端模型网络代理                                                                | `/settings/personal/proxy`              |
 | 个人 → 快捷键       | 查看、修改快捷键；仅桌面                                                              | `/settings/personal/keyboard-shortcuts` |
 | 个人 → 快捷短语     | 管理常用提示词                                                                        | `/settings/personal/quick-phrases`      |
