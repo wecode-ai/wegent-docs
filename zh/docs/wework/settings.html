@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.9.2">
 <title data-rh="true">设置与数据 | Wegent</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:image" content="https://wecode-ai.github.io/wegent-docs/zh/img/wegent-social-card.png"><meta data-rh="true" name="twitter:image" content="https://wecode-ai.github.io/wegent-docs/zh/img/wegent-social-card.png"><meta data-rh="true" property="og:url" content="https://wecode-ai.github.io/wegent-docs/zh/docs/wework/settings"><meta data-rh="true" property="og:locale" content="zh_CN"><meta data-rh="true" property="og:locale:alternate" content="en_US"><meta data-rh="true" name="docusaurus_locale" content="zh"><meta data-rh="true" name="docsearch:language" content="zh"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="设置与数据 | Wegent"><meta data-rh="true" name="description" content="打开 左下角账户菜单 → 设置 后，在左侧按分组选择页面。完整入口、显示条件和找不到按钮时的检查步骤见界面导航与功能位置。"><meta data-rh="true" property="og:description" content="打开 左下角账户菜单 → 设置 后，在左侧按分组选择页面。完整入口、显示条件和找不到按钮时的检查步骤见界面导航与功能位置。"><link data-rh="true" rel="icon" href="/wegent-docs/zh/img/wegent.png"><link data-rh="true" rel="canonical" href="https://wecode-ai.github.io/wegent-docs/zh/docs/wework/settings"><link data-rh="true" rel="alternate" href="https://wecode-ai.github.io/wegent-docs/docs/wework/settings" hreflang="en-US"><link data-rh="true" rel="alternate" href="https://wecode-ai.github.io/wegent-docs/zh/docs/wework/settings" hreflang="zh-CN"><link data-rh="true" rel="alternate" href="https://wecode-ai.github.io/wegent-docs/docs/wework/settings" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"设置与数据","item":"https://wecode-ai.github.io/wegent-docs/zh/docs/wework/settings"}]}</script><link rel="stylesheet" href="/wegent-docs/zh/assets/css/styles.3b869d6d.css">
-<script src="/wegent-docs/zh/assets/js/runtime~main.61328af5.js" defer="defer"></script>
+<script src="/wegent-docs/zh/assets/js/runtime~main.22e78ccc.js" defer="defer"></script>
 <script src="/wegent-docs/zh/assets/js/main.2a00b16b.js" defer="defer"></script>
 </head>
 <body class="navigation-with-keyboard">
@@ -19,7 +19,7 @@
 <li class=""><strong>外观</strong>：主题和工作台背景。背景图片及显示参数保存在当前设备。</li>
 <li class=""><strong>模型</strong>：本机 Codex 登录、本地兼容模型，以及由 Wegent 云端配置并同步到 Wework 的模型。</li>
 <li class=""><strong>代理</strong>：分别配置本机和云端设备的模型访问代理。</li>
-<li class=""><strong>编码 → 编码工具</strong>：检测并配置可从桌面工作台直接启动的 OpenCode、Claude Code 和 Kimi Code（实验性功能）。</li>
+<li class=""><strong>编码 → 编码工具</strong>：检测并配置可从桌面工作台直接启动的 OpenCode、Claude Code 和 Kimi Code。</li>
 <li class=""><strong>上下文</strong>：管理任务上下文偏好、Codex 个性和默认助理监督原则。</li>
 <li class=""><strong>快捷短语</strong>：保存经常使用的任务说明。</li>
 <li class=""><strong>键盘快捷键</strong>：查看、修改或清除本机快捷键。</li>
@@ -205,7 +205,7 @@ Wework 不会改用其他目录启动会话，而会明确提示原工作区不�
 把 Messages 请求平级转换到 Anthropic Messages、OpenAI Responses 或 OpenAI Chat Completions，
 上游为 Anthropic Messages 时保留原始请求和响应字段。关闭或退出运行工具会注销对应路由，异常
 遗留路由会在空闲超时后回收。</p>
-<p>运行工具属于实验性功能；Codex 本身不显示实验性标记。OpenCode、Claude Code 和 Kimi Code
+<p>OpenCode、Claude Code 和 Kimi Code
 会加载当前 Wework 插件提供的 Agent Plugins 标准 Skill 与 MCP Server，并自动连接
 <code>wework_browser</code> MCP Server，以便通过受控工具操作 Wework 内置浏览器。插件的数据目录按插件
 隔离并在会话恢复时复用；运行工具不会获得 Codex 专属的侧边对话流程。</p>
