@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.9.2">
 <title data-rh="true">Plugin account authentication | Wegent</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:image" content="https://wecode-ai.github.io/wegent-docs/img/wegent-social-card.png"><meta data-rh="true" name="twitter:image" content="https://wecode-ai.github.io/wegent-docs/img/wegent-social-card.png"><meta data-rh="true" property="og:url" content="https://wecode-ai.github.io/wegent-docs/docs/wework/developer-guide/plugin-account-auth"><meta data-rh="true" property="og:locale" content="en_US"><meta data-rh="true" property="og:locale:alternate" content="zh_CN"><meta data-rh="true" name="docusaurus_locale" content="en"><meta data-rh="true" name="docsearch:language" content="en"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="Plugin account authentication | Wegent"><meta data-rh="true" name="description" content="Cancel pending authorization when starting a task"><meta data-rh="true" property="og:description" content="Cancel pending authorization when starting a task"><link data-rh="true" rel="icon" href="/wegent-docs/img/wegent.png"><link data-rh="true" rel="canonical" href="https://wecode-ai.github.io/wegent-docs/docs/wework/developer-guide/plugin-account-auth"><link data-rh="true" rel="alternate" href="https://wecode-ai.github.io/wegent-docs/docs/wework/developer-guide/plugin-account-auth" hreflang="en-US"><link data-rh="true" rel="alternate" href="https://wecode-ai.github.io/wegent-docs/zh/docs/wework/developer-guide/plugin-account-auth" hreflang="zh-CN"><link data-rh="true" rel="alternate" href="https://wecode-ai.github.io/wegent-docs/docs/wework/developer-guide/plugin-account-auth" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Developer guide","item":"https://wecode-ai.github.io/wegent-docs/docs/category/developer-guide-1"},{"@type":"ListItem","position":2,"name":"Plugin account authentication","item":"https://wecode-ai.github.io/wegent-docs/docs/wework/developer-guide/plugin-account-auth"}]}</script><link rel="stylesheet" href="/wegent-docs/assets/css/styles.3b869d6d.css">
-<script src="/wegent-docs/assets/js/runtime~main.d4acbc31.js" defer="defer"></script>
-<script src="/wegent-docs/assets/js/main.4243fcdd.js" defer="defer"></script>
+<script src="/wegent-docs/assets/js/runtime~main.f3c09ef8.js" defer="defer"></script>
+<script src="/wegent-docs/assets/js/main.62d9add9.js" defer="defer"></script>
 </head>
 <body class="navigation-with-keyboard">
 <svg style="display: none;"><defs>
@@ -226,6 +226,11 @@ terminator before killing the root process and hides the console. Cross-platform
 CI coverage is configured; only macOS has been exercised locally. This transport does
 not sandbox malicious processes running as the same OS user.</p>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="dws-and-downloads">DWS and downloads<a href="#dws-and-downloads" class="hash-link" aria-label="Direct link to DWS and downloads" title="Direct link to DWS and downloads" translate="no">​</a></h2>
+<p>Codex assistant turns triggered by DingTalk revalidate their source before launch. When all
+records refer to one DingTalk account, the standard DWS wrapper uses that account. The broker
+checks the current owner, installed plugin and source account without exposing the device-wide
+broker key or DingTalk credentials. The grant expires when the turn ends. Ordinary and project
+tasks are unchanged. Existing approval, DingTalk permission and adapter restrictions still apply.</p>
 <p>The official DWS v1.0.58 portable store does not support Windows DPAPI / Registry export
 or direct export from the default macOS Keychain mode. Do not reset, force re-login or
 copy partial files to claim successful migration. The

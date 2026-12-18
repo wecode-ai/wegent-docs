@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.9.2">
 <title data-rh="true">插件账号认证改造 | Wegent</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:image" content="https://wecode-ai.github.io/wegent-docs/zh/img/wegent-social-card.png"><meta data-rh="true" name="twitter:image" content="https://wecode-ai.github.io/wegent-docs/zh/img/wegent-social-card.png"><meta data-rh="true" property="og:url" content="https://wecode-ai.github.io/wegent-docs/zh/docs/wework/developer-guide/plugin-account-auth"><meta data-rh="true" property="og:locale" content="zh_CN"><meta data-rh="true" property="og:locale:alternate" content="en_US"><meta data-rh="true" name="docusaurus_locale" content="zh"><meta data-rh="true" name="docsearch:language" content="zh"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="插件账号认证改造 | Wegent"><meta data-rh="true" name="description" content="新建任务时取消待处理授权"><meta data-rh="true" property="og:description" content="新建任务时取消待处理授权"><link data-rh="true" rel="icon" href="/wegent-docs/zh/img/wegent.png"><link data-rh="true" rel="canonical" href="https://wecode-ai.github.io/wegent-docs/zh/docs/wework/developer-guide/plugin-account-auth"><link data-rh="true" rel="alternate" href="https://wecode-ai.github.io/wegent-docs/docs/wework/developer-guide/plugin-account-auth" hreflang="en-US"><link data-rh="true" rel="alternate" href="https://wecode-ai.github.io/wegent-docs/zh/docs/wework/developer-guide/plugin-account-auth" hreflang="zh-CN"><link data-rh="true" rel="alternate" href="https://wecode-ai.github.io/wegent-docs/docs/wework/developer-guide/plugin-account-auth" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Developer guide","item":"https://wecode-ai.github.io/wegent-docs/zh/docs/category/developer-guide-1"},{"@type":"ListItem","position":2,"name":"插件账号认证改造","item":"https://wecode-ai.github.io/wegent-docs/zh/docs/wework/developer-guide/plugin-account-auth"}]}</script><link rel="stylesheet" href="/wegent-docs/zh/assets/css/styles.3b869d6d.css">
-<script src="/wegent-docs/zh/assets/js/runtime~main.3db83558.js" defer="defer"></script>
+<script src="/wegent-docs/zh/assets/js/runtime~main.28084b15.js" defer="defer"></script>
 <script src="/wegent-docs/zh/assets/js/main.2a00b16b.js" defer="defer"></script>
 </head>
 <body class="navigation-with-keyboard">
@@ -185,6 +185,10 @@ Windows 复用 Executor 的进程树终止器，先终止后代再结束根进�
 原生跨平台测试已加入 CI；本机仅验证 macOS。通道不隔离同一 OS 用户的恶意代码，
 不能把本机子进程能力令牌当作完整的插件安全沙箱。</p>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="dws-与下载">DWS 与下载<a href="#dws-与下载" class="hash-link" aria-label="DWS 与下载的直接链接" title="DWS 与下载的直接链接" translate="no">​</a></h2>
+<p>钉钉连接触发的 Codex 助理任务在每轮执行前重新核验来源。只有来源指向同一钉钉账号时，
+任务才通过插件的标准 DWS 入口使用该账号。代理按当前用户、已安装插件和来源账号校验请求，
+不向任务提供设备级代理密钥或钉钉凭据。回合结束后授权失效。普通任务和项目任务的权限不变。
+业务命令仍受原有审批、钉钉权限和适配器限制。</p>
 <p><a href="https://github.com/DingTalk-Real-AI/dingtalk-workspace-cli/blob/v1.0.58/internal/auth/portable_store.go" target="_blank" rel="noopener noreferrer" class="">DWS v1.0.58 官方可移植存储接口</a>没有支持 Windows DPAPI / Registry 无损导出，
 macOS 默认 Keychain 模式也不能直接走该接口。不得 reset、重新登录或复制部分
 文件来冒充认证迁移。<a class="" href="/wegent-docs/sdk/dws-auth/README.md">DWS companion</a> 现通过固定
