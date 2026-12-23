@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.9.2">
 <title data-rh="true">代码工作台 | Wegent</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:image" content="https://wecode-ai.github.io/wegent-docs/zh/img/wegent-social-card.png"><meta data-rh="true" name="twitter:image" content="https://wecode-ai.github.io/wegent-docs/zh/img/wegent-social-card.png"><meta data-rh="true" property="og:url" content="https://wecode-ai.github.io/wegent-docs/zh/docs/wework/workbench"><meta data-rh="true" property="og:locale" content="zh_CN"><meta data-rh="true" property="og:locale:alternate" content="en_US"><meta data-rh="true" name="docusaurus_locale" content="zh"><meta data-rh="true" name="docsearch:language" content="zh"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="代码工作台 | Wegent"><meta data-rh="true" name="description" content="在 macOS 上，按住 ⌘ 片刻，左侧任务列表会在任务行右侧的时间位置显示 ⌘ 加编号（Windows 上按住 Ctrl，显示 Ctrl+ 加编号），任务标题保持不动；快速点按修饰键不会显示编号。⌘1 至 ⌘9 打开对应任务。在顶导中，⌘⇧1 至 ⌘⇧9 按位置切换标签，⌘⇧[ 和 ⌘⇧] 切换上一个和下一个可用标签。编号从 1 开始，按当前显示顺序计算。"><meta data-rh="true" property="og:description" content="在 macOS 上，按住 ⌘ 片刻，左侧任务列表会在任务行右侧的时间位置显示 ⌘ 加编号（Windows 上按住 Ctrl，显示 Ctrl+ 加编号），任务标题保持不动；快速点按修饰键不会显示编号。⌘1 至 ⌘9 打开对应任务。在顶导中，⌘⇧1 至 ⌘⇧9 按位置切换标签，⌘⇧[ 和 ⌘⇧] 切换上一个和下一个可用标签。编号从 1 开始，按当前显示顺序计算。"><link data-rh="true" rel="icon" href="/wegent-docs/zh/img/wegent.png"><link data-rh="true" rel="canonical" href="https://wecode-ai.github.io/wegent-docs/zh/docs/wework/workbench"><link data-rh="true" rel="alternate" href="https://wecode-ai.github.io/wegent-docs/docs/wework/workbench" hreflang="en-US"><link data-rh="true" rel="alternate" href="https://wecode-ai.github.io/wegent-docs/zh/docs/wework/workbench" hreflang="zh-CN"><link data-rh="true" rel="alternate" href="https://wecode-ai.github.io/wegent-docs/docs/wework/workbench" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"代码工作台","item":"https://wecode-ai.github.io/wegent-docs/zh/docs/wework/workbench"}]}</script><link rel="stylesheet" href="/wegent-docs/zh/assets/css/styles.3b869d6d.css">
-<script src="/wegent-docs/zh/assets/js/runtime~main.c9fd3286.js" defer="defer"></script>
+<script src="/wegent-docs/zh/assets/js/runtime~main.97cff8cf.js" defer="defer"></script>
 <script src="/wegent-docs/zh/assets/js/main.d5e5738f.js" defer="defer"></script>
 </head>
 <body class="navigation-with-keyboard">
@@ -126,7 +126,9 @@
 <p>Codex 的同步、异步业务问题都可以通过 IM 回答。桌面任务默认复用账号已有的 IM 私聊连接，无需为任务另选渠道；桌面任务投递仍遵循明确关闭 IM 通知的设置。开启时，即使电脑正在使用中也会发送问题；从已绑定 IM 私聊发起的任务把问题发回原会话。问题消息标注“待你回答”和所属任务，并说明正在等待回答或其他工作继续进行。引用问题消息回复文字或选项编号，会直接交回原任务。普通消息进入助理对话，助理结合当前待答问题和近期聊天理解：明确的答案由助理提交，无关请求照常处理，有歧义时先确认，不会因为只有一个问题就自动提交。包含多个问题的请求会逐题询问，收齐答案后提交给原任务。引用问题的回复优先于普通聊天和助理消息路由；普通消息不再被问题入口直接消费。任务订阅控制前台通知投递，不再选择接收会话。</p>
 <p>关闭“任务更新 → IM”只停止桌面任务的主动通知。从 IM 私聊发起的对话仍会在原私聊内提问和收取回答，不受桌面通知开关影响。</p>
 <p>同步答案解除原请求的等待；异步答案在原任务运行时作为补充输入，任务空闲时继续原会话，保留其模型及执行配置。桌面端已回答、已取消或已过期的问题不会再次提交。IM 中的业务回答不代替执行审批、MCP 确认或账号授权。</p>
+<a id="task-split-panes"></a>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="拖拽任务分屏">拖拽任务分屏<a href="#拖拽任务分屏" class="hash-link" aria-label="拖拽任务分屏的直接链接" title="拖拽任务分屏的直接链接" translate="no">​</a></h2>
+<p>在任务标题栏点击 <strong>分屏操作</strong> 图标，选择向左、向右、向上或向下分屏。已有多个分屏时，可以在同一菜单底部关闭当前分屏。</p>
 <p>从侧边栏拖拽任务到工作台中的上、下、左、右区域，可以在对应方向创建任务分屏；拖到中央区域则会替换当前区域的任务。指针进入工作台后，侧边栏会停止任务排序和自动滚动，避免侧边栏的拖拽效果抢占分屏操作。将指针移回侧边栏后，可以继续调整任务顺序。</p>
 <p>分屏会保存为一个会话组。组内任务在侧边栏显示相同的 <strong>分屏 N</strong> 标记；点击任一成员会恢复整个分屏组并聚焦该任务。点击组外任务只会切换到单任务视图，不会替换组内任意分屏；之后仍可从任一成员返回该组。可以保留多个分屏组，但同一任务同一时间只属于一个组。关闭分屏直到只剩一个任务时，该组会自动解散。</p>
 <p>分屏区域高度较低时，空闲输入框会自动收缩为单行文本和右侧发送按钮，隐藏附件、快捷短语、模型等功能控件。点击或聚焦输入框会通过动画展开完整输入区；点击输入区外部后再次收缩。存在附件、代码评论、模式设置或其他待处理上下文时，输入区会保持展开，避免隐藏当前操作。</p>
@@ -151,7 +153,8 @@
 </ol>
 <p>文件内容被助手或其他应用修改后，点击文件预览上方的 <strong>刷新预览</strong> 图标即可重新读取当前文件，保留源码或预览模式。</p>
 <table><thead><tr><th>操作</th><th>结果与条件</th></tr></thead><tbody><tr><td>打开方式</td><td>在本机可用应用中选择打开当前文件/目录；只在本机文件及对应应用可用时提供</td></tr><tr><td>在 GitHub/GitLab/代码托管打开</td><td>打开远程仓库对应位置；需要可解析的仓库及文件映射</td></tr><tr><td>另存为</td><td>对本机文件选择另一个保存位置；不是目录操作，也不是提交到 Git</td></tr><tr><td>复制路径</td><td>复制当前文件或目录路径；分享前检查是否含私人目录信息</td></tr><tr><td>复制内容</td><td>复制支持的文本内容；二进制或尚未可读取的远程内容不可用</td></tr><tr><td>打开位置</td><td>在本机文件管理器定位文件或目录</td></tr></tbody></table>
-<p>标题栏的 <strong>打开工作区位置</strong> 与旁边的 IDE 下拉菜单用于打开当前工作目录并选择可用 IDE；可记住所选打开方式。它与底部面板 + 中面向设备的 IDE 入口不同，选择前确认任务目录及设备。</p>
+<p>在本机工作区，点击应用图标可用首选应用打开当前目录。点击 <strong>打开</strong> 或下拉箭头可以切换应用，勾号标出当前选择。成功打开后，Wework 会记住这个目录的选择。窄分屏中只显示应用图标和箭头。滚动应用列表时，<strong>管理打开方式</strong> 固定在菜单底部。</p>
+<p>在支持浏览文件的远程工作区，点击 <strong>打开</strong> 可选择 <strong>在文件面板中打开</strong>。如果设备未启用项目 IDE，菜单会说明原因。</p>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="选择打开方式与应用顺序">选择打开方式与应用顺序<a href="#选择打开方式与应用顺序" class="hash-link" aria-label="选择打开方式与应用顺序的直接链接" title="选择打开方式与应用顺序的直接链接" translate="no">​</a></h3>
 <p>在 macOS 上，预览本机文件时，工具栏的 <strong>打开</strong> 使用系统默认应用。旁边的下拉菜单和文件路径右键菜单中的 <strong>打开方式</strong> 列出 macOS 为该文件提供的应用，并标记默认应用。标题栏的工作区菜单用于打开目录和选择 IDE。</p>
 <p>在本地任务的标题栏中，点击 <strong>打开</strong> 会用按钮上显示的应用打开当前目录。点击右侧箭头可选择其他应用。菜单中的对勾标出当前应用，成功打开后会为这个目录记住选择。</p>
