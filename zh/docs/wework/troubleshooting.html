@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.9.2">
 <title data-rh="true">故障排查 | Wegent</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:image" content="https://wecode-ai.github.io/wegent-docs/zh/img/wegent-social-card.png"><meta data-rh="true" name="twitter:image" content="https://wecode-ai.github.io/wegent-docs/zh/img/wegent-social-card.png"><meta data-rh="true" property="og:url" content="https://wecode-ai.github.io/wegent-docs/zh/docs/wework/troubleshooting"><meta data-rh="true" property="og:locale" content="zh_CN"><meta data-rh="true" property="og:locale:alternate" content="en_US"><meta data-rh="true" name="docusaurus_locale" content="zh"><meta data-rh="true" name="docsearch:language" content="zh"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="故障排查 | Wegent"><meta data-rh="true" name="description" content="查看进程资源占用"><meta data-rh="true" property="og:description" content="查看进程资源占用"><link data-rh="true" rel="icon" href="/wegent-docs/zh/img/wegent.png"><link data-rh="true" rel="canonical" href="https://wecode-ai.github.io/wegent-docs/zh/docs/wework/troubleshooting"><link data-rh="true" rel="alternate" href="https://wecode-ai.github.io/wegent-docs/docs/wework/troubleshooting" hreflang="en-US"><link data-rh="true" rel="alternate" href="https://wecode-ai.github.io/wegent-docs/zh/docs/wework/troubleshooting" hreflang="zh-CN"><link data-rh="true" rel="alternate" href="https://wecode-ai.github.io/wegent-docs/docs/wework/troubleshooting" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"故障排查","item":"https://wecode-ai.github.io/wegent-docs/zh/docs/wework/troubleshooting"}]}</script><link rel="stylesheet" href="/wegent-docs/zh/assets/css/styles.3b869d6d.css">
-<script src="/wegent-docs/zh/assets/js/runtime~main.e5e6f8b5.js" defer="defer"></script>
+<script src="/wegent-docs/zh/assets/js/runtime~main.5593b63d.js" defer="defer"></script>
 <script src="/wegent-docs/zh/assets/js/main.d5e5738f.js" defer="defer"></script>
 </head>
 <body class="navigation-with-keyboard">
@@ -133,7 +133,7 @@
 <p>在任意 Wework 桌面页面右上角点击 <strong>反馈问题</strong>，包括任务、新对话、插件、我的助理、已安排和设置页面。选择 <strong>人工反馈</strong> 后，填写问题描述（必填），可以在输入框中直接粘贴截图或文件，也可以点击 <strong>添加附件</strong> 通过文件选择器上传。确认问题描述后点击 <strong>预览问题</strong>，检查将要提交或导出的内容。</p>
 <p>补充信息的默认行为如下：</p>
 <ul>
-<li class=""><strong>诊断信息</strong>（默认勾选）：Wework 和本地执行服务的运行日志、Wework 版本和系统信息。不含对话内容，隐私风险低；如果不需要，可以手动取消。</li>
+<li class=""><strong>诊断信息</strong>（默认勾选）：Wework、本地执行服务及子进程的尾部运行日志、诊断子目录记录、近期异常/慢请求与前端运行时错误，以及 Wework 版本和系统信息。存在云端或远程设备时，还可在诊断信息卡片中选择附带指定远程设备的执行器尾部日志（默认按当前任务或页面关联的远程设备预选，设备离线或超时时仅记告警而不阻塞导出）。不含完整对话记录，常见密钥、令牌、邮箱与当前用户主目录会自动脱敏，但子进程或远程日志仍可能包含路径、命令或环境细节，建议在预览确认后再分享，不需要时可手动取消。</li>
 <li class=""><strong>任务上下文</strong>（默认不勾选）：完整对话记录原文和当前窗口截图。可能包含业务讨论、代码或屏幕上显示的任何内容，确认后再提供。</li>
 <li class=""><strong>用户附件</strong>：仅包含你主动粘贴或选择的文件，可能包含隐私内容。</li>
 </ul>
