@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.9.2">
 <title data-rh="true">内置浏览器 | Wegent</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:image" content="https://wecode-ai.github.io/wegent-docs/zh/img/wegent-social-card.png"><meta data-rh="true" name="twitter:image" content="https://wecode-ai.github.io/wegent-docs/zh/img/wegent-social-card.png"><meta data-rh="true" property="og:url" content="https://wecode-ai.github.io/wegent-docs/zh/docs/wework/developer-guide/wework-embedded-browser"><meta data-rh="true" property="og:locale" content="zh_CN"><meta data-rh="true" property="og:locale:alternate" content="en_US"><meta data-rh="true" name="docusaurus_locale" content="zh"><meta data-rh="true" name="docsearch:language" content="zh"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="内置浏览器 | Wegent"><meta data-rh="true" name="description" content="Wework 的内置浏览器用于在桌面工作台右侧面板中展示可交互网页，并让本地运行时通过 Electron browser view bridge 控制同一个页面。它不是截图预览，也不会新开外部 Chrome 窗口。"><meta data-rh="true" property="og:description" content="Wework 的内置浏览器用于在桌面工作台右侧面板中展示可交互网页，并让本地运行时通过 Electron browser view bridge 控制同一个页面。它不是截图预览，也不会新开外部 Chrome 窗口。"><link data-rh="true" rel="icon" href="/wegent-docs/zh/img/wegent.png"><link data-rh="true" rel="canonical" href="https://wecode-ai.github.io/wegent-docs/zh/docs/wework/developer-guide/wework-embedded-browser"><link data-rh="true" rel="alternate" href="https://wecode-ai.github.io/wegent-docs/docs/wework/developer-guide/wework-embedded-browser" hreflang="en-US"><link data-rh="true" rel="alternate" href="https://wecode-ai.github.io/wegent-docs/zh/docs/wework/developer-guide/wework-embedded-browser" hreflang="zh-CN"><link data-rh="true" rel="alternate" href="https://wecode-ai.github.io/wegent-docs/docs/wework/developer-guide/wework-embedded-browser" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Developer guide","item":"https://wecode-ai.github.io/wegent-docs/zh/docs/category/developer-guide-1"},{"@type":"ListItem","position":2,"name":"内置浏览器","item":"https://wecode-ai.github.io/wegent-docs/zh/docs/wework/developer-guide/wework-embedded-browser"}]}</script><link rel="stylesheet" href="/wegent-docs/zh/assets/css/styles.3b869d6d.css">
-<script src="/wegent-docs/zh/assets/js/runtime~main.dc7ec695.js" defer="defer"></script>
+<script src="/wegent-docs/zh/assets/js/runtime~main.62671627.js" defer="defer"></script>
 <script src="/wegent-docs/zh/assets/js/main.d5e5738f.js" defer="defer"></script>
 </head>
 <body class="navigation-with-keyboard">
@@ -32,7 +32,7 @@
 <p>同一浏览器有多个待审批操作时，面板显示最近登记的请求，inspect 保持该选择；处理后继续显示尚未处理的请求，每个批准仍只对应正在等待的原操作。</p>
 <p>用户接管浏览器时优先显示“恢复 AI”入口，暂停期间的 inspect 不得解除接管状态。恢复 AI 后重新显示仍有效的待审批请求，接管操作本身不批准或拒绝该请求。</p>
 <p>其他操作失败时保留错误状态、消息和错误码，包括以 <code>needs_user</code> 报告的 <code>wait_timeout</code>，同时继续提供待审批请求的批准/拒绝入口。只有空闲、运行中或本次操作确实要求审批时，才能用待审批信息生成状态提示。桌面回归在断言审批入口前，必须确认 renderer 已收到 inspect 后的宿主事件，不能只凭一段稳定时间推断事件已送达。</p>
-<p>浏览器 mutation 请求为这段人工审批等待单独增加 60 秒预算，原操作预算仍为 45 秒；仅浏览器 MCP 的工具总预算为 120 秒，观察类请求仍保持 45 秒。连接断开必须撤销待审批操作，不能在工具调用结束后继续执行。</p>
+<p>可能触发站点确认或操作审批的浏览器 MCP 请求使用 45 秒操作预算和一段共享的 60 秒确认预算，工具总预算为 120 秒。无需审批的元数据请求沿用 45 秒。连接断开时取消待审批操作。事件等待、导航和页面动作共用调用的剩余时间，取消后不得重放写操作。</p>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="多标签导航连线图">多标签导航连线图<a href="#多标签导航连线图" class="hash-link" aria-label="多标签导航连线图的直接链接" title="多标签导航连线图的直接链接" translate="no">​</a></h3>
 <!-- -->
 <p>连线职责如下：</p>
@@ -57,8 +57,17 @@
 <li class=""><code>browser_inspect</code>：返回结构化页面检查结果。</li>
 <li class=""><code>browser_click</code>、<code>browser_type</code>、<code>browser_fill</code>、<code>browser_press_key</code>、<code>browser_hover</code>、<code>browser_focus</code>：操作页面元素。</li>
 <li class=""><code>browser_scroll</code>、<code>browser_scroll_into_view</code>、<code>browser_select_option</code>、<code>browser_set_checked</code>：补齐常见表单和滚动动作。</li>
-<li class=""><code>browser_wait</code>：等待页面稳定、URL 条件、文本或元素状态。</li>
-<li class=""><code>browser_take_screenshot</code>：获取真实浏览器截图。</li>
+<li class=""><code>browser_wait_for</code> 等待页面稳定、URL 条件、文本或元素状态。</li>
+<li class=""><code>browser_take_screenshot</code> 默认截取可见区域。整页使用 <code>fullPage</code>，矩形使用顶层文档 CSS 像素的 <code>clip</code>，两者互斥，先检查平台能力。</li>
+<li class=""><code>browser_tabs</code> 和 <code>browser_tab</code> 返回目标标识、可见状态和用途。<code>browser_new_tab</code> 支持 <code>background</code> 和 <code>temporary</code>。<code>browser_select_tab</code>、<code>browser_hide_panel</code>、<code>browser_close_tab</code> 和 <code>browser_finish_tabs</code> 分别切换、隐藏、关闭和回收页面。回收只处理本任务、本会话创建的临时页，保留 <code>keep</code> 指定的交付页并返回其他受保护页的原因。</li>
+<li class=""><code>browser_handoff</code> 进入私密接管。此时只返回状态，取消或跨来源会停止旧请求，用户恢复后须重新获取文档标识。<code>browser_back</code> 和 <code>browser_forward</code> 只影响目标页。</li>
+<li class=""><code>browser_locate</code> 解析分步定位条件，可在重复行、同源框架和开放的 Shadow DOM 中查找。动作应带回原 <code>locator</code> 和 <code>locatorIdentity</code>，行或节点替换后返回 <code>stale_ref</code>。<code>browser_pointer</code> 支持移动、单击、双击和拖动，用户接管或设备模拟坐标发生变化时中断后续输入。</li>
+<li class=""><code>browser_click</code> 的 <code>expect</code> 在点击前注册下载、文件选择器、对话框或导航监听，操作结束后释放。文件选择结果的 <code>chooserId</code> 可用于 <code>browser_upload_file</code>。传 <code>path</code> 或 <code>paths</code>，在批准后再次核对目标、文件身份和多选能力。对话框需要显式同意才可接受，必要时再等待最终导航。</li>
+<li class=""><code>browser_console</code> 按页读取限量脱敏日志。<code>browser_history</code> 只返回允许访问的来源。<code>browser_clipboard</code> 使用会话内的临时剪贴板。<code>browser_assets</code> 和 <code>browser_save_assets</code> 使用当前文档的资源 ID，逐项核对保存结果。<code>browser_export_pdf</code> 保存已打开的 PDF。</li>
+<li class=""><code>browser_export_document</code> 要求 <code>tabId</code>、<code>documentId</code>、<code>format</code>。目标从当前 Google 文档、表格或演示文稿的正式地址生成。单表 CSV 和 TSV 保留明确的 <code>gid</code>。下载时核对来源链、站点规则、文件名和响应类型，结束后再检查文件结构。校验失败时不能认定成功，也不自动删除本地文件。</li>
+<li class=""><code>browser_export_subtitles</code> 要求同一对标签和文档标识，支持 <code>format</code>（默认 <code>vtt</code>，另有 <code>srt</code>、<code>txt</code>）和 <code>language</code>。可读已加载字幕、同源 WebVTT 以及已展开的 YouTube 转录面板。同源字幕请求不带凭据且拒绝跳转。核对下载回执中的 <code>path</code>、<code>bytes</code>、<code>language</code> 和 <code>cueCount</code>。若 <code>estimatedEndTimes</code> 为真，需说明时间为估算值。</li>
+<li class=""><code>browser_web_tools</code> 和 <code>browser_call_web_tool</code> 使用 Chromium 提供的 WebMCP 事件与调用协议。网页定义、参数描述和返回值都是不可信页面内容。调用需要再次核对来源、文档、工具签名、权限和本次批准。</li>
+<li class=""><code>browser_clear_data</code> 支持按 <code>range</code> 清理历史和下载记录。有限时间范围不能与 Cookie、缓存、网站存储组合。清理记录不移除磁盘文件，站点权限只能在用户界面修改。</li>
 <li class=""><code>browser_capabilities</code>、<code>browser_native_input_probe</code>、<code>browser_ax_probe</code>、<code>browser_present_probe</code>：报告当前 Electron browser view 能力边界和诊断信息。</li>
 </ul>
 <p>使用 <code>browser_fill</code> 替换代码或富文本编辑器的内容时，可以定位可见编辑区或对应的输入控件。工具会通过编辑器的键盘和粘贴处理替换内容，不会提交表单。编辑区只读或无法确定唯一输入控件时，请根据工具结果重新定位目标。</p>
@@ -85,8 +94,8 @@
 <li class="">顶层任务标签页失活时必须继续保留 workbench effect，使任务专属 bridge listener 可以处理后台 <code>open</code>、<code>waitFor</code> 和 <code>inspect</code>。React 表面通过 <code>hidden</code> 隐藏，原生 WebView 保持不可见；不要让非任务标签页承担这项保活成本。</li>
 <li class="">浏览器右侧面板关闭时，原生 WebView 会被隐藏到不可见区域，不应覆盖聊天区、debug panel 或分割线。</li>
 </ul>
-<p>这种绑定保证“用户看到的浏览器”和“agent 控制的浏览器”是同一个对象。</p>
-<p>当前每个 pane/task label 对应一个浏览器宿主。Wework 顶层可以同时保留多个任务标签页及其独立浏览器，但单个任务内部没有浏览器多标签模型；如果新增浏览器内部多标签，必须同时扩展 bridge 路由标识、生命周期和 Agent 工具协议，不能复用另一个任务的宿主模拟。</p>
+<p>用户在输入框中选择网页引用时，发送 <code>wework-browser://tab</code> 引用，其中包含不透明的 <code>tabId</code> 和 <code>documentId</code>。文档切换或标签关闭后应返回 <code>stale_tab</code>，禁止把动作转移到当前前台页。</p>
+<p>每个任务可拥有多个 guest。renderer 显式注册任务归属，<code>BrowserTabDirectory</code> 按任务和原生标识索引。当前工作区归属和前台页选择分开维护，首次创建后台页时也能查回该页。任务迁移、页面销毁和主 frame 导航分别更新归属、索引与文档版本。不要从标签名后缀猜测任务。</p>
 <p>程序化首次打开必须把“面板已请求打开”和“原生 WebView 已可导航”视为两个不同阶段。bridge 应保存带 request ID 的待处理导航，等任务对应的浏览器宿主获得非零可见尺寸并进入 ready 状态后再执行；监听器晚于请求注册时，前端必须通过待处理请求快照恢复事件。只有原生 WebView 已导航到请求地址后才能向工具返回成功，不能仅因右侧面板或空白 WebView 已创建就报告成功。</p>
 <p><code>state().url</code> 在加载期间包含请求意图，不能作为导航完成证据。Electron manager 保存当前 <code>navigationCompletion</code>；原生加载 Promise 可能在空白页交接时结束，因此还必须确认已提交的 URL 与当前请求目标匹配，且主 frame 已停止加载。重定向会把请求目标替换为最终提交的 URL，因此重定向后的 open 可以完成。bridge 的 <code>open</code> 等待完整就绪屏障并检查导航失败后，才允许工具继续 inspect。</p>
 <p>浏览器 guest 与其他 workbench surface 使用相同的平台后台策略，必须在两类 preload 分支的公共初始化路径设置。macOS/Linux 禁用 guest 后台节流，避免隐藏任务页面暂停脚本执行；Windows 保留默认可见性生命周期，继续使用现有的全局后台计时器策略。<code>embedded-browser</code> checkpoint 在后台 inspect 前读取并断言实际 guest 的策略，不能只检查主窗口配置。</p>
@@ -112,7 +121,7 @@
 <p>右侧浏览器地址栏旁提供批注图标。批注实现分为三层：</p>
 <ul>
 <li class="">Electron <code>browser-annotation-controller</code> 按浏览器 logical label 持有批注、草稿、原网页预览和运行时 revision，是唯一状态真值。</li>
-<li class="">独立 preload 在页面 ShadowRoot 中处理元素命中、高亮、编号标记、锚点重绑定、设计样式和紧凑编辑卡，避免批注节点污染宿主页面观察器。</li>
+<li class="">独立 preload 在关闭的 ShadowRoot 中处理元素与文本命中、编号标记、锚点重绑定、设计样式和编辑卡。宿主构建时打包该 preload 的纯辅助模块和本地化文案。</li>
 <li class="">React 浏览器面板只负责批注模式工具栏、数量和提交到主输入框。</li>
 </ul>
 <p>进入批注模式后：</p>
@@ -127,7 +136,9 @@
 <li class="">“原网页”状态必须由 preload 完成页面渲染后回传确认；Electron 宿主收到与最新请求匹配的确认后，才能推进运行时 revision 并向 React 发布已应用状态。不能把 IPC 命令已发送当作页面已完成渲染。</li>
 <li class="">同 URL 重新加载保留批注并重绑定锚点；真实跨 URL 导航退出批注模式并清除草稿，避免旧页面状态泄漏。</li>
 <li class="">同一文档内的 SPA 导航必须用 preload 事件携带的最新地址更新批注 scope，保证保存和发布使用同一个 URL key。</li>
-<li class="">发布后的批注进入 Wework 主输入框附件区。截图只用于本地预览和定位；发送给模型的运行时 DTO 只包含元素上下文、评论和设计变更，不包含截图、创建时间等 UI 私有字段。</li>
+<li class="">发布后的批注进入主输入框的草稿区。跨行选区只记录原文片段与定位信息。设计变更包含属性和文字的前后值，可按项重置。预览按变化更新，滚动只重新定位标记，无法定位时同步失效编号。</li>
+<li class="">截图默认不进入消息。用户勾选附图后，裁剪图通过现有附件选择流程加入所属任务草稿。序列化文字上下文时移除图片内容，用户可以在发送前移除附件。</li>
+<li class="">用户允许后，网页可用 <code>data-wework-annotation</code> 提供标签和建议，或通过 <code>points</code> 提供含归一化坐标的数据点。显示来源，禁止网站直接写入或发送用户评论。</li>
 </ul>
 <p>批注用于网页可视区域评论，不等同于代码选择评论。<code>browser_annotation</code> 项应被模型理解为对当前可见网页元素的评论。</p>
 <p>批注回归拆成三个可独立运行的 checkpoint：</p>
