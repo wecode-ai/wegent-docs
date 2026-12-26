@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.9.2">
 <title data-rh="true">插件与 Skills | Wegent</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:image" content="https://wecode-ai.github.io/wegent-docs/zh/img/wegent-social-card.png"><meta data-rh="true" name="twitter:image" content="https://wecode-ai.github.io/wegent-docs/zh/img/wegent-social-card.png"><meta data-rh="true" property="og:url" content="https://wecode-ai.github.io/wegent-docs/zh/docs/wework/plugins-and-skills"><meta data-rh="true" property="og:locale" content="zh_CN"><meta data-rh="true" property="og:locale:alternate" content="en_US"><meta data-rh="true" name="docusaurus_locale" content="zh"><meta data-rh="true" name="docsearch:language" content="zh"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="插件与 Skills | Wegent"><meta data-rh="true" name="description" content="Skill 为 AI 提供特定任务的操作说明和资源；插件可以组合 Skills、命令、工具和应用入口。"><meta data-rh="true" property="og:description" content="Skill 为 AI 提供特定任务的操作说明和资源；插件可以组合 Skills、命令、工具和应用入口。"><link data-rh="true" rel="icon" href="/wegent-docs/zh/img/wegent.png"><link data-rh="true" rel="canonical" href="https://wecode-ai.github.io/wegent-docs/zh/docs/wework/plugins-and-skills"><link data-rh="true" rel="alternate" href="https://wecode-ai.github.io/wegent-docs/docs/wework/plugins-and-skills" hreflang="en-US"><link data-rh="true" rel="alternate" href="https://wecode-ai.github.io/wegent-docs/zh/docs/wework/plugins-and-skills" hreflang="zh-CN"><link data-rh="true" rel="alternate" href="https://wecode-ai.github.io/wegent-docs/docs/wework/plugins-and-skills" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"插件与 Skills","item":"https://wecode-ai.github.io/wegent-docs/zh/docs/wework/plugins-and-skills"}]}</script><link rel="stylesheet" href="/wegent-docs/zh/assets/css/styles.3b869d6d.css">
-<script src="/wegent-docs/zh/assets/js/runtime~main.e5cabb15.js" defer="defer"></script>
+<script src="/wegent-docs/zh/assets/js/runtime~main.a1bddb25.js" defer="defer"></script>
 <script src="/wegent-docs/zh/assets/js/main.9fac04cd.js" defer="defer"></script>
 </head>
 <body class="navigation-with-keyboard">
@@ -87,8 +87,9 @@
 <p>本机状态核对遇到后台同步或插件操作时，会先显示等待，再用最新状态继续核对。支持本机执行的版本在等待期间仍可操作其他插件，核对会让位给前台操作。只有核对和结果读取都完成后才显示成功；持续繁忙超过等待窗口时会提示稍后重试。切换账号或设备会取消旧检查，检查过程中出现的网络、权限和实际安装错误仍会显示。</p>
 <p>检查以云端安装记录为准：恢复应安装但缺失的插件内容和运行时注册，保留该设备选择的版本，并清理云端已卸载的托管残留。其他成员定向分享给你的安装副本也参与对账；你自己创建或导入的插件源文件、独立 Skills 和 MCP 不会被替换或删除。若云端仍有安装记录，刷新会恢复安装；要卸载请使用插件的 <strong>卸载</strong> 操作。</p>
 <p>此功能需要配套的后端、客户端和本地执行器。离线、运行时版本不支持或插件数据未完整读取时，页面会提示无法完成检查，不会把读取失败当成空安装清单进行清理。</p>
+<a id="plugin-management"></a>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="管理-codex-插件和-wework-插件">管理 Codex 插件和 Wework 插件<a href="#管理-codex-插件和-wework-插件" class="hash-link" aria-label="管理 Codex 插件和 Wework 插件的直接链接" title="管理 Codex 插件和 Wework 插件的直接链接" translate="no">​</a></h3>
-<p>在 Wework 桌面端打开 <strong>插件 → 管理插件</strong>，可以切换以下面板。</p>
+<p>从 <strong>左侧栏 → 插件 → 管理插件</strong> 选择分类。只显示当前账号和设备可用的分类。若分类中列出了来源地址，启用前请核对地址、插件 ID 和版本。启用后代码在本机运行，开关仅对当前账号和设备生效。若标签上出现同步错误提示，打开该分类并点击 <strong>重试</strong>。</p>
 <ul>
 <li class=""><strong>Codex 插件</strong>：管理为 AI 提供 Skills、MCP Server、应用和命令的插件。它们由 Codex 或 Wegent 插件市场安装，并在任务和对话中使用。</li>
 <li class=""><strong>Wework 插件</strong>：管理直接扩展 Wework 桌面运行时能力的 DSH bundle。Wework 插件是外层交付单元，可以选择携带一个官方格式的 Codex 插件；只有其中的 Codex 能力会进入对话和任务选择器。</li>
