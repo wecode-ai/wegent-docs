@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.9.2">
 <title data-rh="true">内置浏览器 | Wegent</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:image" content="https://wecode-ai.github.io/wegent-docs/zh/img/wegent-social-card.png"><meta data-rh="true" name="twitter:image" content="https://wecode-ai.github.io/wegent-docs/zh/img/wegent-social-card.png"><meta data-rh="true" property="og:url" content="https://wecode-ai.github.io/wegent-docs/zh/docs/wework/browser"><meta data-rh="true" property="og:locale" content="zh_CN"><meta data-rh="true" property="og:locale:alternate" content="en_US"><meta data-rh="true" name="docusaurus_locale" content="zh"><meta data-rh="true" name="docsearch:language" content="zh"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="内置浏览器 | Wegent"><meta data-rh="true" name="description" content="Wework 内置浏览器位于右侧工作区，可在处理任务时查看网页、验证本地应用并把页面信息交给 AI。"><meta data-rh="true" property="og:description" content="Wework 内置浏览器位于右侧工作区，可在处理任务时查看网页、验证本地应用并把页面信息交给 AI。"><link data-rh="true" rel="icon" href="/wegent-docs/zh/img/wegent.png"><link data-rh="true" rel="canonical" href="https://wecode-ai.github.io/wegent-docs/zh/docs/wework/browser"><link data-rh="true" rel="alternate" href="https://wecode-ai.github.io/wegent-docs/docs/wework/browser" hreflang="en-US"><link data-rh="true" rel="alternate" href="https://wecode-ai.github.io/wegent-docs/zh/docs/wework/browser" hreflang="zh-CN"><link data-rh="true" rel="alternate" href="https://wecode-ai.github.io/wegent-docs/docs/wework/browser" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"内置浏览器","item":"https://wecode-ai.github.io/wegent-docs/zh/docs/wework/browser"}]}</script><link rel="stylesheet" href="/wegent-docs/zh/assets/css/styles.3b869d6d.css">
-<script src="/wegent-docs/zh/assets/js/runtime~main.a1bddb25.js" defer="defer"></script>
+<script src="/wegent-docs/zh/assets/js/runtime~main.bce429a2.js" defer="defer"></script>
 <script src="/wegent-docs/zh/assets/js/main.9fac04cd.js" defer="defer"></script>
 </head>
 <body class="navigation-with-keyboard">
@@ -60,7 +60,8 @@
 <li class="">按页检查控制台、可访问性树，截取可见区域、整页或指定区域。</li>
 <li class="">在批准的范围内读取或保存页面素材、当前 PDF、下载文件，调用页面提供的工具。</li>
 </ul>
-<p>在对话输入框键入 <code>@</code> 和标题或网址，选择当前任务的浏览器标签。切走时引用仍指向原页。原页导航或关闭后，应重新选择目标。AI 可将临时页留在后台，保留交付页和需要用户操作的页面，并收回其余空闲临时页。</p>
+<p>AI 打开网页时，默认在当前任务的右侧工作区显示页面。即使你收起了面板，再次打开同一网页也会展开原标签页。想让 AI 在后台查资料时，请明确说“在后台打开”。其他任务打开网页不会切走你正在查看的任务。</p>
+<p>在对话输入框键入 <code>@</code> 和标题或网址，选择当前任务的浏览器标签。切走时引用仍指向原页。原页导航或关闭后，应重新选择目标。AI 会保留交付页和需要用户操作的页面，并收回其余空闲临时页。</p>
 <p>需要登录或二次验证时，在目标页接管并自行完成操作。登录接管期间 AI 不能读取该页。取消或跳到其他站点会中止原请求，确认页面安全后再恢复并让 AI 重新检查。请勿把密码或验证码填入对话。</p>
 <p>AI 的浏览器剪贴板在当前任务内临时保存文本、HTML 或图片，和系统剪贴板分开。调用网页工具、访问历史等操作可能需要单独确认。</p>
 <p>AI 检查页面时使用结构化 <code>inspect</code> 结果；<code>screenshot</code> 仍表示真实截图。结构化结果会包含元素的角色、名称、文本、值、位置、可见性和是否可操作等信息，因此模型可以更稳定地定位页面元素。</p>
