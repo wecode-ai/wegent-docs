@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.9.2">
 <title data-rh="true">项目与工作区 | Wegent</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:image" content="https://wecode-ai.github.io/wegent-docs/zh/img/wegent-social-card.png"><meta data-rh="true" name="twitter:image" content="https://wecode-ai.github.io/wegent-docs/zh/img/wegent-social-card.png"><meta data-rh="true" property="og:url" content="https://wecode-ai.github.io/wegent-docs/zh/docs/wework/projects"><meta data-rh="true" property="og:locale" content="zh_CN"><meta data-rh="true" property="og:locale:alternate" content="en_US"><meta data-rh="true" name="docusaurus_locale" content="zh"><meta data-rh="true" name="docsearch:language" content="zh"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="项目与工作区 | Wegent"><meta data-rh="true" name="description" content="在 Wegent 网页中，点云端项目或 Issue 顶部的链接图标可复制网页链接。在 Wework 中，连接提供网页地址时，顶部会显示复制网页链接和在浏览器中打开两个操作。在网页中点在 Wework 中打开可返回桌面端。链接保留工作空间和项目位置，访问仍需相应权限。本地项目不显示网页操作。"><meta data-rh="true" property="og:description" content="在 Wegent 网页中，点云端项目或 Issue 顶部的链接图标可复制网页链接。在 Wework 中，连接提供网页地址时，顶部会显示复制网页链接和在浏览器中打开两个操作。在网页中点在 Wework 中打开可返回桌面端。链接保留工作空间和项目位置，访问仍需相应权限。本地项目不显示网页操作。"><link data-rh="true" rel="icon" href="/wegent-docs/zh/img/wegent.png"><link data-rh="true" rel="canonical" href="https://wecode-ai.github.io/wegent-docs/zh/docs/wework/projects"><link data-rh="true" rel="alternate" href="https://wecode-ai.github.io/wegent-docs/docs/wework/projects" hreflang="en-US"><link data-rh="true" rel="alternate" href="https://wecode-ai.github.io/wegent-docs/zh/docs/wework/projects" hreflang="zh-CN"><link data-rh="true" rel="alternate" href="https://wecode-ai.github.io/wegent-docs/docs/wework/projects" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"项目与工作区","item":"https://wecode-ai.github.io/wegent-docs/zh/docs/wework/projects"}]}</script><link rel="stylesheet" href="/wegent-docs/zh/assets/css/styles.3b869d6d.css">
-<script src="/wegent-docs/zh/assets/js/runtime~main.897675da.js" defer="defer"></script>
+<script src="/wegent-docs/zh/assets/js/runtime~main.f87eb2a9.js" defer="defer"></script>
 <script src="/wegent-docs/zh/assets/js/main.9fac04cd.js" defer="defer"></script>
 </head>
 <body class="navigation-with-keyboard">
@@ -370,6 +370,9 @@
 <li class="">在底部输入框发送新的顶层评论，会基于 Issue 的标题、描述、附件和当前项目配置创建一条新的独立执行任务。新任务可以读取 Issue 上下文，但不会自动继承其他执行任务的会话历史。</li>
 <li class="">在某条执行动态中选择 <strong>回复</strong>，会继续该动态所属的原执行任务和模型会话。适合补充要求、追问结果或要求修正；不会再创建一条并行任务。</li>
 </ul>
+<p>云端项目中的组队智能体需要你补充信息时，负责人或执行成员会在事项动态中提及你。请在提问那条评论下点 <strong>回复</strong>。例如，负责人询问新功能的适用范围，你回复后，负责人会在原会话中按确认的范围派工。如果执行成员随后询问默认值，请回复成员的那条问题，原派工会继续。</p>
+<p>等待期间，事项保留当前轮次。只有被提及且仍有执行权限的人才能回答该问题。其他人的讨论不会代替你的答复。答复只补充业务信息，涉及操作授权时仍需单独审批。</p>
+<p>如果系统在核对执行状态时为负责人安排了重试，重试会沿用原答复。如果执行器直接报告处理失败，或系统没有安排重试，仍有效的原问题会重新显示为待回复。请在该问题下再回复一次。</p>
 <p>详情中的 <strong>执行任务</strong> 区域会分别列出这些独立任务。任务数量增加通常表示发送了新的顶层评论；在线程内回复只会在原任务中增加一轮执行。</p>
 <p>网页端的执行动态回复会保留尚未发送的排队内容。运行时连接或状态读取失败时，检查错误后点击回复区的重试；连接恢复并读取到当前执行状态后，回复才会继续原任务。重连期间不会根据旧连接的事件提前发送，也不会另建替代任务。</p>
 <p>网页端评论输入区的执行目录和模型列表分别显示读取状态。重试会更新执行目录与当前设备的模型；同一来源刷新失败时保留已读取的信息，但失败或尚未完成的模型读取不会被标记为就绪。切换运行时连接后，旧工作区选择和模型结果不会带入新连接。绑定原执行会话的回复不依赖新任务的模型列表读取成功。</p>
