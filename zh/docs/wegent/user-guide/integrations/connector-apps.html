@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.9.2">
 <title data-rh="true">应用连接 | Wegent</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:image" content="https://wecode-ai.github.io/wegent-docs/zh/img/wegent-social-card.png"><meta data-rh="true" name="twitter:image" content="https://wecode-ai.github.io/wegent-docs/zh/img/wegent-social-card.png"><meta data-rh="true" property="og:url" content="https://wecode-ai.github.io/wegent-docs/zh/docs/wegent/user-guide/integrations/connector-apps"><meta data-rh="true" property="og:locale" content="zh_CN"><meta data-rh="true" property="og:locale:alternate" content="en_US"><meta data-rh="true" name="docusaurus_locale" content="zh"><meta data-rh="true" name="docsearch:language" content="zh"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="应用连接 | Wegent"><meta data-rh="true" name="description" content="Connector Apps 让管理员把 MCP 服务或 HTTP API 发布给 Wegent 智能体使用。应用需要 OAuth 时，用户可以在 Wegent Web 的“设置 → 集成”、Wework 的连接设置页或对话中的授权卡片完成授权。Wework 连接到 Wegent 服务端后会同步这些能力到本地 Codex。"><meta data-rh="true" property="og:description" content="Connector Apps 让管理员把 MCP 服务或 HTTP API 发布给 Wegent 智能体使用。应用需要 OAuth 时，用户可以在 Wegent Web 的“设置 → 集成”、Wework 的连接设置页或对话中的授权卡片完成授权。Wework 连接到 Wegent 服务端后会同步这些能力到本地 Codex。"><link data-rh="true" rel="icon" href="/wegent-docs/zh/img/wegent.png"><link data-rh="true" rel="canonical" href="https://wecode-ai.github.io/wegent-docs/zh/docs/wegent/user-guide/integrations/connector-apps"><link data-rh="true" rel="alternate" href="https://wecode-ai.github.io/wegent-docs/docs/wegent/user-guide/integrations/connector-apps" hreflang="en-US"><link data-rh="true" rel="alternate" href="https://wecode-ai.github.io/wegent-docs/zh/docs/wegent/user-guide/integrations/connector-apps" hreflang="zh-CN"><link data-rh="true" rel="alternate" href="https://wecode-ai.github.io/wegent-docs/docs/wegent/user-guide/integrations/connector-apps" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"User Guide","item":"https://wecode-ai.github.io/wegent-docs/zh/docs/category/user-guide"},{"@type":"ListItem","position":2,"name":"Integrations","item":"https://wecode-ai.github.io/wegent-docs/zh/docs/wegent/user-guide/integrations/"},{"@type":"ListItem","position":3,"name":"应用连接","item":"https://wecode-ai.github.io/wegent-docs/zh/docs/wegent/user-guide/integrations/connector-apps"}]}</script><link rel="stylesheet" href="/wegent-docs/zh/assets/css/styles.3b869d6d.css">
-<script src="/wegent-docs/zh/assets/js/runtime~main.f69f9416.js" defer="defer"></script>
+<script src="/wegent-docs/zh/assets/js/runtime~main.92acae0f.js" defer="defer"></script>
 <script src="/wegent-docs/zh/assets/js/main.9fac04cd.js" defer="defer"></script>
 </head>
 <body class="navigation-with-keyboard">
@@ -46,7 +46,7 @@
 <p>在 <strong>系统管理 → 应用连接 → 私有连接器</strong> 启用 <strong>Math</strong>。在对话中明确指定工具 <code>ap-math__addition_math</code>，输入 <code>first_number=12</code> 和 <code>second_number=30</code>，检查工具记录中的结果是否为 <code>42</code>。这个动作无需外部账号。</p>
 </li>
 <li class="">
-<p>按需启用其他应用。用户在 <strong>设置 → 集成 → 应用连接</strong> 选择 <strong>添加凭据</strong> 或 <strong>OAuth 授权</strong>。个人凭据只在调用时由平台验证。选择 <strong>更换凭据</strong> 时需要重新填写全部字段。</p>
+<p>按需启用其他应用。用户可直接在 <a href="#wework-connections" class="">Wework 桌面端</a>连接账号，也可在 Wegent 网页的 <strong>设置 → 集成 → 应用连接</strong> 选择 <strong>添加凭据</strong> 或 <strong>OAuth 授权</strong>。选择 <strong>更换凭据</strong> 时需要重新填写全部字段。</p>
 </li>
 </ol>
 <p>示例只包含经过审核的只读动作。GitHub 和 GitLab 访问 GitHub.com 和 GitLab.com，可读取仓库或项目中的指定事项。Slack 支持查询频道详情，Notion 支持读取页面属性，Jira Cloud 支持查询工单，Google Sheets 支持读取电子表格元数据。当前不支持自建 GitLab 地址、任意 API 请求或写入动作。</p>
@@ -96,14 +96,21 @@
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="在网页端管理授权">在网页端管理授权<a href="#在网页端管理授权" class="hash-link" aria-label="在网页端管理授权的直接链接" title="在网页端管理授权的直接链接" translate="no">​</a></h2>
 <p>在 <strong>设置 → 集成 → 应用连接</strong> 中查看当前账号的应用授权。标记为 <strong>需要刷新</strong> 的应用仍可续期，任务用到该应用时会自动尝试刷新授权，也可以点击 <strong>刷新</strong> 立即续期。如果授权已撤销或无法续期，点击 <strong>OAuth 授权</strong> 重新连接。</p>
 <p>授权完成后，在结果页点击 <strong>关闭窗口</strong> 返回 Wegent。</p>
+<a id="wework-connections"></a>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="在-wework-中使用">在 Wework 中使用<a href="#在-wework-中使用" class="hash-link" aria-label="在 Wework 中使用的直接链接" title="在 Wework 中使用的直接链接" translate="no">​</a></h2>
+<p>管理员在 Wegent 网页端发布应用后，普通用户无需打开 Wegent 网页。</p>
+<ol>
+<li class="">连接到同一服务，在 <strong>设置 → 集成 → 外部系统 → 应用连接</strong> 找到应用。</li>
+<li class="">如果显示 <strong>OAuth 授权</strong>，点它并在浏览器确认。如果显示 <strong>添加凭据</strong>，点它并按提示填写，随后点 <strong>保存</strong>。<strong>凭据已保存</strong> 表示服务端已加密保存凭据。需要更新或移除时，在原处选 <strong>更换凭据</strong> 或 <strong>断开连接</strong>。</li>
+<li class="">同步完成后，点 <strong>新对话</strong>，写明应用名和任务。第三方应用会在调用时验证凭据。不要将密码或令牌发到对话里。</li>
+</ol>
 <p>Wework 连接 Wegent 服务端后，会同步当前用户可见且可调用的 Connector Apps：</p>
 <ul>
 <li class="">Executor 注册本地 MCP Server <code>wegent_apps</code>。</li>
 <li class="">每个应用会生成一个 Wegent 托管的本地 Skill。</li>
 <li class="">Codex 只能看到工具名称和 schema，不会接触管理员固定请求头。</li>
-<li class="">未授权应用通过授权卡片或连接设置页连接；授权完成后，等待本地能力同步再继续被中断的步骤。</li>
-<li class="">过期连接可自动刷新；明确撤销的授权需要重新连接。临时上游故障或凭据解密配置错误不会被当作缺少授权。</li>
+<li class="">若任务中弹出授权卡片，点 <strong>连接应用</strong>，按提示保存凭据或在浏览器完成 OAuth 授权。同步后任务会从中断处继续。</li>
+<li class="">支持续期的 OAuth 连接过期后可自动刷新。明确撤销的授权需要重新连接。临时上游故障或凭据解密配置错误不会被当作缺少授权。</li>
 </ul>
 <p>如果服务端连接断开，Wework 会移除 Connector 专用短期凭证、<code>wegent_apps</code> MCP 配置和自动生成的 Connector Skills。</p>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="数据与部署注意事项">数据与部署注意事项<a href="#数据与部署注意事项" class="hash-link" aria-label="数据与部署注意事项的直接链接" title="数据与部署注意事项的直接链接" translate="no">​</a></h2>
