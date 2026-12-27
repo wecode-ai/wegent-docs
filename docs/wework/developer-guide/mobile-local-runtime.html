@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.9.2">
 <title data-rh="true">Phone-local executor | Wegent</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:image" content="https://wecode-ai.github.io/wegent-docs/img/wegent-social-card.png"><meta data-rh="true" name="twitter:image" content="https://wecode-ai.github.io/wegent-docs/img/wegent-social-card.png"><meta data-rh="true" property="og:url" content="https://wecode-ai.github.io/wegent-docs/docs/wework/developer-guide/mobile-local-runtime"><meta data-rh="true" property="og:locale" content="en_US"><meta data-rh="true" property="og:locale:alternate" content="zh_CN"><meta data-rh="true" name="docusaurus_locale" content="en"><meta data-rh="true" name="docsearch:language" content="en"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="Phone-local executor | Wegent"><meta data-rh="true" name="description" content="Phone-local execution reuses PC Wework&#x27;s local executor, Codex app-server, and Runtime RPC."><meta data-rh="true" property="og:description" content="Phone-local execution reuses PC Wework&#x27;s local executor, Codex app-server, and Runtime RPC."><link data-rh="true" rel="icon" href="/wegent-docs/img/wegent.png"><link data-rh="true" rel="canonical" href="https://wecode-ai.github.io/wegent-docs/docs/wework/developer-guide/mobile-local-runtime"><link data-rh="true" rel="alternate" href="https://wecode-ai.github.io/wegent-docs/docs/wework/developer-guide/mobile-local-runtime" hreflang="en-US"><link data-rh="true" rel="alternate" href="https://wecode-ai.github.io/wegent-docs/zh/docs/wework/developer-guide/mobile-local-runtime" hreflang="zh-CN"><link data-rh="true" rel="alternate" href="https://wecode-ai.github.io/wegent-docs/docs/wework/developer-guide/mobile-local-runtime" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Developer guide","item":"https://wecode-ai.github.io/wegent-docs/docs/category/developer-guide-1"},{"@type":"ListItem","position":2,"name":"Phone-local executor","item":"https://wecode-ai.github.io/wegent-docs/docs/wework/developer-guide/mobile-local-runtime"}]}</script><link rel="stylesheet" href="/wegent-docs/assets/css/styles.3b869d6d.css">
-<script src="/wegent-docs/assets/js/runtime~main.3c33b569.js" defer="defer"></script>
+<script src="/wegent-docs/assets/js/runtime~main.2eca049c.js" defer="defer"></script>
 <script src="/wegent-docs/assets/js/main.0ce71a91.js" defer="defer"></script>
 </head>
 <body class="navigation-with-keyboard">
@@ -19,14 +19,14 @@ execution backend; iOS validation does not establish Android support.
 Codex sends model requests according to the user&#x27;s selected provider and model configuration.</p>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="local-first-startup-and-optional-backend">Local-first startup and optional Backend<a href="#local-first-startup-and-optional-backend" class="hash-link" aria-label="Direct link to Local-first startup and optional Backend" title="Direct link to Local-first startup and optional Backend" translate="no">​</a></h2>
 <p>The app opens directly into the existing task list without requiring Backend login. Builds with
-the native module prepare local execution automatically; view status or retry in “Settings → Local
+the native module prepare local execution automatically; view status or retry in “Settings → This phone → Local
 execution”. Device filters are hidden before Backend login, and new conversations run on the phone
 by default. Existing conversations retain their execution device; the new-chat layout is unchanged.</p>
-<p>“Settings → Models and accounts” provides official OpenAI browser login, an explicit device-code
-option, and custom Responses models. API Base URL, model ID and API Key use device secure storage.
-Runtime configuration and real tool-call connection probes reuse the PC implementation. Custom
-models support only Responses. Desktop Codex credentials are never read.</p>
-<p>Configure the Backend address in “Settings → Sign in to Wegent” and complete the existing
+<p>“Settings → This phone → AI providers” provides official OpenAI browser login, an explicit device-code
+option, provider management, and standalone models. API Base URL, model ID and API Key use device secure storage.
+Runtime configuration and real tool-call connection probes reuse the PC implementation. Standalone
+models use Responses. Desktop Codex credentials are never read.</p>
+<p>Configure the Backend address in “Settings → Remote connections → Sign in to Wegent” and complete the existing
 authorization to enable Backend models, authorized cloud devices, and device filters. Backend
 models can also execute on the phone: model service location and execution device are separate.</p>
 <p>Local availability comes directly from the current phone environment&#x27;s native supervisor, independently
@@ -51,7 +51,7 @@ generation so an old process cannot overwrite a newer login.</li>
 <li class="">The executor owns transcript persistence. The native event journal only bridges notifications
 while JavaScript is suspended; it does not replace task history or replay across phone environments.</li>
 <li class="">Upgrades adopt an existing environment without moving, merging or deleting roots. Multiple
-unselected legacy environments require explicit selection in “Settings → Local execution”. Native
+unselected legacy environments require explicit selection in “Settings → This phone → Local execution”. Native
 discovery reads only valid root metadata, never authentication or chat contents.</li>
 <li class="">Cloud HTTP, Socket.IO, device caches and file previews are scoped by Backend address and user.
 Account changes revoke old requests, sockets and remote file caches while preserving phone
@@ -119,7 +119,7 @@ The startup barrier follows PC <code>wework/src/desktop/localExecutor.ts</code> 
 <code>wework/src/api/local/localServices.runtimeReadiness.test.ts</code>.</p>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="shutdown-and-explicit-phone-environment-switching">Shutdown and explicit phone environment switching<a href="#shutdown-and-explicit-phone-environment-switching" class="hash-link" aria-label="Direct link to Shutdown and explicit phone environment switching" title="Direct link to Shutdown and explicit phone environment switching" translate="no">​</a></h2>
 <p>Wegent logout revokes only the cloud connection. The drain sequence below applies to stopping
-local execution or explicitly confirming a preserved phone environment switch in “Settings → Local
+local execution or explicitly confirming a preserved phone environment switch in “Settings → This phone → Local
 execution”. Backend account changes never trigger it.</p>
 <!-- -->
 <p>The main process exiting does not prove that its descendants and host threads have stopped.
@@ -199,7 +199,7 @@ with the runtime generation. The parser retains at most 128 bytes per line and d
 and unknown logs; raw stderr, authentication data and message bodies are not persisted. Checkpoints
 do not change requests, retries or runtime lifecycle behavior. Disabled diagnostics still drain stderr to avoid pipe backpressure, without parsing checkpoints.</p>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="diagnostics-storage-and-performance">Diagnostics, storage, and performance<a href="#diagnostics-storage-and-performance" class="hash-link" aria-label="Direct link to Diagnostics, storage, and performance" title="Direct link to Diagnostics, storage, and performance" translate="no">​</a></h3>
-<p>The native iOS / Android switch in Settings → Diagnostics defaults off and persists its value; a failed change retains the previous preference. It controls app layout, connection, native supervisor, and iSH host log output. The kernel retains its bounded 1 MiB in-memory ring and memory safety sampling remains active. Codex and the OS may still retain error logs; the switch does not disable all third-party disk writes.</p>
+<p>The native iOS / Android switch in Settings → General → Diagnostics defaults off and persists its value; a failed change retains the previous preference. It controls app layout, connection, native supervisor, and iSH host log output. The kernel retains its bounded 1 MiB in-memory ring and memory safety sampling remains active. Codex and the OS may still retain error logs; the switch does not disable all third-party disk writes.</p>
 <p>Event replay uses memory only, retaining at most 2048 events and 8 MiB of serialized data. It evicts the oldest events; oversized events remain live-deliverable but are not cached. Gaps explicitly return <code>truncated</code> for the existing transcript recovery flow. This is not a bound on total process heap usage. The executor still persists complete conversations; the supervisor no longer writes a duplicate <code>events.jsonl</code>, and layout diagnostics no longer rewrite a periodic file.</p>
 <p>Local startup removes obsolete generated diagnostic files. After all guest processes have exited and before launching a new one, guest fakefs APIs reclaim only canonical UUID-v4 model catalog files generated by <code>ProcessCatalog</code>. Directories, symlinks, custom catalogs, credentials, and conversations are preserved. Cleanup failures produce diagnostics without blocking app startup. Projects, dependencies, conversation history, and third-party caches can still grow with use. Local Codex computation, memory safety checks, and event transport still consume resources.</p>
 <p><code>native/tests</code> contains 22 guest C assertions covering parent-thread death notifications,

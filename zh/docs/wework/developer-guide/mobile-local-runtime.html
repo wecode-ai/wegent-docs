@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.9.2">
 <title data-rh="true">手机本地执行器 | Wegent</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:image" content="https://wecode-ai.github.io/wegent-docs/zh/img/wegent-social-card.png"><meta data-rh="true" name="twitter:image" content="https://wecode-ai.github.io/wegent-docs/zh/img/wegent-social-card.png"><meta data-rh="true" property="og:url" content="https://wecode-ai.github.io/wegent-docs/zh/docs/wework/developer-guide/mobile-local-runtime"><meta data-rh="true" property="og:locale" content="zh_CN"><meta data-rh="true" property="og:locale:alternate" content="en_US"><meta data-rh="true" name="docusaurus_locale" content="zh"><meta data-rh="true" name="docsearch:language" content="zh"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="手机本地执行器 | Wegent"><meta data-rh="true" name="description" content="手机本地执行复用 PC Wework 的本地执行器、Codex app-server 和 Runtime RPC。"><meta data-rh="true" property="og:description" content="手机本地执行复用 PC Wework 的本地执行器、Codex app-server 和 Runtime RPC。"><link data-rh="true" rel="icon" href="/wegent-docs/zh/img/wegent.png"><link data-rh="true" rel="canonical" href="https://wecode-ai.github.io/wegent-docs/zh/docs/wework/developer-guide/mobile-local-runtime"><link data-rh="true" rel="alternate" href="https://wecode-ai.github.io/wegent-docs/docs/wework/developer-guide/mobile-local-runtime" hreflang="en-US"><link data-rh="true" rel="alternate" href="https://wecode-ai.github.io/wegent-docs/zh/docs/wework/developer-guide/mobile-local-runtime" hreflang="zh-CN"><link data-rh="true" rel="alternate" href="https://wecode-ai.github.io/wegent-docs/docs/wework/developer-guide/mobile-local-runtime" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Developer guide","item":"https://wecode-ai.github.io/wegent-docs/zh/docs/category/developer-guide-1"},{"@type":"ListItem","position":2,"name":"手机本地执行器","item":"https://wecode-ai.github.io/wegent-docs/zh/docs/wework/developer-guide/mobile-local-runtime"}]}</script><link rel="stylesheet" href="/wegent-docs/zh/assets/css/styles.3b869d6d.css">
-<script src="/wegent-docs/zh/assets/js/runtime~main.58aad0e6.js" defer="defer"></script>
+<script src="/wegent-docs/zh/assets/js/runtime~main.b1a4eedf.js" defer="defer"></script>
 <script src="/wegent-docs/zh/assets/js/main.9fac04cd.js" defer="defer"></script>
 </head>
 <body class="navigation-with-keyboard">
@@ -18,12 +18,12 @@ ARM64 iPhone；Android 需要独立的原生执行后端，不能将 iOS 验证�
 模型请求仍由 Codex 按用户选择的 provider 和模型配置发出。</p>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="本机优先与可选后端">本机优先与可选后端<a href="#本机优先与可选后端" class="hash-link" aria-label="本机优先与可选后端的直接链接" title="本机优先与可选后端的直接链接" translate="no">​</a></h2>
 <p>App 启动即进入现有任务列表，不以 Backend 登录作为入口条件。包含原生组件时自动准备
-本机执行；可在“设置 → 本机执行”查看状态和重试。未登录 Backend 时隐藏“全部 / 这台手机”
+本机执行；可在“设置 → 这台手机 → 本机执行”查看状态和重试。未登录 Backend 时隐藏“全部 / 这台手机”
 设备筛选，新会话默认在手机上执行。已有会话保持原来的执行设备，新聊天页面保持现有布局。</p>
-<p>“设置 → 模型与账号”提供官方 OpenAI 浏览器登录、显式设备码登录和自定义 Responses 模型。
+<p>“设置 → 这台手机 → AI 服务商”提供官方 OpenAI 浏览器登录、显式设备码登录、服务商管理和单独添加模型。
 自定义模型的 API Base URL、模型 ID、API Key 保存在本机安全存储；运行时配置和真实工具调用
-连接测试复用 PC 实现，仅支持 Responses 协议。不会读取桌面 Codex 登录文件。</p>
-<p>“设置 → 登录 Wegent”中配置 Backend 地址并完成现有授权后，才启用后端模型和授权云设备，
+连接测试复用 PC 实现。单独添加的模型使用 Responses 协议。不会读取桌面 Codex 登录文件。</p>
+<p>“设置 → 远程连接 → 登录 Wegent”中配置 Backend 地址并完成现有授权后，才启用后端模型和授权云设备，
 同时显示设备筛选。后端模型也可在手机执行；模型服务的位置与执行设备分开。</p>
 <p>本机可用状态直接来自当前手机环境的原生 supervisor，独立于 Backend 设备请求；云端响应
 和缓存恢复不能覆盖最新的本机状态。停止本机后，新建会话不能继续选择该设备。
@@ -42,7 +42,7 @@ Backend 登录、退出或换账号不会切换本机根目录或停止本机任
 <li class="">transcript 持久化由 executor 负责。原生事件 journal 只补偿 JS 暂停期间的通知，
 不替代任务历史，也不能跨本机环境回放。</li>
 <li class="">升级时只继承原环境，不移动、删除或合并旧根；未确定身份且发现多个旧环境时，在
-“设置 → 本机执行”显式选择。原生发现接口只读合法根目录元数据，不读取认证和聊天内容。</li>
+“设置 → 这台手机 → 本机执行”显式选择。原生发现接口只读合法根目录元数据，不读取认证和聊天内容。</li>
 <li class="">云端 HTTP、Socket.IO、设备缓存和文件预览按 Backend 地址与用户隔离。账号变化撤销旧请求、
 连接和远端文件缓存，保留本机预览与阅读位置。缓存恢复完成前不写入该 scope，防止空状态覆盖离线数据。</li>
 </ul>
@@ -86,7 +86,7 @@ guest <code>accept</code> 调用与失败计数、最近的宿主 errno 和 gues
 不消费管道、不记录请求或响应内容。锁屏恢复仍须通过真机请求和增量输出验证，不能仅凭
 状态为 <code>running</code> 或 TCP 能连接就判定恢复成功。</p>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="停止和显式切换本机环境">停止和显式切换本机环境<a href="#停止和显式切换本机环境" class="hash-link" aria-label="停止和显式切换本机环境的直接链接" title="停止和显式切换本机环境的直接链接" translate="no">​</a></h2>
-<p>退出 Wegent 只撤销云连接。下列进程排空流程仅用于停止本机运行时，或在“设置 → 本机执行”
+<p>退出 Wegent 只撤销云连接。下列进程排空流程仅用于停止本机运行时，或在“设置 → 这台手机 → 本机执行”
 明确确认切换保留的本机环境；后端账号变化不触发此流程。</p>
 <!-- -->
 <p>不能把“主进程退出”当作“所有子进程和宿主线程都结束”。兼容补丁删除了上游
@@ -166,7 +166,7 @@ Git 暂存/diff 和真实 <code>command/exec/outputDelta</code>。该 harness �
 和 CI 归类检查，未在本次开发中执行 E2E，不能视为真机覆盖。</p>
 <p>JS → 原生桥接的数字必须按 JavaScript number 校验和转换。Expo SDK 57 的非类型化字典使用 Swift <code>Double</code>；禁止对 <code>afterSequence</code>、<code>timeoutMs</code> 使用 <code>as? Int ?? 默认值</code>。这会将非零回放游标变为 0，事件超过 256 条后重复读取第一页，使后续实时事件滞留在恢复缓冲区。仅缺省参数使用默认值；非整数、非有限数、负游标和无法表示的超时须显式拒绝。原生回归覆盖多页回放、前台恢复游标及超时参数。</p>
 <p>本机会话首次读取独立于 Backend 连接和设备发现。下拉刷新只读取所选设备的会话列表；全部设备视图并发读取当前可见设备，云端断开时仍读取本机。设备发现使用独立的“刷新设备列表”操作，不串联模型、历史或执行器重启。晚到的磁盘缓存只能从合并后的权威设备快照发布列表，不能覆盖已返回的新本机数据。读取失败仍只通过侧边栏头像重试标记呈现，不增加自动刷新。</p>
-<p>启动诊断只在「设置 → 诊断 → 诊断日志」开启时，从 executor stderr 提取白名单中的固定阶段代码（模型目录、Codex 启动、会话列表），按运行 generation 记录到系统日志。解析器每行最多保留 128 字节，丢弃全部字段和未知日志，不保存原始 stderr、认证信息或消息正文。关闭后继续排空 stderr，避免管道反压，但不解析阶段。阶段记录不改变请求、重试或运行环境生命周期。</p>
+<p>启动诊断只在「设置 → 通用 → 诊断 → 诊断日志」开启时，从 executor stderr 提取白名单中的固定阶段代码（模型目录、Codex 启动、会话列表），按运行 generation 记录到系统日志。解析器每行最多保留 128 字节，丢弃全部字段和未知日志，不保存原始 stderr、认证信息或消息正文。关闭后继续排空 stderr，避免管道反压，但不解析阶段。阶段记录不改变请求、重试或运行环境生命周期。</p>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="诊断磁盘和性能">诊断、磁盘和性能<a href="#诊断磁盘和性能" class="hash-link" aria-label="诊断、磁盘和性能的直接链接" title="诊断、磁盘和性能的直接链接" translate="no">​</a></h3>
 <p>诊断日志默认关闭，使用 iOS / Android 原生开关并持久化偏好；修改失败保留原设置。开关控制 App 排版、连接和原生运行层诊断，以及 iSH 向宿主输出的内核日志。内核仍保留有界的 1 MiB 内存环形缓冲，内存安全采样不受开关影响。Codex 自身及系统可能保留错误日志，开关不承诺禁止所有第三方写盘。</p>
 <p>事件回放只使用内存，最多 2048 条、序列化数据总量不超过 8 MiB；淘汰最早事件，超大事件仍实时交付但不缓存。缺失范围明确返回 <code>truncated</code>，由既有 transcript 恢复流程处理。此限制不是整个进程的堆内存上限。完整会话仍由 executor 保存，不再写第二份 <code>events.jsonl</code>，排版诊断也不定时重写文件。</p>

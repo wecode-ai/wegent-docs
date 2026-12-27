@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.9.2">
 <title data-rh="true">Wework 手机版 | Wegent</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:image" content="https://wecode-ai.github.io/wegent-docs/zh/img/wegent-social-card.png"><meta data-rh="true" name="twitter:image" content="https://wecode-ai.github.io/wegent-docs/zh/img/wegent-social-card.png"><meta data-rh="true" property="og:url" content="https://wecode-ai.github.io/wegent-docs/zh/docs/wework/mobile"><meta data-rh="true" property="og:locale" content="zh_CN"><meta data-rh="true" property="og:locale:alternate" content="en_US"><meta data-rh="true" name="docusaurus_locale" content="zh"><meta data-rh="true" name="docsearch:language" content="zh"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="Wework 手机版 | Wegent"><meta data-rh="true" name="description" content="Wework 手机版用于从 iPhone 或 Android 手机查看和操作所选设备上的项目与会话。包含本机执行组件的 iPhone 安装包还可直接在手机上运行 Executor 和官方 Codex。访问电脑上的任务前，按设备与云端工作开启远程访问，并让电脑保持在线。"><meta data-rh="true" property="og:description" content="Wework 手机版用于从 iPhone 或 Android 手机查看和操作所选设备上的项目与会话。包含本机执行组件的 iPhone 安装包还可直接在手机上运行 Executor 和官方 Codex。访问电脑上的任务前，按设备与云端工作开启远程访问，并让电脑保持在线。"><link data-rh="true" rel="icon" href="/wegent-docs/zh/img/wegent.png"><link data-rh="true" rel="canonical" href="https://wecode-ai.github.io/wegent-docs/zh/docs/wework/mobile"><link data-rh="true" rel="alternate" href="https://wecode-ai.github.io/wegent-docs/docs/wework/mobile" hreflang="en-US"><link data-rh="true" rel="alternate" href="https://wecode-ai.github.io/wegent-docs/zh/docs/wework/mobile" hreflang="zh-CN"><link data-rh="true" rel="alternate" href="https://wecode-ai.github.io/wegent-docs/docs/wework/mobile" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Wework 手机版","item":"https://wecode-ai.github.io/wegent-docs/zh/docs/wework/mobile"}]}</script><link rel="stylesheet" href="/wegent-docs/zh/assets/css/styles.3b869d6d.css">
-<script src="/wegent-docs/zh/assets/js/runtime~main.58aad0e6.js" defer="defer"></script>
+<script src="/wegent-docs/zh/assets/js/runtime~main.b1a4eedf.js" defer="defer"></script>
 <script src="/wegent-docs/zh/assets/js/main.9fac04cd.js" defer="defer"></script>
 </head>
 <body class="navigation-with-keyboard">
@@ -19,13 +19,20 @@
 <p>会话行<strong>左滑</strong>会显示红色 <strong>归档</strong> 按钮，点击后才归档，完整滑动不会直接归档。同一时间只展开一行；上下滚动、搜索或切换设备后收起。<strong>长按会话行</strong>打开系统菜单，提供 <strong>置顶 / 取消置顶、重命名、复制对话串 ID、归档</strong>。从 <strong>Wework ▾ → 已归档会话</strong> 可以搜索、恢复或永久删除所选设备的已归档会话；永久删除需再次确认且不可恢复，不删除普通项目文件。归档受管工作树时，由所属执行器保存快照后清理；仍有未归档会话共用的工作树会保留，恢复会话时恢复已保存的工作树。</p>
 <p>连接电脑时，以上操作要求同账号且目标电脑当前开启远程任务访问。关闭开关后后续请求立即被拒绝。操作失败保留原数据并显示系统错误提示；已成功写入但列表读取失败时，通过列表错误入口重试读取，不重复创建、归档或删除。</p>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="在这台手机上执行">在这台手机上执行<a href="#在这台手机上执行" class="hash-link" aria-label="在这台手机上执行的直接链接" title="在这台手机上执行的直接链接" translate="no">​</a></h2>
-<p>App 打开后直接显示任务列表，无需先登录后端。包含执行组件的安装包会自动准备本机执行；在 <strong>设置 → 本机执行</strong> 查看状态或重试。未登录时隐藏 <strong>全部 / 这台手机</strong> 设备筛选，默认在手机上新建会话。项目、Git、会话、附件和进程属于持久本机环境；登录、退出或切换 Wegent 账号不会停止本机任务或切换本机文件。</p>
-<p>进入 <strong>设置 → 模型与账号 → OpenAI 账号</strong>，点击 <strong>使用 OpenAI 账号登录</strong> 完成官方浏览器授权；也可明确选择 <strong>使用设备码登录</strong>，部分账号需先在 ChatGPT 设置中启用设备码授权。只有 Codex 确认成功后才刷新账号与模型目录。</p>
-<p>在 <strong>设置 → 模型与账号 → 添加模型</strong> 配置 API Base URL、模型 ID 和 API Key（无需鉴权的服务可留空），可选填显示名称。当前仅支持 <strong>Responses API</strong>。<strong>测试连接</strong> 会发送真实工具调用请求；<strong>保存模型</strong> 后可在聊天中选择。密钥保存在本机安全存储中。</p>
-<p>保存模型或启动 OpenAI 登录前，会显示任务数据共享确认。点击 <strong>同意并继续</strong> 后才执行保存或登录；取消会保留当前输入。模型页面和 <strong>设置 → 隐私 → 隐私政策</strong> 均可打开应用内完整<a class="" href="/wegent-docs/zh/docs/wework/mobile-privacy">隐私政策</a>，支持离线阅读及中英文切换；“查看公开版本”才访问外部网址。消息、附件、所需文件和工具结果可能发送至你选择的模型服务；本机执行不代表模型推理也在设备上完成。</p>
-<p>如需云设备或后端模型，进入 <strong>设置 → 登录 Wegent</strong>，在登录页面配置后端地址并授权。登录后才显示设备筛选。设置使用独立全屏页面，右上角 <strong>×</strong> 关闭；新聊天页面沿用原布局。</p>
-<p>首次启动会单独询问是否共享匿名使用数据。允许后，应用会发送安装、前台使用时长、启动、卡顿和任务结果等有界数据，用于统计装机量、使用情况和稳定性；不会发送聊天、代码、文件路径或凭据。默认不共享，可随时在 <strong>设置 → 隐私 → 帮助改进 WeWork</strong> 修改。</p>
-<p>升级时会继承旧本机环境；如果发现多个旧环境，进入 <strong>设置 → 本机执行</strong> 选择保留的环境。切换会先停止当前执行，但不会合并或删除任何环境的文件与会话。</p>
+<p>App 打开后直接显示任务列表，无需先登录后端。包含执行组件的安装包会自动准备本机执行；在 <strong>设置 → 这台手机 → 本机执行</strong> 查看状态或重试。未登录时隐藏 <strong>全部 / 这台手机</strong> 设备筛选，默认在手机上新建会话。项目、Git、会话、附件和进程属于持久本机环境；登录、退出或切换 Wegent 账号不会停止本机任务或切换本机文件。</p>
+<p>进入 <strong>设置 → 这台手机 → AI 服务商 → OpenAI 账号</strong>，点击 <strong>使用 OpenAI 账号登录</strong> 完成官方浏览器授权；也可明确选择 <strong>使用设备码登录</strong>，部分账号需先在 ChatGPT 设置中启用设备码授权。只有 Codex 确认成功后才刷新账号与模型目录。</p>
+<p>在 <strong>AI 服务商</strong> 右上角点 <strong>＋</strong>，可以让多个模型共用一个服务地址和密钥。</p>
+<p>在 <strong>设置 → 这台手机 → AI 服务商 → 单独添加模型</strong> 配置 API Base URL、模型 ID 和 API Key（无需鉴权的服务可留空），可选填显示名称。单独添加的模型使用 <strong>Responses API</strong>。<strong>测试连接</strong> 会发送真实工具调用请求；<strong>保存</strong> 后可在聊天中选择。密钥保存在本机安全存储中。</p>
+<p>保存模型或启动 OpenAI 登录前，会显示任务数据共享确认。点击 <strong>同意并继续</strong> 后才执行保存或登录；取消会保留当前输入。模型页面和 <strong>设置 → 通用 → 隐私 → 隐私政策</strong> 均可打开应用内完整<a class="" href="/wegent-docs/zh/docs/wework/mobile-privacy">隐私政策</a>，支持离线阅读及中英文切换；“查看公开版本”才访问外部网址。消息、附件、所需文件和工具结果可能发送至你选择的模型服务；本机执行不代表模型推理也在设备上完成。</p>
+<p><strong>设置 → 这台手机 → 工具</strong> 包含以下功能。</p>
+<ul>
+<li class=""><strong>环境变量</strong>默认保存在本机钥匙串。逐项开启 <strong>允许本机 Shell 使用</strong> 后，变量会写入本机 Codex 配置。避免在命令输出中打印密钥，工具结果可能会发送给模型。</li>
+<li class=""><strong>技能</strong>支持从链接、粘贴内容、文件或 ClawHub 导入。确认导入前请检查来源和全文。只导入 <code>SKILL.md</code>，不包括配套脚本和资源。</li>
+<li class=""><strong>MCP 集成</strong>支持手动添加服务器或导入 JSON 配置。</li>
+</ul>
+<p>如需云设备或后端模型，进入 <strong>设置 → 远程连接 → 登录 Wegent</strong>，在登录页面配置后端地址并授权。登录后才显示设备筛选。</p>
+<p>首次启动会单独询问是否共享匿名使用数据。允许后，应用会发送安装、前台使用时长、启动、卡顿和任务结果等有界数据，用于统计装机量、使用情况和稳定性；不会发送聊天、代码、文件路径或凭据。默认不共享，可随时在 <strong>设置 → 通用 → 隐私 → 帮助改进 WeWork</strong> 修改。</p>
+<p>升级时会继承旧本机环境；如果发现多个旧环境，进入 <strong>设置 → 这台手机 → 本机执行</strong> 选择保留的环境。切换会先停止当前执行，但不会合并或删除任何环境的文件与会话。</p>
 <p>本机执行目前限于带执行组件的 iPhone 真机安装包；Android 继续支持远程设备。手机本地 Linux 环境不支持只读或工作区权限沙盒，需明确选择 <strong>完整访问</strong>，访问范围仍受 iOS App 沙盒约束。已有受限权限选择不会被自动提升。</p>
 <p>iOS 使用系统短时后台额度，让前台发起的任务在切后台后尽力继续。后台额度由系统决定，不能保证 Codex 长任务在后台或锁屏后持续完成；需要持续运行的长任务请保持 App 在前台。额度耗尽时会中断后台任务并明确提示，但不会因为后台额度耗尽而取消仍在前台运行的任务。划掉 App 会停止执行。返回前台后从执行器保存的转录恢复会话，不能将进程终止前的旧审批请求当作仍然有效。</p>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="主页入口">主页入口<a href="#主页入口" class="hash-link" aria-label="主页入口的直接链接" title="主页入口的直接链接" translate="no">​</a></h2>
@@ -43,7 +50,7 @@
 <a id="mobile-reply-suggestions"></a>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="回复建议">回复建议<a href="#回复建议" class="hash-link" aria-label="回复建议的直接链接" title="回复建议的直接链接" translate="no">​</a></h2>
 <p>Codex 回复结束后，空输入框中可能出现灰色建议。按空格或轻点 <strong>采纳</strong>，建议会填入草稿。可以继续修改，点向上箭头才会发送。直接输入其他内容会隐藏建议。</p>
-<p>预测默认开启，使用当前会话的模型和额度。可在手机主页 <strong>Wework ▾ → 设置 → 输入 → 预测下一条回复</strong> 关闭。连接电脑时，需要电脑已开启<a class="" href="/wegent-docs/zh/docs/wework/devices">远程任务访问</a>并支持预测。</p>
+<p>预测默认开启，使用当前会话的模型和额度。可在手机主页 <strong>Wework ▾ → 设置 → 通用 → 输入 → 预测下一条回复</strong> 关闭。连接电脑时，需要电脑已开启<a class="" href="/wegent-docs/zh/docs/wework/devices">远程任务访问</a>并支持预测。</p>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="语音输入">语音输入<a href="#语音输入" class="hash-link" aria-label="语音输入的直接链接" title="语音输入的直接链接" translate="no">​</a></h2>
 <p>点击输入框中的麦克风开始本地语音输入。识别期间输入框切换为语音条，显示实时音量、取消、停止和发送操作。点击停止后，最终文字写入输入框供发送前检查；点击发送会停止识别并直接提交识别结果。取消会丢弃本次结果。键盘已收起时启动语音不会重新弹出键盘。</p>
 <p>iOS 使用系统提供的本地语音识别，不需要在 App 内另外下载识别模型；首次使用需允许麦克风和语音识别权限，并依赖当前系统语言包。Android 使用系统本地识别，要求 Android 13 或更高版本；中文离线语音包未安装时会启动系统下载入口。设备缺少本地识别能力或权限被拒绝时，输入框会显示可重试的错误。</p>

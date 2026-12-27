@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.9.2">
 <title data-rh="true">Wework Mobile | Wegent</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:image" content="https://wecode-ai.github.io/wegent-docs/img/wegent-social-card.png"><meta data-rh="true" name="twitter:image" content="https://wecode-ai.github.io/wegent-docs/img/wegent-social-card.png"><meta data-rh="true" property="og:url" content="https://wecode-ai.github.io/wegent-docs/docs/wework/mobile"><meta data-rh="true" property="og:locale" content="en_US"><meta data-rh="true" property="og:locale:alternate" content="zh_CN"><meta data-rh="true" name="docusaurus_locale" content="en"><meta data-rh="true" name="docsearch:language" content="en"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="Wework Mobile | Wegent"><meta data-rh="true" name="description" content="Use Wework Mobile on iPhone or Android to view and control projects and conversations on the selected device. iPhone builds containing the local runtime can also run the Executor and official Codex directly on the phone. To access a computer&#x27;s tasks, enable remote access as described in Devices and cloud work and keep that computer online."><meta data-rh="true" property="og:description" content="Use Wework Mobile on iPhone or Android to view and control projects and conversations on the selected device. iPhone builds containing the local runtime can also run the Executor and official Codex directly on the phone. To access a computer&#x27;s tasks, enable remote access as described in Devices and cloud work and keep that computer online."><link data-rh="true" rel="icon" href="/wegent-docs/img/wegent.png"><link data-rh="true" rel="canonical" href="https://wecode-ai.github.io/wegent-docs/docs/wework/mobile"><link data-rh="true" rel="alternate" href="https://wecode-ai.github.io/wegent-docs/docs/wework/mobile" hreflang="en-US"><link data-rh="true" rel="alternate" href="https://wecode-ai.github.io/wegent-docs/zh/docs/wework/mobile" hreflang="zh-CN"><link data-rh="true" rel="alternate" href="https://wecode-ai.github.io/wegent-docs/docs/wework/mobile" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Wework Mobile","item":"https://wecode-ai.github.io/wegent-docs/docs/wework/mobile"}]}</script><link rel="stylesheet" href="/wegent-docs/assets/css/styles.3b869d6d.css">
-<script src="/wegent-docs/assets/js/runtime~main.3c33b569.js" defer="defer"></script>
+<script src="/wegent-docs/assets/js/runtime~main.2eca049c.js" defer="defer"></script>
 <script src="/wegent-docs/assets/js/main.0ce71a91.js" defer="defer"></script>
 </head>
 <body class="navigation-with-keyboard">
@@ -20,30 +20,35 @@
 <p>Remote computer operations require the same account and current consent on the target installation. Revocation blocks subsequent requests. Failed operations preserve content and show native errors. If an accepted write is followed by a failed list read, retry the list read through its error entry without repeating the mutation.</p>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="run-on-this-phone">Run on this phone<a href="#run-on-this-phone" class="hash-link" aria-label="Direct link to Run on this phone" title="Direct link to Run on this phone" translate="no">​</a></h2>
 <p>The app opens directly into the task list without Backend login. Builds with the runtime prepare
-local execution automatically; view status or retry in <strong>Settings → Local execution (本机执行)</strong>.
+local execution automatically; view status or retry in <strong>Settings → This phone → Local execution (本机执行)</strong>.
 Before login, <strong>All / This phone</strong> filters are hidden and new conversations use the phone by default.
 Projects, Git, conversations, attachments and processes belong to a persistent phone environment.
 Wegent login, logout and account changes preserve local work and its filesystem.</p>
-<p>Open <strong>Settings → Models and accounts (模型与账号) → OpenAI account (OpenAI 账号)</strong> and tap
+<p>Open <strong>Settings → This phone → AI providers → OpenAI account (OpenAI 账号)</strong> and tap
 <strong>Sign in with OpenAI (使用 OpenAI 账号登录)</strong> for official browser authorization. The explicit
 <strong>Use device code (使用设备码登录)</strong> option is also available; some accounts must enable it in ChatGPT
 settings. The account and model catalog refresh only after Codex confirms success.</p>
-<p>Use <strong>Settings → Models and accounts → Add model (添加模型)</strong> to configure API Base URL, model ID,
-API Key (optional for unauthenticated services), and an optional display name. Only <strong>Responses API</strong>
-is supported. <strong>Test connection (测试连接)</strong> sends a real tool-call probe; <strong>Save model (保存模型)</strong> makes
+<p>Tap <strong>＋</strong> in <strong>AI providers (AI 服务商)</strong> to share a service address and key across multiple models.</p>
+<p>Use <strong>Settings → This phone → AI providers → Add standalone model (单独添加模型)</strong> to configure API Base URL, model ID,
+API Key (optional for unauthenticated services), and an optional display name. Standalone models use <strong>Responses API</strong>. <strong>Test connection (测试连接)</strong> sends a real tool-call probe; <strong>Save (保存)</strong> makes
 the model selectable in chat. Keys remain in device secure storage.</p>
 <p>Saving a model or starting OpenAI login first asks for explicit task-data sharing confirmation.
 Only <strong>Agree and continue (同意并继续)</strong> starts the operation; cancellation preserves the input.
-Read the <a class="" href="/wegent-docs/docs/wework/mobile-privacy">privacy policy</a> through the model-page link or <strong>Settings → Privacy
+Read the <a class="" href="/wegent-docs/docs/wework/mobile-privacy">privacy policy</a> through the model-page link or <strong>Settings → General → Privacy
 (隐私) → Privacy policy (隐私政策)</strong>. The complete notice is bundled for offline reading in Chinese
 and English; only <strong>View public version</strong> opens an external website. Messages, attachments, required file contents and tool output
 may be sent to the selected model provider. Local tool execution does not mean local model inference.</p>
-<p>For Backend models and cloud devices, use <strong>Settings → Sign in to Wegent (登录 Wegent)</strong> to configure
-the Backend address and authorize. Device filters appear after login. Settings is a full-screen page
-with a top-right <strong>×</strong> close button; the existing new-chat layout remains unchanged.</p>
-<p>The first launch separately asks whether to share anonymous usage data. If allowed, the app sends bounded installation, foreground-duration, startup, jank and task-outcome data for installation, usage and stability reporting. Chats, code, file paths and credentials are excluded. Sharing is off by default and can be changed in <strong>Settings → Privacy → Help improve WeWork</strong>.</p>
+<p><strong>Settings → This phone → Tools</strong> includes the following options.</p>
+<ul>
+<li class=""><strong>Environment variables</strong> stay in secure device storage by default. Granting shell access writes the selected variable to the local Codex configuration. Avoid printing secrets in commands because tool output may be sent to the model.</li>
+<li class=""><strong>Skills</strong> can be imported from a link, pasted text, a file or ClawHub. Review the source and full instructions first. Imports include only <code>SKILL.md</code> and omit supporting scripts and assets.</li>
+<li class=""><strong>MCP integration</strong> lets you add a server manually or import a JSON configuration.</li>
+</ul>
+<p>For Backend models and cloud devices, use <strong>Settings → Remote connections → Sign in to Wegent (登录 Wegent)</strong> to configure
+the Backend address and authorize. Device filters appear after login.</p>
+<p>The first launch separately asks whether to share anonymous usage data. If allowed, the app sends bounded installation, foreground-duration, startup, jank and task-outcome data for installation, usage and stability reporting. Chats, code, file paths and credentials are excluded. Sharing is off by default and can be changed in <strong>Settings → General → Privacy → Help improve WeWork</strong>.</p>
 <p>Upgrades adopt existing local data. If multiple legacy environments exist, select one in
-<strong>Settings → Local execution</strong>. An explicit switch stops current execution first, without merging or
+<strong>Settings → This phone → Local execution</strong>. An explicit switch stops current execution first, without merging or
 deleting either environment&#x27;s files or conversations.</p>
 <p>Local execution currently requires an iPhone device build with the runtime resources. Android continues to support remote devices. The embedded Linux environment does not implement read-only or workspace sandboxes. Select <strong>Full access (完整访问)</strong> explicitly; access remains inside the iOS app sandbox. An existing restricted permission selection is never silently elevated.</p>
 <p>iOS uses the system&#x27;s limited background execution allowance to let foreground-started tasks continue briefly after backgrounding. The system determines the allowance; long Codex tasks are not guaranteed to finish in the background or while locked. Keep the app in the foreground for long tasks. Exhausting the allowance interrupts background work with a visible indication, but does not cancel a task that is still running in the foreground. Force-quitting stops execution. Returning to the foreground restores conversations from the executor&#x27;s persisted transcript. Old approval requests must not be treated as live after process termination.</p>
@@ -63,7 +68,7 @@ The current mobile interface uses the Chinese labels shown below.</p>
 <a id="mobile-reply-suggestions"></a>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="reply-suggestions">Reply suggestions<a href="#reply-suggestions" class="hash-link" aria-label="Direct link to Reply suggestions" title="Direct link to Reply suggestions" translate="no">​</a></h2>
 <p>After Codex finishes a reply, a gray suggestion may appear in the empty composer. Press Space or tap <strong>Accept (采纳)</strong> to insert it as a draft. Edit it and tap the up arrow to send. Typing something else hides the suggestion.</p>
-<p>Suggestions are on by default and use the current conversation’s model and allowance. Turn them off on the home screen under <strong>Wework ▾ → Settings → Input → Predict the next reply (预测下一条回复)</strong>. A connected computer must support predictions and have <a class="" href="/wegent-docs/docs/wework/devices">remote task access</a> enabled.</p>
+<p>Suggestions are on by default and use the current conversation’s model and allowance. Turn them off on the home screen under <strong>Wework ▾ → Settings → General → Input → Predict the next reply (预测下一条回复)</strong>. A connected computer must support predictions and have <a class="" href="/wegent-docs/docs/wework/devices">remote task access</a> enabled.</p>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="voice-input">Voice input<a href="#voice-input" class="hash-link" aria-label="Direct link to Voice input" title="Direct link to Voice input" translate="no">​</a></h2>
 <p>Tap the microphone in the composer to start local voice input. While recognizing, the composer becomes a voice bar with live volume, cancel, stop, and send actions. Stop writes the final text into the composer for review before sending; send stops recognition and submits the recognized text; cancel discards the result. Starting voice input while the keyboard is closed does not reopen it.</p>
 <p>iOS uses the system&#x27;s on-device speech recognition and does not require a separate recognition model download inside the app. The first use requires microphone and speech-recognition permission and depends on a supported system language pack. Android uses the system on-device recognizer and requires Android 13 or later. When the Chinese offline language pack is missing, the app starts the system download flow. Missing local recognition support or denied permission produces a retryable error in the composer.</p>
