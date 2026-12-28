@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.9.2">
 <title data-rh="true">与 AI 协作 | Wegent</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:image" content="https://wecode-ai.github.io/wegent-docs/zh/img/wegent-social-card.png"><meta data-rh="true" name="twitter:image" content="https://wecode-ai.github.io/wegent-docs/zh/img/wegent-social-card.png"><meta data-rh="true" property="og:url" content="https://wecode-ai.github.io/wegent-docs/zh/docs/wework/tasks"><meta data-rh="true" property="og:locale" content="zh_CN"><meta data-rh="true" property="og:locale:alternate" content="en_US"><meta data-rh="true" name="docusaurus_locale" content="zh"><meta data-rh="true" name="docsearch:language" content="zh"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="与 AI 协作 | Wegent"><meta data-rh="true" name="description" content="让 AI 把任务交给另一台电脑"><meta data-rh="true" property="og:description" content="让 AI 把任务交给另一台电脑"><link data-rh="true" rel="icon" href="/wegent-docs/zh/img/wegent.png"><link data-rh="true" rel="canonical" href="https://wecode-ai.github.io/wegent-docs/zh/docs/wework/tasks"><link data-rh="true" rel="alternate" href="https://wecode-ai.github.io/wegent-docs/docs/wework/tasks" hreflang="en-US"><link data-rh="true" rel="alternate" href="https://wecode-ai.github.io/wegent-docs/zh/docs/wework/tasks" hreflang="zh-CN"><link data-rh="true" rel="alternate" href="https://wecode-ai.github.io/wegent-docs/docs/wework/tasks" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"与 AI 协作","item":"https://wecode-ai.github.io/wegent-docs/zh/docs/wework/tasks"}]}</script><link rel="stylesheet" href="/wegent-docs/zh/assets/css/styles.3b869d6d.css">
-<script src="/wegent-docs/zh/assets/js/runtime~main.d59688da.js" defer="defer"></script>
+<script src="/wegent-docs/zh/assets/js/runtime~main.48631c33.js" defer="defer"></script>
 <script src="/wegent-docs/zh/assets/js/main.9fac04cd.js" defer="defer"></script>
 </head>
 <body class="navigation-with-keyboard">
@@ -211,11 +211,13 @@ token，并使用独立的 executor home 与 Codex home（不读取个人 Codex 
 <p>本机 Codex 任务运行时，可以用文字、图片和文件引导当前回复，也可以只发送附件。如果附件不可用，消息会保留在队列中，可编辑后重试。</p>
 <p>打断会停止当前回复，但已经完成的文件修改和命令不会自动回滚。
 如果命令的退出结果在回复停止后才送达，工具记录仍会更新为完成或失败，并显示已收到的输出。</p>
-<a id="question-answers"></a>
-<p>任务对话中，左侧机器人通过连线把工作分给右侧的子代理。信封沿线送出，完成时送回。每一行单独显示工作中、已完成、已中断或失败。开启系统的“减少动态效果”后，连线和状态文字仍然可见。点击子代理可在右侧查看它的工具调用和结果。</p>
-<p>右侧的子代理列表按工作中、失败、已中断、已完成的顺序显示，同一状态下保持原有顺序。对话中的子代理仍显示在最初的调用位置。</p>
+<a id="subagent-activity"></a>
+<p>任务对话中，左侧主代理通过连线把工作分给右侧的子代理。信封沿线送出，完成时送回。每一行单独显示工作中、已完成、已中断或失败。开启系统的“减少动态效果”后，连线和状态文字仍然可见。点击子代理可在右侧查看它的工具调用和结果。</p>
+<p>在桌面端，点击任务对话中的多代理摘要，右侧 <strong>子代理</strong> 面板会展开对应轮次并定位到相关子代理。如果只看到行内子代理，点击它打开会话，再点 <strong>返回关系图</strong> 即可查看对应轮次。面板只显示有子代理的轮次，最新一轮排在顶部并默认展开，历史轮次默认折叠。点击 <strong>第 1 轮</strong> 等标题可展开或收起该轮，收起后仍能看到各状态的数量。</p>
+<p>每轮展开后直接显示关系图，包含该轮的全部成员和下级，连线表示分派关系。虚线和移动的信封表示工作中。拖动空白处平移，用右下角的 <strong>缩小</strong> 和 <strong>放大</strong> 调整视图。头像缩得较小时，可点缩放按钮旁的 <strong>选择子代理</strong>，按名称打开会话。悬停或用键盘聚焦头像可查看名称、状态和分派者。点头像打开会话，点击 <strong>返回关系图</strong> 可回到该轮并定位到对应成员。</p>
 <p>子代理运行期间，任务输入框为空时显示停止按钮。输入内容后显示发送按钮，可以发送跟进消息。
 重新打开已停止的回复时，Wework 会核对子线程的运行记录。已中断的子代理会显示“已中断”，点击它可以查看中断前保存的输出。</p>
+<a id="question-answers"></a>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="回答-ai-的提问">回答 AI 的提问<a href="#回答-ai-的提问" class="hash-link" aria-label="回答 AI 的提问的直接链接" title="回答 AI 的提问的直接链接" translate="no">​</a></h3>
 <p>提问卡片会在回答框上方独立显示完整问题，长问题自动换行；内容过多时可在卡片内滚动查看。没有选项的问题也会保留题干，输入回答后仍可查看。请在标有“输入你的回答”的输入框中填写答案，再点击“提交”。</p>
 <p>滚动聊天记录时，待回答的提问卡片会留在输入区。提交异步问题的文字回答后，可以在聊天记录中一起查看问题和答案。之后发送的普通消息会单独显示。</p>
