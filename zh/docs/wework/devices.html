@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.9.2">
 <title data-rh="true">设备与云端工作 | Wegent</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:image" content="https://wecode-ai.github.io/wegent-docs/zh/img/wegent-social-card.png"><meta data-rh="true" name="twitter:image" content="https://wecode-ai.github.io/wegent-docs/zh/img/wegent-social-card.png"><meta data-rh="true" property="og:url" content="https://wecode-ai.github.io/wegent-docs/zh/docs/wework/devices"><meta data-rh="true" property="og:locale" content="zh_CN"><meta data-rh="true" property="og:locale:alternate" content="en_US"><meta data-rh="true" name="docusaurus_locale" content="zh"><meta data-rh="true" name="docsearch:language" content="zh"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="设备与云端工作 | Wegent"><meta data-rh="true" name="description" content="设备列表读取失败时会显示错误和“重试”入口；刷新失败会保留当前连接已读取的设备，切换云端账号后不会沿用上一账号的列表。"><meta data-rh="true" property="og:description" content="设备列表读取失败时会显示错误和“重试”入口；刷新失败会保留当前连接已读取的设备，切换云端账号后不会沿用上一账号的列表。"><link data-rh="true" rel="icon" href="/wegent-docs/zh/img/wegent.png"><link data-rh="true" rel="canonical" href="https://wecode-ai.github.io/wegent-docs/zh/docs/wework/devices"><link data-rh="true" rel="alternate" href="https://wecode-ai.github.io/wegent-docs/docs/wework/devices" hreflang="en-US"><link data-rh="true" rel="alternate" href="https://wecode-ai.github.io/wegent-docs/zh/docs/wework/devices" hreflang="zh-CN"><link data-rh="true" rel="alternate" href="https://wecode-ai.github.io/wegent-docs/docs/wework/devices" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"设备与云端工作","item":"https://wecode-ai.github.io/wegent-docs/zh/docs/wework/devices"}]}</script><link rel="stylesheet" href="/wegent-docs/zh/assets/css/styles.3b869d6d.css">
-<script src="/wegent-docs/zh/assets/js/runtime~main.b6aa5221.js" defer="defer"></script>
-<script src="/wegent-docs/zh/assets/js/main.9fac04cd.js" defer="defer"></script>
+<script src="/wegent-docs/zh/assets/js/runtime~main.63f2ca96.js" defer="defer"></script>
+<script src="/wegent-docs/zh/assets/js/main.0f3abcd9.js" defer="defer"></script>
 </head>
 <body class="navigation-with-keyboard">
 <svg style="display: none;"><defs>
@@ -36,6 +36,12 @@
 <p>编辑此电脑任务的末轮消息时，请在这台电脑上打开任务。</p>
 <p>关闭开关会阻止后续远程任务访问。电脑需要保持 Wework 运行并连接云端；远程任务访问开关不会额外开放设备终端或 IDE。</p>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="连接-wegent">连接 Wegent<a href="#连接-wegent" class="hash-link" aria-label="连接 Wegent的直接链接" title="连接 Wegent的直接链接" translate="no">​</a></h2>
+<a id="cloud-device-identity"></a>
+<p>在 <strong>设置 → 个人 → 云端连接</strong> 断开后，Wework 会清除登录会话，保留该云端已保存的加密设备身份。</p>
+<ul>
+<li class=""><strong>保存失败时</strong>，请先解锁系统钥匙串，再点 <strong>重试保存</strong>。如果设备身份还没有单独保存，取消重试会丢失这个身份。下次登录时会生成新身份，插件可能需要重新授权。</li>
+<li class=""><strong>重新连接时无法读取身份</strong>，请先取消登录，解锁钥匙串后再试。确认无法恢复时才选择 <strong>重置设备身份</strong>。只有登录成功且服务端返回刷新令牌时，才会替换当前云端的身份。重置后插件可能需要重新授权，其他云端不受影响。仅返回访问令牌的旧版服务端不会完成重置。</li>
+</ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="登录页和授权回跳">登录页和授权回跳<a href="#登录页和授权回跳" class="hash-link" aria-label="登录页和授权回跳的直接链接" title="登录页和授权回跳的直接链接" translate="no">​</a></h3>
 <p>按部署配置，授权过程可能显示账号/密码登录或组织的 OIDC 登录按钮；只有服务端确需首次管理员初始化时才显示设置管理员密码表单。使用自己的已授权账号，不要把普通用户当成管理员初始化。</p>
 <p>选择对应登录方式后按页面引导继续；OIDC 回调由应用处理，不需要手填 code、state、Token 或回调地址。看到 <strong>授权成功，请返回 Wework 应用继续</strong> 后回到客户端；仅打开网站或登录成功还不代表设备连接已完成。失败时从原连接入口重新发起，保留准确错误，不在聊天中粘贴含凭据的链接。</p>
