@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.9.2">
 <title data-rh="true">我的助理 | Wegent</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:image" content="https://wecode-ai.github.io/wegent-docs/zh/img/wegent-social-card.png"><meta data-rh="true" name="twitter:image" content="https://wecode-ai.github.io/wegent-docs/zh/img/wegent-social-card.png"><meta data-rh="true" property="og:url" content="https://wecode-ai.github.io/wegent-docs/zh/docs/wework/personal-stand-in"><meta data-rh="true" property="og:locale" content="zh_CN"><meta data-rh="true" property="og:locale:alternate" content="en_US"><meta data-rh="true" name="docusaurus_locale" content="zh"><meta data-rh="true" name="docsearch:language" content="zh"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="我的助理 | Wegent"><meta data-rh="true" name="description" content="首次设置助理时，如果只有本机可选，执行设备下方可能显示 如何接入。点击查看跨设备委派说明，不会切换助理的执行设备。"><meta data-rh="true" property="og:description" content="首次设置助理时，如果只有本机可选，执行设备下方可能显示 如何接入。点击查看跨设备委派说明，不会切换助理的执行设备。"><link data-rh="true" rel="icon" href="/wegent-docs/zh/img/wegent.png"><link data-rh="true" rel="canonical" href="https://wecode-ai.github.io/wegent-docs/zh/docs/wework/personal-stand-in"><link data-rh="true" rel="alternate" href="https://wecode-ai.github.io/wegent-docs/docs/wework/personal-stand-in" hreflang="en-US"><link data-rh="true" rel="alternate" href="https://wecode-ai.github.io/wegent-docs/zh/docs/wework/personal-stand-in" hreflang="zh-CN"><link data-rh="true" rel="alternate" href="https://wecode-ai.github.io/wegent-docs/docs/wework/personal-stand-in" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"我的助理","item":"https://wecode-ai.github.io/wegent-docs/zh/docs/wework/personal-stand-in"}]}</script><link rel="stylesheet" href="/wegent-docs/zh/assets/css/styles.3b869d6d.css">
-<script src="/wegent-docs/zh/assets/js/runtime~main.e573f674.js" defer="defer"></script>
+<script src="/wegent-docs/zh/assets/js/runtime~main.3d8880bb.js" defer="defer"></script>
 <script src="/wegent-docs/zh/assets/js/main.9fac04cd.js" defer="defer"></script>
 </head>
 <body class="navigation-with-keyboard">
@@ -188,9 +188,9 @@
 <a id="stand-in-task-permissions"></a>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="助理任务权限">助理任务权限<a href="#助理任务权限" class="hash-link" aria-label="助理任务权限的直接链接" title="助理任务权限的直接链接" translate="no">​</a></h2>
 <p>打开 <strong>我的助理 → 选择助理 → 助理详情 → 管理助理 → 运行环境</strong>，在 <strong>任务默认权限</strong> 选择 <strong>只读</strong>、<strong>工作区</strong> 或 <strong>完整访问</strong>，然后保存。助理与普通任务使用同一个权限菜单。只读和工作区模式可选择人工确认或 AI 审核。默认由 AI 审核，已授权的常规内置工具直接运行。事项、连接器和设备仍按各自的范围检查访问权限。</p>
-<p>选择 <strong>完整访问</strong> 时，可在确认框或权限菜单选择 <strong>人工确认高危命令</strong>、<strong>AI 审核高危命令</strong> 或 <strong>自动执行高危命令</strong>。确认并保存自动执行后，外部事件也可能触发无需人工或 AI 审核的 Codex 命令，包括删除文件。来源强制确认、网络授权和 MCP 审批仍然有效。旧版自动配置继续由 AI 审核。降为只读或工作区并保存后，再次启用自动执行需要重新确认。</p>
+<p>选择 <strong>完整访问</strong> 时，可在确认框或权限菜单选择 <strong>人工确认高危命令</strong>、<strong>AI 审核高危命令</strong> 或 <strong>自动执行高危命令</strong>。确认并保存自动执行后，外部事件也可能触发无需人工或 AI 审核的 Codex 命令，包括删除文件。普通 MCP 工具按完整访问权限直接执行。发送消息、修改日程等受保护操作仍按各自的规则确认。登录授权、业务表单和来源强制确认仍需你处理。旧版自动配置继续由 AI 审核。降为只读或工作区并保存后，再次启用自动执行需要重新确认。</p>
 <p>邮箱或钉钉连接设置为发送前确认时，对应的来源会话仍会在发送前等待你确认。普通助理会话继续使用助理设置中的审核方式。</p>
-<p>你主动交办后由助理创建的 Codex 任务，在创建时采用接手助理已保存的权限模式。打开该任务的完整对话，可在底部权限菜单单独调整，从你提交的下一轮起生效。当前回合的审批仍可在原卡片处理。未设置权限的已有委派任务默认只读。在助理的事项会话里，你主动发送的新一轮使用当前助理的默认权限，也可在该会话单独调整。项目指派或 @ 自动唤起、后台续办，以及连接或日历触发的工作使用各自的执行策略。</p>
+<p>你主动交办后由助理创建的 Codex 任务，在创建时采用接手助理已保存的权限模式。打开该任务的完整对话，可在底部权限菜单单独调整，从你提交的下一轮起生效。当前回合的审批仍可在原卡片处理。未设置权限的已有委派任务默认只读。在助理的事项会话里，你主动发送的新一轮使用当前助理的默认权限，也可在该会话单独调整。普通对话在发起时选择权限，助理提前保存权限。本人私聊、已绑定事项的指派和跟进、已验证的连接工作以及普通独立日历任务启动时读取助理预设，已有的会话权限设置优先。</p>
 <p>登录账号的助理定义保存在云端。切换执行设备保留助理定义、默认任务权限和命令审核方式。会话历史保存在原执行设备，切换后可能无法在新设备续接原会话。</p>
 <a id="stand-in-issue-cross-device"></a>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="限制事项跨设备执行">限制事项跨设备执行<a href="#限制事项跨设备执行" class="hash-link" aria-label="限制事项跨设备执行的直接链接" title="限制事项跨设备执行的直接链接" translate="no">​</a></h3>
@@ -290,7 +290,7 @@
 </ul>
 <p>发布只共享你填写的内容，不附带私人聊天或记忆；没有可评论的 Issue 时返回项目创建或选择可访问的 Issue。等待权限检查或提交期间按钮可能不可用，不通过换设备绕过权限。</p>
 <p>在 <strong>我的助理 → 选择助理 → 助理详情 → 管理助理 → 连接 → 日历</strong> 中记录事项和触发时间，支持一次或周期性触发。到时将事项交给所属助理处理，沿用助理当时的职责、设备、模型和工作目录。到期的计划无需等待连接来源的归集窗口。日历事项单独保存，返回或关闭时保护未保存的修改；运行记录可进入对应工作查看结果。</p>
-<p>普通日历任务默认使用 Codex 全权限，高危命令和需要审核的外部 MCP 调用由 AI 审核。可在 <strong>日历 → 操作前询问我</strong> 开启并保存人工审批。任务在触发时读取当前策略。旧版已暂停的日历保留安排，可点击 <strong>恢复定时交办</strong> 后保存设置。续跑已有来源会话仍遵循该来源的权限和审批要求。助理记忆整理和周回顾使用各自的审核策略。</p>
+<p>普通独立日历任务采用助理的任务默认权限。可在 <strong>日历 → 操作前询问我</strong> 开启并保存人工审批。任务在触发时读取当前策略。旧版已暂停的日历保留安排，可点击 <strong>恢复定时交办</strong> 后保存设置。续跑已有来源会话仍遵循该来源的权限和审批要求。助理记忆整理和周回顾使用各自的审核策略。</p>
 <p>在对话中补充或修改已有日程时，助理先查询现有安排，再原地更新内容、名称、时间、时区或启用状态；无需取消后重建。未指定的设置、安排身份和执行历史保留。仅修改内容或名称时，保留尚未领取的原触发时间；更改时间、时区或启用状态时才重新计算。更新仍需原生确认，确认被拒绝、参数无效或版本冲突时，原安排保持不变；版本冲突后需重新读取再修改。</p>
 <p>新建周期安排默认使用当前设备时区，已有安排保留保存的时区。需要指定其他时区时，在编辑页展开 <strong>频率右侧齿轮（频率设置）→ 时区</strong>，填写 IANA 名称（例如 <code>America/New_York</code>）并保存。任务侧边栏的 <strong>已安排 → 对应任务</strong> 也使用同一入口。<strong>仅一次</strong>的执行时间仍按当前设备本地时间填写。</p>
 <p>通过对话交办未来执行时，助理应先查阅已有工作证据，或立即委派只读检查，核实实际流程、工作目录及必要输入。可以从说明和配置中查到的信息不应反复要求你填写；确实缺少业务选择时，通过问题卡确认，未解决前不创建自动执行安排。要求“走现有自动流程”不代表流程已经核实，也不能把“到时再研究怎么做”当作准备完成。</p>
