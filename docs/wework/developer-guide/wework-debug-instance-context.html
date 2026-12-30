@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.9.2">
 <title data-rh="true">Debug Instance Labels | Wegent</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:image" content="https://wecode-ai.github.io/wegent-docs/img/wegent-social-card.png"><meta data-rh="true" name="twitter:image" content="https://wecode-ai.github.io/wegent-docs/img/wegent-social-card.png"><meta data-rh="true" property="og:url" content="https://wecode-ai.github.io/wegent-docs/docs/wework/developer-guide/wework-debug-instance-context"><meta data-rh="true" property="og:locale" content="en_US"><meta data-rh="true" property="og:locale:alternate" content="zh_CN"><meta data-rh="true" name="docusaurus_locale" content="en"><meta data-rh="true" name="docsearch:language" content="en"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="Debug Instance Labels | Wegent"><meta data-rh="true" name="description" content="Wework can launch a debug Wework instance from the built-in Terminal of another running Wework window. To keep multiple worktrees and dev apps distinguishable, Wework passes the parent window context into the Terminal, and wework/scripts/dev-mac-app.sh forwards it to the debug instance."><meta data-rh="true" property="og:description" content="Wework can launch a debug Wework instance from the built-in Terminal of another running Wework window. To keep multiple worktrees and dev apps distinguishable, Wework passes the parent window context into the Terminal, and wework/scripts/dev-mac-app.sh forwards it to the debug instance."><link data-rh="true" rel="icon" href="/wegent-docs/img/wegent.png"><link data-rh="true" rel="canonical" href="https://wecode-ai.github.io/wegent-docs/docs/wework/developer-guide/wework-debug-instance-context"><link data-rh="true" rel="alternate" href="https://wecode-ai.github.io/wegent-docs/docs/wework/developer-guide/wework-debug-instance-context" hreflang="en-US"><link data-rh="true" rel="alternate" href="https://wecode-ai.github.io/wegent-docs/zh/docs/wework/developer-guide/wework-debug-instance-context" hreflang="zh-CN"><link data-rh="true" rel="alternate" href="https://wecode-ai.github.io/wegent-docs/docs/wework/developer-guide/wework-debug-instance-context" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Developer guide","item":"https://wecode-ai.github.io/wegent-docs/docs/category/developer-guide-1"},{"@type":"ListItem","position":2,"name":"Debug Instance Labels","item":"https://wecode-ai.github.io/wegent-docs/docs/wework/developer-guide/wework-debug-instance-context"}]}</script><link rel="stylesheet" href="/wegent-docs/assets/css/styles.3b869d6d.css">
-<script src="/wegent-docs/assets/js/runtime~main.61a3c363.js" defer="defer"></script>
-<script src="/wegent-docs/assets/js/main.0ce71a91.js" defer="defer"></script>
+<script src="/wegent-docs/assets/js/runtime~main.4aafa789.js" defer="defer"></script>
+<script src="/wegent-docs/assets/js/main.fc378c37.js" defer="defer"></script>
 </head>
 <body class="navigation-with-keyboard">
 <svg style="display: none;"><defs>
@@ -21,6 +21,13 @@ Electron starts in desktop application mode. The script also generates
 development component resources such as
 <code>wework/electron/resources/components.json</code> and explicitly passes that resource
 root to the debug Electron process.</p>
+<p>On macOS, <code>pnpm --filter wework dev:mac</code> launches the worktree&#x27;s app bundle
+through LaunchServices. macOS checks Screen Recording and Accessibility for that
+app separately. When switching to this launcher, quit the previous debug
+instance, rerun the command and grant access to the app named in the Computer
+Use permission guide in Settings. The terminal needs no screen recording
+access. Press Ctrl+C in the original terminal to stop the instance and its
+build watcher.</p>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="terminal-environment-variables">Terminal Environment Variables<a href="#terminal-environment-variables" class="hash-link" aria-label="Direct link to Terminal Environment Variables" title="Direct link to Terminal Environment Variables" translate="no">​</a></h2>
 <p>When Wework creates a local built-in Terminal PTY, it injects:</p>
 <ul>

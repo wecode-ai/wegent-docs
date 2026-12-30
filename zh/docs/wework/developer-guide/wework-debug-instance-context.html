@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.9.2">
 <title data-rh="true">调试实例标识 | Wegent</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:image" content="https://wecode-ai.github.io/wegent-docs/zh/img/wegent-social-card.png"><meta data-rh="true" name="twitter:image" content="https://wecode-ai.github.io/wegent-docs/zh/img/wegent-social-card.png"><meta data-rh="true" property="og:url" content="https://wecode-ai.github.io/wegent-docs/zh/docs/wework/developer-guide/wework-debug-instance-context"><meta data-rh="true" property="og:locale" content="zh_CN"><meta data-rh="true" property="og:locale:alternate" content="en_US"><meta data-rh="true" name="docusaurus_locale" content="zh"><meta data-rh="true" name="docsearch:language" content="zh"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="调试实例标识 | Wegent"><meta data-rh="true" name="description" content="Wework 支持从一个正在运行的 Wework 内置 Terminal 中启动另一个调试版 Wework。为了在多个 worktree、多个 dev app 同时打开时分清窗口来源，Wework 会把父窗口上下文传给 Terminal，再由 wework/scripts/dev-mac-app.sh 传给新启动的调试实例。"><meta data-rh="true" property="og:description" content="Wework 支持从一个正在运行的 Wework 内置 Terminal 中启动另一个调试版 Wework。为了在多个 worktree、多个 dev app 同时打开时分清窗口来源，Wework 会把父窗口上下文传给 Terminal，再由 wework/scripts/dev-mac-app.sh 传给新启动的调试实例。"><link data-rh="true" rel="icon" href="/wegent-docs/zh/img/wegent.png"><link data-rh="true" rel="canonical" href="https://wecode-ai.github.io/wegent-docs/zh/docs/wework/developer-guide/wework-debug-instance-context"><link data-rh="true" rel="alternate" href="https://wecode-ai.github.io/wegent-docs/docs/wework/developer-guide/wework-debug-instance-context" hreflang="en-US"><link data-rh="true" rel="alternate" href="https://wecode-ai.github.io/wegent-docs/zh/docs/wework/developer-guide/wework-debug-instance-context" hreflang="zh-CN"><link data-rh="true" rel="alternate" href="https://wecode-ai.github.io/wegent-docs/docs/wework/developer-guide/wework-debug-instance-context" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Developer guide","item":"https://wecode-ai.github.io/wegent-docs/zh/docs/category/developer-guide-1"},{"@type":"ListItem","position":2,"name":"调试实例标识","item":"https://wecode-ai.github.io/wegent-docs/zh/docs/wework/developer-guide/wework-debug-instance-context"}]}</script><link rel="stylesheet" href="/wegent-docs/zh/assets/css/styles.3b869d6d.css">
-<script src="/wegent-docs/zh/assets/js/runtime~main.db81e510.js" defer="defer"></script>
-<script src="/wegent-docs/zh/assets/js/main.0f3abcd9.js" defer="defer"></script>
+<script src="/wegent-docs/zh/assets/js/runtime~main.ed3d5d3b.js" defer="defer"></script>
+<script src="/wegent-docs/zh/assets/js/main.9fac04cd.js" defer="defer"></script>
 </head>
 <body class="navigation-with-keyboard">
 <svg style="display: none;"><defs>
@@ -19,6 +19,10 @@
 使用自己准备的 Node launcher，并确保 Electron 以桌面应用模式启动。脚本也会
 先生成 <code>wework/electron/resources/components.json</code> 等开发组件资源，再把该
 资源目录显式交给调试版 Electron。</p>
+<p>在 macOS 上，<code>pnpm --filter wework dev:mac</code> 通过 LaunchServices 启动当前工作树的应用包。
+系统会分别检查该应用的屏幕录制和辅助功能权限。首次切换到这种启动方式时，请先退出旧调试实例，
+重新运行命令，再按「设置 → 电脑操控 → 授权引导」中显示的应用名称授权。无需为终端开启录屏。
+在原终端按 Ctrl+C 可以停止本次调试实例及其构建监听。</p>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="terminal-环境变量">Terminal 环境变量<a href="#terminal-环境变量" class="hash-link" aria-label="Terminal 环境变量的直接链接" title="Terminal 环境变量的直接链接" translate="no">​</a></h2>
 <p>本地内置 Terminal 创建 PTY 时，会注入以下变量：</p>
 <ul>
