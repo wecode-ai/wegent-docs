@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.9.2">
 <title data-rh="true">Wework 组件库 | Wegent</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:image" content="https://wecode-ai.github.io/wegent-docs/zh/img/wegent-social-card.png"><meta data-rh="true" name="twitter:image" content="https://wecode-ai.github.io/wegent-docs/zh/img/wegent-social-card.png"><meta data-rh="true" property="og:url" content="https://wecode-ai.github.io/wegent-docs/zh/docs/wework/component-library"><meta data-rh="true" property="og:locale" content="zh_CN"><meta data-rh="true" property="og:locale:alternate" content="en_US"><meta data-rh="true" name="docusaurus_locale" content="zh"><meta data-rh="true" name="docsearch:language" content="zh"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="Wework 组件库 | Wegent"><meta data-rh="true" name="description" content="Wework 使用 UI SDK 的 React 行为层，版本固定在 @ui-sdk/core、@ui-sdk/react 的 0.1.0-beta.10。UI SDK 负责控件语义、键盘、焦点与浮层；项目组件负责设计令牌、尺寸和业务适配。视觉规范以 wework/DESIGN.md 为准。"><meta data-rh="true" property="og:description" content="Wework 使用 UI SDK 的 React 行为层，版本固定在 @ui-sdk/core、@ui-sdk/react 的 0.1.0-beta.10。UI SDK 负责控件语义、键盘、焦点与浮层；项目组件负责设计令牌、尺寸和业务适配。视觉规范以 wework/DESIGN.md 为准。"><link data-rh="true" rel="icon" href="/wegent-docs/zh/img/wegent.png"><link data-rh="true" rel="canonical" href="https://wecode-ai.github.io/wegent-docs/zh/docs/wework/component-library"><link data-rh="true" rel="alternate" href="https://wecode-ai.github.io/wegent-docs/docs/wework/component-library" hreflang="en-US"><link data-rh="true" rel="alternate" href="https://wecode-ai.github.io/wegent-docs/zh/docs/wework/component-library" hreflang="zh-CN"><link data-rh="true" rel="alternate" href="https://wecode-ai.github.io/wegent-docs/docs/wework/component-library" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Wework 组件库","item":"https://wecode-ai.github.io/wegent-docs/zh/docs/wework/component-library"}]}</script><link rel="stylesheet" href="/wegent-docs/zh/assets/css/styles.3b869d6d.css">
-<script src="/wegent-docs/zh/assets/js/runtime~main.9362f5b6.js" defer="defer"></script>
+<script src="/wegent-docs/zh/assets/js/runtime~main.3b898b8e.js" defer="defer"></script>
 <script src="/wegent-docs/zh/assets/js/main.305b5065.js" defer="defer"></script>
 </head>
 <body class="navigation-with-keyboard">
@@ -94,14 +94,14 @@
 <p>桌面主窗口的 48px 窗口栏为系统窗口按钮留出安全区。在标题或标签旁放置「+」（打开新标签页）。</p>
 <ul>
 <li class="">左上角侧栏开关旁最多显示一条浅底待办提示，仅含来源图标和灰色摘要，不加箭头。悬停显示来源详情。展开侧栏时，若没有待办或已打开待处理，开关旁留空，方便拖动窗口。收起侧栏时隐藏提示，并将「工作台」移到开关旁。</li>
-<li class="">四个视图共用窗口栏下方的标题行。左侧的「工作台」紧跟 WeWork，窄侧栏优先保留文字。下拉菜单仅滚动自定义工作台列表，分隔线下的「管理工作台」固定在底部。右侧依次放置放大镜和「…」（更多工具）。任务、助理和待处理视图搜索会话，协作视图查找事项。菜单内容随视图切换。</li>
-<li class="">32px 高的标签栏依次显示任务、助理、协作、待处理。底线贯穿整栏，选中标签加下划线。切换时下划线移到新标签，原页面在 150ms 内淡出。开启减少动态效果时直接切换。</li>
+<li class="">四个视图共用窗口栏下方的标题行。左侧的「工作台」紧跟 WeWork，窄侧栏优先保留文字。下拉菜单仅滚动自定义工作台列表，分隔线下的「管理工作台」固定在底部。右侧依次放置放大镜和「…」（更多工具）。任务、助理和待办视图搜索会话，协作视图查找事项。菜单内容随视图切换。</li>
+<li class="">32px 高的标签栏依次显示任务、助理、协作、待办。底线贯穿整栏，选中标签加下划线。切换时下划线移到新标签，原页面在 150ms 内淡出。开启减少动态效果时直接切换。</li>
 <li class="">侧栏标签和助理列表共用 <code>SidebarCountBadge</code>，采用浅灰底、深灰字和等宽数字。深色主题改用半透明浅灰底和浅色字。计数变化时保持标签列宽和字重不变。</li>
-<li class="">常规窗口中，标签栏下方留 8px，主操作行高 32px，与列表首行的中心相距 32px。任务和协作视图分别显示「新建任务」和「新建事项」。两者与下方列表共用对齐线。图标中心距侧栏左缘 20px，图文间距为 8px，文字从 36px 处开始，字重为 600。助理视图的「交办工作」放在标题行的「更多工具」中。待处理视图直接切换标签离开。</li>
+<li class="">常规窗口中，标签栏下方留 8px，主操作行高 32px，与列表首行的中心相距 32px。任务和协作视图分别显示「新建任务」和「新建事项」。两者与下方列表共用对齐线。图标中心距侧栏左缘 20px，图文间距为 8px，文字从 36px 处开始，字重为 600。助理视图的「交办工作」放在标题行的「更多工具」中。待办视图直接切换标签离开。</li>
 <li class="">右侧操作组使用 <code>sidebar-actions</code>。普通图标按钮使用 <code>sidebar-icon-action</code>，菜单使用 <code>dense</code> 尺寸。常规窗口中，16px 图标居中放入 28px 方形按钮，按钮间留 4px，相邻图标中心相距 32px。窗口宽度不超过 767px 时，放大镜与「更多工具」各保留至少 44px × 44px 的点击区。</li>
 <li class="">常规窗口中，最右图标的中心线距侧栏右边 20px。更多工具、分组新增和项目行末端操作都对齐这条线。标准图标框的右边距为 12px。</li>
 <li class="">「新建任务」右侧的任务视图分体按钮沿用侧栏图标、悬停和选中样式。用三条横线的筛选图标表示优先级筛选。左侧图标执行当前操作，右侧箭头打开菜单，各自有独立的点击区和键盘焦点。</li>
-<li class="">切换四个主视图时恢复各自上次选中的页面，顶栏标签数量不变。任务、助理和协作提供「更多工具 → 在新标签页中打开」，可从顶栏回到单独打开的页面。</li>
+<li class="">切换四个主视图时恢复各自上次选中的页面，顶栏标签数量不变。四个侧栏标签的右键菜单只显示「全部已读」，没有未读时禁用。</li>
 <li class="">「个人助理」标题行的右侧，在「+」前放小号文字按钮「已安排」。点击后在当前页统一管理独立安排和可见的个人助理日程，保留原有任务绑定。沿用一层列表，切回对话时保留草稿。</li>
 <li class="">个人助理对话的右侧标题栏常驻「日程」，用于管理这位助理的安排。输入框旁的「设日程」只带入草稿文字，附件留在原对话。确认前不保存或执行。团队对话不显示这两个入口。</li>
 <li class="">主窗口在待处理列表有条目时，才在标题行的「更多工具」中显示「全部忽略」。其他窗口保留列表顶部的按钮。窄窗口中，点「返回列表」可从详情回到菜单所在的列表。</li>
