@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.9.2">
 <title data-rh="true">任务动态评论框交互规范 | Wegent</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:image" content="https://wecode-ai.github.io/wegent-docs/zh/img/wegent-social-card.png"><meta data-rh="true" name="twitter:image" content="https://wecode-ai.github.io/wegent-docs/zh/img/wegent-social-card.png"><meta data-rh="true" property="og:url" content="https://wecode-ai.github.io/wegent-docs/zh/docs/wegent/user-guide/coding/issue-comment-interaction"><meta data-rh="true" property="og:locale" content="zh_CN"><meta data-rh="true" property="og:locale:alternate" content="en_US"><meta data-rh="true" name="docusaurus_locale" content="zh"><meta data-rh="true" name="docsearch:language" content="zh"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="任务动态评论框交互规范 | Wegent"><meta data-rh="true" name="description" content="本规范约束任务详情动态区的主评论框。时间线讨论回复复用底部评论框；非时间线布局的卡片回复框随卡片滚动。"><meta data-rh="true" property="og:description" content="本规范约束任务详情动态区的主评论框。时间线讨论回复复用底部评论框；非时间线布局的卡片回复框随卡片滚动。"><link data-rh="true" rel="icon" href="/wegent-docs/zh/img/wegent.png"><link data-rh="true" rel="canonical" href="https://wecode-ai.github.io/wegent-docs/zh/docs/wegent/user-guide/coding/issue-comment-interaction"><link data-rh="true" rel="alternate" href="https://wecode-ai.github.io/wegent-docs/docs/wegent/user-guide/coding/issue-comment-interaction" hreflang="en-US"><link data-rh="true" rel="alternate" href="https://wecode-ai.github.io/wegent-docs/zh/docs/wegent/user-guide/coding/issue-comment-interaction" hreflang="zh-CN"><link data-rh="true" rel="alternate" href="https://wecode-ai.github.io/wegent-docs/docs/wegent/user-guide/coding/issue-comment-interaction" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"User Guide","item":"https://wecode-ai.github.io/wegent-docs/zh/docs/category/user-guide"},{"@type":"ListItem","position":2,"name":"Coding","item":"https://wecode-ai.github.io/wegent-docs/zh/docs/wegent/user-guide/coding/"},{"@type":"ListItem","position":3,"name":"任务动态评论框交互规范","item":"https://wecode-ai.github.io/wegent-docs/zh/docs/wegent/user-guide/coding/issue-comment-interaction"}]}</script><link rel="stylesheet" href="/wegent-docs/zh/assets/css/styles.3b869d6d.css">
-<script src="/wegent-docs/zh/assets/js/runtime~main.cfda9844.js" defer="defer"></script>
+<script src="/wegent-docs/zh/assets/js/runtime~main.ec2eb6b8.js" defer="defer"></script>
 <script src="/wegent-docs/zh/assets/js/main.9fac04cd.js" defer="defer"></script>
 </head>
 <body class="navigation-with-keyboard">
@@ -31,10 +31,16 @@
 评论输入框提供可访问名称；属性标签、输入提示和时间文字使用可读的次要文本色。
 滚动区域按评论栏的实际高度预留浏览器滚动空间，键盘焦点和自动定位不应被评论栏遮挡。描述保存期间暂停保存与取消操作；保存失败后取消编辑会同时移除该描述的重试操作。
 待回答的人工问题出现在阅读视口内时，评论栏随正文滚动，优先保留问题与提交操作的阅读空间；滚过问题且空间足够后，评论栏恢复吸底。评论栏连同底部间距超过阅读视口一半时，也随正文滚动；可向上完整阅读讨论，再返回继续编辑。缩小评论内容或增大窗口后恢复吸底。失败重试只针对该字段最新的提交，不能将已被后续编辑替代的旧值重新写回。</p>
-<p>协作看板点击 Issue 后，右侧详情按时间顺序展示创建、状态变更和评论。执行任务属于发起它的评论：评论卡片展示执行状态；点击任务入口可以查看关联执行的对话、工作目录、Terminal 和文件，但执行页不再提供第二个回复框。需要补充要求时返回原 Issue，在对应讨论中继续回复。</p>
-<p>评论卡片默认只显示正文预览，长内容可展开。作者、执行状态、时间和“回复”入口不随正文折叠。时间线布局点击“回复”后，底部评论框切换到该讨论；非时间线布局按需展开卡片内的回复框。执行中仍可继续回复，后续要求进入同一执行的消息队列，不并发启动第二次运行，也不暴露“任务正在运行”的底层错误。运行结束后的状态以保存的执行结果为准，不把已完成任务显示为“状态待核实”。</p>
+<p>在桌面端的协作看板打开 Issue，进入 <strong>讨论</strong>。评论和回复按发送时间从新到旧排列。可用 <strong>按人</strong>、<strong>@我</strong> 或 <strong>未读</strong> 筛选消息。</p>
+<ul>
+<li class="">点击回复中的单行引用可跳到原文，读完后可返回这条回复。</li>
+<li class="">点击 <strong>查看对话</strong> 可按从早到晚的顺序阅读同一段对话，读完后可返回讨论列表。</li>
+<li class="">点击 <strong>回复</strong> 后，在同一个底部评论框中继续写。没有选中回复对象时，直接发送会发布独立评论，并在保存成功后定位到讨论列表中的新评论。</li>
+</ul>
+<p>桌面端在相关评论或回复下方显示执行状态。Web 端可在 <strong>动态</strong> 中查看评论卡片上的执行状态，并在卡片内回复。点击任务入口可以查看关联执行的对话、工作目录、Terminal 和文件。执行页只读，需要补充要求时返回原 Issue，在对应讨论中继续回复。</p>
+<p>执行中仍可继续回复，后续要求进入同一执行的消息队列，不并发启动第二次运行，也不暴露“任务正在运行”的底层错误。运行结束后的状态以保存的执行结果为准，不把已完成任务显示为“状态待核实”。</p>
 <p>Issue 状态表达当前工作阶段：智能体开始处理或收到后续回复时进入“进行中”，最后一条已排队要求执行完后进入“待确认”。历史 AI 回复保留各自当时的“已完成”状态；它表示那一轮回复已经结束，不代表当前 Issue 没有新的运行。用户应以 Issue 顶部状态和最新执行卡片判断当前进度。</p>
-<p>动态列表使用同一条纵向时间轴串联创建、状态变更和评论。系统事件使用紧凑节点，评论使用头像作为节点，不用横向分隔线切断连续流程。评论头部将作者与角色信息放在主信息列，执行状态和时间放在右侧独立区域；长作者名或角色信息只能在主信息列截断，不能把执行状态挤到作者下方或改变正文起始位置。</p>
+<p>在 <strong>历史</strong> 查看事项创建和状态变更。在合并展示评论和系统事件的 <strong>动态</strong> 分区，系统事件使用紧凑节点，评论使用头像作为节点，保持时间轴连续，不加横向分隔线。评论头部将作者与角色信息放在主信息列，执行状态和时间放在右侧独立区域。长作者名或角色信息只能在主信息列截断，不能把执行状态挤到作者下方或改变正文起始位置。</p>
 <p>AI 管理的工作流由管理者根据 Issue 生成每个子任务的执行提示词，并交给执行者。执行者回报结果后，管理者读取这些回报，再决定将 Issue 移到“待确认”或“已完成”；子任务完成本身不会自动触发这两个状态迁移。迁移记录与人工状态变更一同显示在动态中。自动化摘要只展示当前阶段和各子任务进度，避免重复列出整条阶段链。</p>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="坐标与状态">坐标与状态<a href="#坐标与状态" class="hash-link" aria-label="坐标与状态的直接链接" title="坐标与状态的直接链接" translate="no">​</a></h2>
 <ul>
@@ -65,8 +71,7 @@
 <li class="">执行设置作用于本次评论的执行上下文；不得用修改项目全局配置的入口替代。发送期间保留草稿，成功后才清空，切换 Issue 后不得将旧请求的结果写入新评论框。</li>
 </ol>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="验收与证据">验收与证据<a href="#验收与证据" class="hash-link" aria-label="验收与证据的直接链接" title="验收与证据的直接链接" translate="no">​</a></h2>
-<p>单条动态正文默认最多展示 <code>240px</code>，窄屏（不超过 <code>767px</code>）为 <code>192px</code>，约 8–10 行普通正文。
-按实际渲染高度判断溢出，短内容不显示控制；长内容显示“展开全文 / 收起”，不按字符截断 Markdown。
+<p>讨论中的评论和回复默认显示前四行正文。按实际渲染高度判断溢出，超过四行才显示 <strong>展开全文</strong>，展开后可点 <strong>收起</strong>。保留完整 Markdown 原文。
 只折叠正文，不折叠作者、时间、回复入口和运行状态。展开保留完整表格、代码与链接，不新增正文内部纵向滚动区。
 窗口变窄、流式内容增长及图片加载后重新测量；用户已展开时不得自动收起。
 收起导致当前动态移出面板上方时，将该动态顶部带回可视区；不要跳到整个列表的底部。</p>
